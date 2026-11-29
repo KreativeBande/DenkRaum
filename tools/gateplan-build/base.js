@@ -3,7 +3,7 @@
 var R=document.documentElement;
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}
 var lang='de',userDepth='short',bLevel=0,station=0;
-var BL=[{c:[],l:'☀ Beamer'},{c:['beamer'],l:'☀ Beamer XL'},{c:['beamer','beamer-xl'],l:'☀ Beamer XXL'},{c:['beamer','beamer-xl','beamer-xxl'],l:'☀ Normal'}];
+var BL=[{c:[],l:'☀'},{c:['beamer'],l:'☀ XL'},{c:['beamer','beamer-xl'],l:'☀ XXL'},{c:['beamer','beamer-xl','beamer-xxl'],l:'☀ ↺'}];
 var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
 var langBtn=$('#langBtn'),depthBtn=$('#depthBtn'),bBtn=$('#beamerBtn');
 function applyLang(l){

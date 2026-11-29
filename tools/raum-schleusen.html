@@ -150,7 +150,7 @@ html.beamer nav.left,html.beamer-xl nav.left,html.beamer-xxl nav.left{flex-basis
 <button type="button" data-act="nav" data-v="log" data-en="Log">Protokoll</button>
 <div class="nt" data-en="View">Ansicht</div>
 <button type="button" id="langBtn" data-act="lang">EN</button>
-<button type="button" id="beamerBtn" data-act="beamer">☀ Beamer</button>
+<button type="button" id="beamerBtn" data-act="beamer" aria-label="Beamer-Modus" title="Beamer-Modus (mehrfach klicken für größere Stufen)">☀</button>
 <button type="button" id="partBtn" data-act="part" data-en="Participants">Teilnehmende</button>
 <div class="nt" data-en="Reference">Nachschlagen</div>
 <button type="button" data-act="nav" data-v="gloss" data-en="Glossary">Glossar</button>
@@ -780,7 +780,7 @@ function act(el){
  if(a==='cidgo'){goCid();return;}
  if(a==='tdone'){var fr=s.from;if(fr&&fr.g!==undefined){var gg=G[fr.g],ar=s.ans[gg.id]||(s.ans[gg.id]=[]);gg.q.forEach(function(q,k){if(q.m===s.tool&&ar[k]!=='j'){ar[k]='j';(s.work[gg.id]=s.work[gg.id]||{})[k]=1;}});s.from=null;s.view=fr.view;s.g=fr.g;draw(true);}return;}
  if(a==='dm'){dmS().st=+v;draw(true);return;}if(a==='dmt'){dmS().tr=+v;draw(false);return;}if(a==='dmp'){dmS().pk=+v;draw(false);return;}if(a==='dmr'){dmS().rv[+v]=1;draw(false);return;}if(a==='dmw'){dmS().wk[+v]=1;s.ro['dmw'+v]=true;draw(false);return;}if(a==='dmreset'){s.dm=null;s.ro.dmw0=s.ro.dmw1=s.ro.dmw2=false;draw(true);return;}if(a==='lang'){setLang(s.lang==='de'?'en':'de');return;}
- if(a==='beamer'){bi=(bi+1)%4;BL.forEach(function(c){if(c)h.classList.remove(c);});if(BL[bi])h.classList.add(BL[bi]);el.textContent='☀ Beamer'+(bi?' '+bi:'');return;}
+ if(a==='beamer'){bi=(bi+1)%4;BL.forEach(function(c){if(c)h.classList.remove(c);});if(BL[bi])h.classList.add(BL[bi]);el.textContent=['☀','☀ XL','☀ XXL','☀ ↺'][bi];return;}
  if(a==='part'){var on=h.classList.toggle('part');el.classList.toggle('on',on);return;}
  if(a==='nav'){s.from=null;s.view=v;if(v==='tools')s.tool=null;draw(true);return;}
  if(a==='flt'){s.flt=v;draw(false);return;}
