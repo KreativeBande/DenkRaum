@@ -110,6 +110,12 @@ document.getElementById('beamerBtn').addEventListener('click', function(){
 });
 ```
 
+**Schalter als Symbole (Regel vom 29.11.2026, auf Wunsch von Michaela):** Die Meta-Schalter in der Topbar/Seitenleiste tragen Symbole statt langer Texte, das spart Platz. Der Text bleibt über `aria-label` und `title` erhalten (Pflicht, sonst fehlt der zugängliche Name).
+- Beamer: `☀` · `☀ XL` · `☀ XXL` · `☀ ↺` (zurück auf Normal) statt „☀ Beamer / Beamer XL / Beamer XXL / Normal".
+- Sprache: `🌐 EN` / `🌐 DE`.
+- Vertiefung: `📄` (kurz) / `📚` (ausführlich); `title` nennt den Zustand („Vertiefung wechseln: kurz").
+- Referenzimplementierung: `tools/hausmodell-denkraeume.html`. Beamer ist in allen Tools mit dem kanonischen Label-Muster umgestellt; Sprache und Vertiefung werden in bestehenden Tools beim nächsten inhaltlichen Update nachgezogen (ihr Code ist je Tool verschieden, kein Pauschal-Rollout).
+
 Größentabelle (kumulativ, jede Stufe überschreibt die vorherige): Fließtext/Hauptinhalt ≥16px Normal / ≥22px Beamer / ≥28px Beamer XL / ≥34px Beamer XXL. Panel-Überschriften: — / ≥44px / ≥54px / ≥64px. Sekundärtext (Codes, Refs, Badges): ≥14px / ≥15px / ≥18px / ≥21px. `--ink-dim` ab Stufe 1 auf einen Wert mit Kontrast ≥5:1 setzen (Referenz: `#3D4A5C`).
 
 **Migrationshinweis:** Bestehende Tools mit dem älteren dreistufigen `zoom`-Muster (`data-beamer="1|2"`) werden nicht pauschal umgebaut, sondern beim nächsten inhaltlichen Update auf das vierstufige Klassen-Muster nachgerüstet — kein Sofort-Rollout über den gesamten Bestand nötig.

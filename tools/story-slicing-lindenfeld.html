@@ -272,7 +272,7 @@ html.beamer #beamerBtn{background:var(--ink);color:#fff;border-color:var(--ink)}
  <h1 data-en="From epic to finished story">Vom Epic zur fertigen Story</h1>
  <div class="tg">
   <button class="tgb act" id="langBtn">DE / EN</button>
-  <button class="tgb act" id="beamerBtn">☀ Beamer</button>
+  <button class="tgb act" id="beamerBtn" aria-label="Beamer-Modus" title="Beamer-Modus (mehrfach klicken für größere Stufen)">☀</button>
  </div>
  <nav>
   <a href="#s-start" data-en="1 · The idea">1 · Die Idee</a>
@@ -1408,7 +1408,7 @@ function applyLang(){
   beamerLabel(); updateQ(); updateGates(); updateBoard(); $$('.ex').forEach(function(w){w._prog&&w._prog()});
 }
 function beamerLabel(){
-  var n=['☀ Beamer','☀ Beamer XL','☀ Beamer XXL','☀ Normal'];
+  var n=['☀','☀ XL','☀ XXL','☀ ↺'];
   $('#beamerBtn').textContent=n[beamer];
 }
 act($('#langBtn'),function(){lang=(lang==='de'?'en':'de');applyLang()});
