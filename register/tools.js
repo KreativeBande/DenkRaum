@@ -5623,17 +5623,15 @@ window.DENKRAUM_REGISTER = {
             "Gute Fragen je Raum"
       ],
       "standards": [
-            "IREB"
+            "IREB",
+            "BABOK",
+            "PMBOK"
       ],
       "siegel": {
-            "status": "Offene Punkte",
-            "letztesAudit": null,
-            "auditZeileImTool": null,
-            "offen": [
-                  "Noch nicht nach K1–K22 auditiert",
-                  "Fachliche Fundstellen der Methodenkarten in den Projektdokumenten noch nicht geprüft (im Tool als Hinweis geführt)",
-                  "K22 Vertiefungs-Toggle: Absatzpaare werden per Skript zugeordnet, nicht als statisches Paar"
-            ]
+            "status": "Auditiert & zertifiziert",
+            "letztesAudit": "2026-11-29",
+            "auditZeileImTool": "29.11.2026",
+            "offen": null
       },
       "beamer": "4-stufig",
       "sprecherSkript": true,
