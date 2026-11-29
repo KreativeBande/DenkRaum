@@ -86,7 +86,7 @@ Companion-Datei zur Footer-Box „Vortrags-Skript“ in `tools/zeit-konflikt-kom
 
 2:50 bis 3:35 · Fallübung: Kleingruppen, 30 Minuten arbeiten und 15 Minuten vorstellen. Moderation fragt nach dem ersten Schritt, der morgen möglich ist.
 
-3:35 bis 3:50 · Entscheidungstraining: Alle sechs Fragen gemeinsam durchgehen, Lösung nach der Auswahl besprechen.
+3:35 bis 3:50 · Entscheidungstraining: Sechs der neun Fragen gemeinsam durchgehen, die übrigen zum Selbststudium, Lösung nach der Auswahl besprechen.
 
 3:50 bis 4:00 · Abschluss: Vereinbarungen festhalten, Verantwortliche und Termine nennen, Nachfrage in zwei Wochen verabreden.
 

@@ -136,3 +136,40 @@ Grenze der Prüfung: Die Hosts gesetze-im-internet.de und pmi.org ließen sich a
 Alle Muss-Kriterien (K1–K10, K15, K17–K22, Z1–Z4, Z8) bestanden, alle Kann-Kriterien (K11–K14, K16, Z5–Z7, Z9) bestanden → **⭐ Zertifiziert mit Auszeichnung**.
 
 Hinweis: Die Arbeitskopie `.claude/skills/tool-review/references/qualitaetskriterien-checkliste.md` und CLAUDE.md stehen noch auf v1.9 (K1–K21). Für dieses Audit gilt die Notion-Fassung v2.1.
+
+---
+
+## Nachprüfung 29.11.2026 (Änderung: Navigation, Logo und Schalter links, Training mit neun Fragen, Glossar, Quellen)
+
+Anlass: Optimierung des Tools. Geprüft von Claude per Skript und Browser (Playwright/Chromium, headless, über HTTP aus dem Repo-Stamm, damit `register/zurueck.js` greift); die Bestätigung des Siegels liegt bei Michaela.
+
+Änderungen:
+- **Navigation immer links (N1):** ab 1000 px feste Seitenleiste, darunter ein Schubfach, das ein Knopf links öffnet (Esc, Tipp daneben und Linkklick schließen es). Leiste in Hellblau `#E6F2FC`, nicht in einer Raumfarbe (N2).
+- **Logo und Schalter:** Logo „Mein Comic putzt Brille“ (eingebettet, WebP) sowie die Schalter Beamer, Sprache und Vertiefung stehen fest (`position:sticky`) oben in der Leiste. Die Schalter-IDs sind unverändert, die Toolbar im Kopf enthält nur noch „Teilnehmendenansicht“ und „Zurücksetzen“.
+- **Quellen:** Methode 15 (Inneres Team) fehlte in der Quellenliste und im Normen-Register, ergänzt. Die Quelle zu Methode 14 (Vier-Seiten-Modell) zeigte auf eine Zusammenfassung zum Inneren Team und verweist jetzt auf den DocCheck-Flexikon-Eintrag zum Vier-Seiten-Modell (Websuche am 29.11.2026, Seite nur über das Suchergebnis gesehen, nicht geöffnet).
+- **Glossar:** sechs Begriffe ergänzt (30 → 36), alle aus den Methodenkarten abgeleitet, in DE und EN alphabetisch.
+- **Training:** neun statt sechs Fragen (neu: Glasl, Thomas-Kilmann, RACI), Position der richtigen Antwort je dreimal 1, 2 und 3. Vortrags-Skript und Systemprompt angepasst, `Sprecher-Skript_Zeit-Konflikt-Kompendium.md` synchronisiert.
+- **Verwandte Tools:** Links auf die absoluten Repo-Adressen.
+
+Prüfung (Chromium, 1300, 1440, 900, 390 und 375 px):
+
+| Kriterium | Ergebnis | Nachweis |
+|---|---|---|
+| K1 Offline | ✅ | 0 externe Requests bei `file://`, 0 Seitenfehler |
+| K5 Schriftgrößen | ✅ | 0 sichtbare Textelemente unter 14 px (berechnet) in allen fünf Breiten |
+| K18 Beamer | ✅ | vier Stufen (`beamer`, `beamer-xl`, `beamer-xxl`, zurück); in Stufe XXL liegen alle drei Schalter innerhalb der Leiste |
+| K20 DE/EN | ✅ | 1477 `data-en`-Elemente, 0 bleiben beim Umschalten unübersetzt; ohne JavaScript ist der deutsche Text vollständig lesbar |
+| K21 Signatur | ✅ | `position:fixed` in allen fünf Breiten |
+| K22 Vertiefung | ✅ | Standard kurz, Klick wechselt auf voll, Beamer erzwingt kurz |
+| Z1, Z2 Stepper und Feedback | ✅ | je Ansicht eine Frage, „Frage 9 von 9“; nach der Auswahl sichtbar (`getComputedStyle`): Feedback, richtige Antwort, Erklärung |
+| Z3 Antwortposition | ✅ | Verteilung 3 / 3 / 3 |
+| Z4 Layout | ✅ | `scrollWidth` gleich `clientWidth` in allen fünf Breiten |
+| Z9 Teilnehmendenansicht | ✅ | „Alle auflösen“ ausgeblendet |
+| N1 Navigation links | ✅ | Leiste bei 1300 und 1440 px links (`left:12px`), unter 1000 px Schubfach links |
+| N3 Sprungmarken | ✅ | genau ein `.dr-sprung`-Kasten in allen fünf Breiten |
+
+Nicht erneut geprüft: K17 für die unveränderten Quellen (Stand 26.10.2026 im Normen-Register), K19 Inhalt des Systemprompts außer den angepassten Sätzen, Z6 und Z8 für die neuen Texte nur durch Sichtprüfung der Zeichen im Screenshot.
+
+Offene Punkte: Zu den Methoden 11 (Konfliktarten) und 13 (Dramadreieck) fehlen weiterhin die Comics. Die Datei ist durch die Comics rund 4,7 MB groß.
+
+Siegel nach dieser Nachprüfung: Alle Muss- und Kann-Kriterien wie oben geprüft → **⭐ Zertifiziert mit Auszeichnung** (Bestätigung durch Michaela ausstehend).

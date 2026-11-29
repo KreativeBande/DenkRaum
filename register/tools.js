@@ -5900,7 +5900,7 @@ window.DENKRAUM_REGISTER = {
       "datei": "tools/zeit-konflikt-kompendium.html",
       "titel": "Zeit- und Konfliktkompendium",
       "kurztitel": "Zeit & Konflikt",
-      "kurz": "20 Methoden für Projektteams in vier Bereichen: Zeit planen und priorisieren, schätzen und steuern, Konflikte verstehen, im Gespräch klären und entscheiden — mit Methoden-Board, Situations-Navigator, Fallübung in vier Schritten, Entscheidungs-Training, Teilnehmendenansicht und Sprachumschalter Deutsch/Englisch.",
+      "kurz": "20 Methoden für Projektteams in vier Bereichen: Zeit planen und priorisieren, schätzen und steuern, Konflikte verstehen, im Gespräch klären und entscheiden — mit Methoden-Board, Situations-Navigator, Fallübung in vier Schritten, Entscheidungs-Training mit neun Fragen, Glossar mit 36 Begriffen, Teilnehmendenansicht und Sprachumschalter Deutsch/Englisch.",
       "rubrik": "Agiles Arbeiten & Projektmanagement",
       "bereich": "Projektmanagement",
       "aufStartseite": true,
@@ -5943,8 +5943,8 @@ window.DENKRAUM_REGISTER = {
       ],
       "siegel": {
         "status": "Auditiert & zertifiziert",
-        "letztesAudit": "2026-10-28",
-        "auditZeileImTool": "2026-10-28",
+        "letztesAudit": "2026-11-29",
+        "auditZeileImTool": "2026-11-29",
         "offen": null
       },
       "beamer": "4-stufig",
@@ -5957,7 +5957,7 @@ window.DENKRAUM_REGISTER = {
         "tools/stoerfall-labor.html"
       ],
       "geprueft": false,
-      "notiz": "Neu am 27.10.2026. Firmenneutral, keine Fallwelt. Moderationsleitfäden für 90 Minuten und halben Tag im Vortrags-Skript. Erstaudit 27.10.2026 nach Checkliste v2.1 (K1–K22, Z1–Z9): ⭐ Zertifiziert mit Auszeichnung, siehe tools/Audit-Protokoll_Zeit-Konflikt-Kompendium.md. Am 28.10.2026 18 Comics (Galerie, Comicknopf links in der Navigation und in jeder Methodenkarte) ergänzt, Nachprüfung im Audit-Protokoll."
+      "notiz": "Neu am 27.10.2026. Firmenneutral, keine Fallwelt. Moderationsleitfäden für 90 Minuten und halben Tag im Vortrags-Skript. Erstaudit 27.10.2026 nach Checkliste v2.1 (K1–K22, Z1–Z9): ⭐ Zertifiziert mit Auszeichnung, siehe tools/Audit-Protokoll_Zeit-Konflikt-Kompendium.md. Am 28.10.2026 18 Comics (Galerie, Comicknopf links in der Navigation und in jeder Methodenkarte) ergänzt, Nachprüfung im Audit-Protokoll. Am 29.11.2026 Navigation immer links (Schubfach unter 1000 px), hellblau, mit Logo und den Schaltern Beamer, Sprache und Vertiefung fest oben in der Leiste; Entscheidungs-Training auf neun Fragen; sechs neue Glossarbegriffe; Quelle zu Methode 14 korrigiert, Methode 15 in Quellen und Normen-Register ergänzt; Nachprüfung im Audit-Protokoll."
     },
     {
       "id": "lindenfeld-fa-neun-spuren",
