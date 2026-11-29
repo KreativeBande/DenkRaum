@@ -33,10 +33,10 @@
     else if(list.length>1)h+='<details><summary>← '+T('Zurück zum Seminar','Back to seminar')+'</summary>'+list.map(function(n){return sem[n]?'<a href="'+abs(sem[n].datei)+'">'+(T(sem[n].kurz,sem[n].kurz_en||sem[n].kurz))+'</a>':''}).join('')+'</details>';
     box.innerHTML=h;
     var st=document.createElement('style');
-    st.textContent='.dr-sprung{font:600 14px/1.3 system-ui,sans-serif;display:flex;flex-direction:column;gap:4px;margin:0 0 12px;padding:8px;border:1px solid #c9d2e6;border-radius:10px;background:#f2f5fb}'
-     +'.dr-sprung a,.dr-sprung summary{color:#1d3a8a;text-decoration:none;padding:6px 8px;border-radius:6px;display:block;cursor:pointer}'
-     +'.dr-sprung a:hover,.dr-sprung summary:hover{background:#dfe7f7}.dr-sprung small{display:block;font-weight:400;color:#5b6475;font-size:12px}'
-     +'.dr-sprung details a{padding-left:20px;font-weight:500}.dr-sprung.dr-fix{position:fixed;left:8px;bottom:8px;z-index:9999;max-width:210px;box-shadow:0 4px 14px rgba(0,0,0,.18)}'
+    st.textContent='.dr-sprung{font:600 14px/1.3 system-ui,sans-serif;display:flex;flex-direction:column;gap:4px;margin:0 0 12px;padding:8px;border:1px solid #c9d2e6;border-radius:10px;background:#f2f5fb!important;border-color:#c9d2e6!important}'
+     +'.dr-sprung a,.dr-sprung summary{color:#1d3a8a!important;background:transparent;text-decoration:none;padding:6px 8px;border-radius:6px;display:block;cursor:pointer;font-weight:600!important;opacity:1!important}'
+     +'.dr-sprung a:hover,.dr-sprung summary:hover{background:#dfe7f7!important}.dr-sprung small{display:block;font-weight:400;color:#4a5263!important;font-size:13px}'
+     +'.dr-sprung details a{padding-left:20px;font-weight:500!important}.dr-sprung.dr-fix{position:fixed;left:8px;bottom:8px;z-index:9999;max-width:210px;box-shadow:0 4px 14px rgba(0,0,0,.18)}'
      +'.back-link[href$="index.html"]{display:none!important}'
      +'html.beamer .dr-sprung{font-size:17px}@media print{.dr-sprung{display:none}}'
      +'.dr-sprung a:focus-visible,.dr-sprung summary:focus-visible{outline:3px solid #ffb300}';
