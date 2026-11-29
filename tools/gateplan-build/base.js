@@ -12,14 +12,14 @@ function applyLang(l){
   if(!el.hasAttribute('data-de'))el.setAttribute('data-de',el.textContent);
   el.textContent=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-de');
  });
- langBtn.textContent=(l==='en')?'DE':'EN';
+ langBtn.textContent=(l==='en')?'🌐 DE':'🌐 EN';
  document.title=(l==='en')?'Lindenfeld Lunch: Project Charter and Functional Specification':'Lindenfeld Lunch: Projektauftrag und Pflichtenheft';
  setDepth(userDepth,true);sortGl();ss('lang',l);
 }
 function setDepth(d,quiet){
  userDepth=d;var eff=(bLevel>0)?'short':d;R.setAttribute('data-depth',eff);
  var full=(d==='full');
- depthBtn.textContent=(lang==='en'?'Depth: ':'Vertiefung: ')+(full?(lang==='en'?'Full':'Ausführlich'):(lang==='en'?'Short':'Kurz'));
+ depthBtn.textContent=(full?'📚':'📄');
  depthBtn.setAttribute('aria-disabled',bLevel>0?'true':'false');
  if(!quiet)ss('depth',d);
 }

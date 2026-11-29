@@ -114,7 +114,7 @@ document.getElementById('beamerBtn').addEventListener('click', function(){
 - Beamer: `☀` · `☀ XL` · `☀ XXL` · `☀ ↺` (zurück auf Normal) statt „☀ Beamer / Beamer XL / Beamer XXL / Normal".
 - Sprache: `🌐 EN` / `🌐 DE`.
 - Vertiefung: `📄` (kurz) / `📚` (ausführlich); `title` nennt den Zustand („Vertiefung wechseln: kurz").
-- Referenzimplementierung: `tools/hausmodell-denkraeume.html`. Beamer ist in allen Tools mit dem kanonischen Label-Muster umgestellt; Sprache und Vertiefung werden in bestehenden Tools beim nächsten inhaltlichen Update nachgezogen (ihr Code ist je Tool verschieden, kein Pauschal-Rollout).
+- Referenzimplementierung: `tools/hausmodell-denkraeume.html`. Beamer, Sprache und Vertiefung sind in den bestehenden Tools umgestellt (Stand 29.11.2026). Ausnahmen mit abweichendem Code werden beim nächsten inhaltlichen Update nachgezogen: `agile-werkbank-lindenfeld` (Sprache), `story-slicing-lindenfeld` und `-teilnehmende` (Sprache), `okr-lab-strategie-wirkung` (Vertiefung ist dort ein Trainer-Schalter „Aus/Ein“), `stakeholder-management-kompendium-fachbuch` (Beamer-Label), `essensapp-…` und `lastenheft-pflichtenheft-demo` (kein Sprachschalter im Markup).
 
 Größentabelle (kumulativ, jede Stufe überschreibt die vorherige): Fließtext/Hauptinhalt ≥16px Normal / ≥22px Beamer / ≥28px Beamer XL / ≥34px Beamer XXL. Panel-Überschriften: — / ≥44px / ≥54px / ≥64px. Sekundärtext (Codes, Refs, Badges): ≥14px / ≥15px / ≥18px / ≥21px. `--ink-dim` ab Stufe 1 auf einen Wert mit Kontrast ≥5:1 setzen (Referenz: `#3D4A5C`).
 

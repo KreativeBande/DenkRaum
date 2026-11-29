@@ -156,8 +156,8 @@ html.beamer-xxl #idxpop{font-size:34px;max-width:1100px}html.beamer-xxl #idxpop 
 <div class="hdr"><a class="repoback" href="../index.html" data-en="← Back to home page">← Zurück zur Startseite</a><span class="t"><span data-en="Lindenfeld Lunch · Project Charter and Functional Specification">Lindenfeld Lunch · Projektauftrag und Pflichtenheft</span></span></div>
 <a class="sig" href="https://www.michaela-kuehn.com">Michaela Kühn · www.michaela-kuehn.com</a>
 <div class="ctl">
-<button type="button" class="btn" id="gpBack" hidden data-en="← Gate plan">← Gateplan</button><button type="button" class="btn" id="langBtn">EN</button>
-<button type="button" class="btn" id="depthBtn">Vertiefung: Kurz</button>
+<button type="button" class="btn" id="gpBack" hidden data-en="← Gate plan">← Gateplan</button><button type="button" class="btn" id="langBtn" aria-label="Sprache wechseln" title="Sprache wechseln">🌐 EN</button>
+<button type="button" class="btn" id="depthBtn" aria-label="Vertiefung wechseln" title="Vertiefung wechseln">📄</button>
 <button type="button" class="btn beamer-btn" id="beamerBtn" aria-label="Beamer-Modus" title="Beamer-Modus (mehrfach klicken für größere Stufen)">☀</button>
 
 </div>
@@ -182,14 +182,14 @@ function applyLang(l){
   el.textContent=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-de');
  });
  $$('img[data-alt-en]').forEach(function(im){im.setAttribute('alt',im.getAttribute(l==='en'?'data-alt-en':'data-alt-de'));});
- langBtn.textContent=(l==='en')?'DE':'EN';
+ langBtn.textContent=(l==='en')?'🌐 DE':'🌐 EN';
  document.title=(l==='en')?'Lindenfeld Lunch: Project Charter and Functional Specification':'Lindenfeld Lunch: Projektauftrag und Pflichtenheft';
  setDepth(userDepth,true);sortGl();ss('lang',l);
 }
 function setDepth(d,quiet){
  userDepth=d;var eff=(bLevel>0)?'short':d;R.setAttribute('data-depth',eff);
  var full=(d==='full');
- depthBtn.textContent=(lang==='en'?'Depth: ':'Vertiefung: ')+(full?(lang==='en'?'Full':'Ausführlich'):(lang==='en'?'Short':'Kurz'));
+ depthBtn.textContent=(full?'📚':'📄');
  depthBtn.setAttribute('aria-disabled',bLevel>0?'true':'false');
  if(!quiet)ss('depth',d);
 }

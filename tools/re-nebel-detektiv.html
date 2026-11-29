@@ -225,7 +225,7 @@ html.beamer-xxl .footer-sig,html.beamer-xxl .footer-details,html.beamer-xxl .cro
     <a class="back-link" href="../index.html" data-en="← Back to the start page">← Zurück zur Startseite</a>
     <button type="button" class="pill menu-btn" id="menuBtn" data-en="☰ Menu">☰ Menü</button>
     <button type="button" class="pill beamer-btn" id="beamerBtn" aria-label="Beamer-Modus" title="Beamer-Modus (mehrfach klicken für größere Stufen)">☀</button>
-    <button type="button" class="pill" id="langBtn">EN</button>
+    <button type="button" class="pill" id="langBtn" aria-label="Sprache wechseln" title="Sprache wechseln">🌐 EN</button>
     <button type="button" class="pill" id="resetBtn" data-en="Reset">Zurücksetzen</button>
   </div>
   <header class="hero">
@@ -467,7 +467,7 @@ No pitfall without a source. No remarks about origin in the tool text. No extern
     doc.lang=lang;
     [].forEach.call(document.querySelectorAll('[data-en]'),function(el){if(!el.hasAttribute('data-de'))el.setAttribute('data-de',el.textContent);el.textContent=lang==='en'?el.getAttribute('data-en'):el.getAttribute('data-de')});
     [].forEach.call(document.querySelectorAll('[data-lang]'),function(el){el.style.display=el.getAttribute('data-lang')===lang?'':'none'});
-    $('langBtn').textContent=lang==='en'?'DE':'EN';
+    $('langBtn').textContent=lang==='en'?'🌐 DE':'🌐 EN';
     qs.forEach(function(q,i){if(answers[i]!==undefined)fill(q,i)});
     document.title=lang==='en'?'Fog detective – break game':'Nebel-Detektiv – Pausenspiel zum Requirements Engineering';
     if(!$('resBox').hidden)result();

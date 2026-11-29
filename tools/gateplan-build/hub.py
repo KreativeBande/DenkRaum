@@ -501,7 +501,7 @@ def page(trainer):
     ftabs = [('hub', 'Gateplan', 'Gate plan'), ('c', 'BA/RE-Case', 'BA/RE case'), ('p', 'Projektauftrag und Pflichtenheft', 'Project charter and specification'), ('m', 'Comic', 'Comic')]
     h.append('<div class="filebar"><div class="ftabs" role="tablist">' + ''.join(
         f'<button type="button" class="ftab{" on" if f[0] == "hub" else ""}" data-file="{f[0]}" role="tab">{S(f[1], f[2])}</button>' for f in ftabs) + '</div>'
-        '<div class="ctl2"><button type="button" class="btn" id="langBtn">EN</button><button type="button" class="btn" id="depthBtn">Vertiefung: Kurz</button><button type="button" class="btn beamer-btn" id="beamerBtn"aria-label="Beamer-Modus" title="Beamer-Modus (mehrfach klicken für größere Stufen)">☀</button>'
+        '<div class="ctl2"><button type="button" class="btn" id="langBtn" aria-label="Sprache wechseln" title="Sprache wechseln">🌐 EN</button><button type="button" class="btn" id="depthBtn" aria-label="Vertiefung wechseln" title="Vertiefung wechseln">📄</button><button type="button" class="btn beamer-btn" id="beamerBtn"aria-label="Beamer-Modus" title="Beamer-Modus (mehrfach klicken für größere Stufen)">☀</button>'
         + ('<button type="button" class="btn" id="revealAll">' + S('Alle auflösen', 'Reveal all answers') + '</button>' if trainer else '') + '</div></div>\n')
     nav_c = ''.join(f'<button type="button" class="snv" data-k="c" data-a="{a}">{S(d, e)}</button>' for a, d, e, g in CASE_ST)
     nav_m = ''.join(f'<button type="button" class="snv" data-k="m" data-a="{a}">{S(d, e)}</button>' for a, d, e in COMIC_ST)
