@@ -331,8 +331,8 @@ html.emb .hdr,html.emb .sig,html.emb .ctl,html.emb .stepnav,html.emb .tabs,html.
 <a class="sig" href="https://www.michaela-kuehn.com" target="_blank" rel="noopener">Michaela Kühn · www.michaela-kuehn.com</a>
 <div class="ctl">
 <button type="button" class="btn" id="gpBack" hidden data-en="← Gate plan">← Gateplan</button>
-<button type="button" class="btn" id="langBtn" aria-label="English">EN</button>
-<button type="button" class="btn" id="vertiefungBtn" aria-disabled="false">Vertiefung: Kurz</button>
+<button type="button" class="btn" id="langBtn" aria-label="English" title="Sprache wechseln">🌐 EN</button>
+<button type="button" class="btn" id="vertiefungBtn" aria-disabled="false" aria-label="Vertiefung wechseln" title="Vertiefung wechseln">📄</button>
 <button type="button" class="btn beamer-btn" id="beamerBtn" aria-label="Beamer-Modus" title="Beamer-Modus (mehrfach klicken für größere Stufen)">☀</button>
 </div>
 <div class="stepnav"><nav aria-label="Stationen"><ol><li><button type="button" class="chip" data-en="Start">Start</button></li><li><button type="button" class="chip" data-ex="ex0" data-en="0a Case">0a Fall</button></li><li><button type="button" class="chip" data-ex="ex0b" data-en="0b Stakeholders">0b Stakeholder</button></li><li><button type="button" class="chip" data-ex="ex1" data-en="1 Business case">1 Business Case</button></li><li><button type="button" class="chip" data-ex="ex2" data-en="2 Requirements">2 Anforderungen</button></li><li><button type="button" class="chip" data-ex="ex3" data-en="3a Epics">3a Epics</button></li><li><button type="button" class="chip" data-ex="ex3b" data-en="3b Prioritising">3b Priorisieren</button></li><li><button type="button" class="chip" data-ex="ex4" data-en="4 Use cases">4 Use Cases</button></li><li><button type="button" class="chip" data-ex="ex4a" data-en="4a Business processes">4a Geschäftsprozesse</button></li><li><button type="button" class="chip" data-ex="ex5" data-en="5 Stories">5 Stories</button></li><li><button type="button" class="chip" data-ex="ex6" data-en="6 Tests">6 Tests</button></li><li><button type="button" class="chip" data-ex="ex7" data-en="7 Traceability">7 Rückverfolgung</button></li><li><button type="button" class="chip" data-ex="ex8" data-en="8 Change request">8 Change Request</button></li><li><button type="button" class="chip" data-ex="ex9" data-en="9 OKR">9 OKR</button></li><li><button type="button" class="chip" data-ex="ex10" data-en="10 Desk">10 Schreibtisch</button></li><li><button type="button" class="chip" data-ex="ex11" data-en="11 Backlog">11 Backlog</button></li><li><button type="button" class="chip" data-en="12 Gaps">12 Lücken</button></li></ol></nav><div class="prog"><span id="progbar"></span></div></div>
@@ -746,14 +746,14 @@ var root=document.documentElement;
 var langBtn=document.getElementById('langBtn'),depthBtn=document.getElementById('vertiefungBtn'),beamerBtn=document.getElementById('beamerBtn');
 var lang='de',depthState='short',beamerLevel=0;
 var BEAMER_LEVELS=[{classes:[],label:'☀'},{classes:['beamer'],label:'☀ XL'},{classes:['beamer','beamer-xl'],label:'☀ XXL'},{classes:['beamer','beamer-xl','beamer-xxl'],label:'☀ ↺'}];
-var DEPTH_LABELS={de:{short:'Vertiefung: Kurz',full:'Vertiefung: Ausführlich',locked:'Vertiefung: Kurz (Beamer)'},en:{short:'Depth: short',full:'Depth: full',locked:'Depth: short (Beamer)'}};
+var DEPTH_LABELS={de:{short:'📄',full:'📚',locked:'📄'},en:{short:'📄',full:'📚',locked:'📄'}};
 function setLang(l){
   lang=l;root.lang=l;
   var els=document.querySelectorAll('[data-en]');
   for(var i=0;i<els.length;i++){var e=els[i];if(e.getAttribute('data-de')===null){e.setAttribute('data-de',e.textContent);}
     e.textContent=(l==='en')?e.getAttribute('data-en'):e.getAttribute('data-de');}
   var ims=document.querySelectorAll('img[data-alt-en]');for(var q=0;q<ims.length;q++){ims[q].setAttribute('alt',ims[q].getAttribute(l==='en'?'data-alt-en':'data-alt-de'));}
-  langBtn.textContent=(l==='en')?'DE':'EN';
+  langBtn.textContent=(l==='en')?'🌐 DE':'🌐 EN';
   langBtn.setAttribute('aria-label',(l==='en')?'Deutsch':'English');
   refreshDepthLabel();SS.set('case-lang',l);
   if(typeof linkify==='function'&&typeof steps!=='undefined'&&steps.length){linkify();refreshBack();}

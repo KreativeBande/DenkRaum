@@ -149,7 +149,7 @@ html.beamer nav.left,html.beamer-xl nav.left,html.beamer-xxl nav.left{flex-basis
 <button type="button" data-act="nav" data-v="tools" data-en="Tools and documents">Werkzeuge und Dokumente</button>
 <button type="button" data-act="nav" data-v="log" data-en="Log">Protokoll</button>
 <div class="nt" data-en="View">Ansicht</div>
-<button type="button" id="langBtn" data-act="lang">EN</button>
+<button type="button" id="langBtn" data-act="lang" aria-label="Sprache wechseln" title="Sprache wechseln">🌐 EN</button>
 <button type="button" id="beamerBtn" data-act="beamer" aria-label="Beamer-Modus" title="Beamer-Modus (mehrfach klicken für größere Stufen)">☀</button>
 <button type="button" id="partBtn" data-act="part" data-en="Participants">Teilnehmende</button>
 <div class="nt" data-en="Reference">Nachschlagen</div>
@@ -771,7 +771,7 @@ function draw(scroll){
 }
 function setLang(l){s.lang=l;document.documentElement.lang=l;
  [].forEach.call(document.querySelectorAll('[data-en]'),function(e){if(!e.hasAttribute('data-de')){e.setAttribute('data-de',e.textContent);}e.textContent=l==='en'?e.getAttribute('data-en'):e.getAttribute('data-de');});
- document.getElementById('langBtn').textContent=l==='de'?'EN':'DE';sortGl();draw(false);}
+ document.getElementById('langBtn').textContent=l==='de'?'🌐 EN':'🌐 DE';sortGl();draw(false);}
 var BL=['','beamer','beamer-xl','beamer-xxl'],bi=0;
 function act(el){
  var a=el.getAttribute('data-act'),v=el.getAttribute('data-v'),h=document.documentElement,g;

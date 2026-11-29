@@ -196,8 +196,8 @@ html.beamer-xxl .footer-sig,html.beamer-xxl .footer-details,html.beamer-xxl .cro
     <a class="back-link" href="../index.html" data-en="← Back to the start page">← Zurück zur Startseite</a>
     <button type="button" class="pill menu-btn" id="menuBtn" data-en="☰ Menu">☰ Menü</button>
     <button type="button" class="pill beamer-btn" id="beamerBtn" aria-label="Beamer-Modus" title="Beamer-Modus (mehrfach klicken für größere Stufen)">☀</button>
-    <button type="button" class="pill" id="langBtn">EN</button>
-    <button type="button" class="pill" id="vertBtn">Vertiefung: Kurz</button>
+    <button type="button" class="pill" id="langBtn" aria-label="Sprache wechseln" title="Sprache wechseln">🌐 EN</button>
+    <button type="button" class="pill" id="vertBtn" aria-label="Vertiefung wechseln" title="Vertiefung wechseln">📄</button>
     <button type="button" class="pill" id="resetBtn" data-en="Reset">Zurücksetzen</button>
   </div>
 
@@ -1023,7 +1023,7 @@ No factual statement without a source. No remarks about where statements come fr
     [].forEach.call(document.querySelectorAll('[data-lang]'),function(el){
       el.style.display=(el.getAttribute('data-lang')===lang)?'':'none';
     });
-    $('langBtn').textContent=lang==='en'?'DE':'EN';
+    $('langBtn').textContent=lang==='en'?'🌐 DE':'🌐 EN';
     $('langBtn').setAttribute('aria-label',lang==='en'?'Deutsch':'English');
     updateVert();
     document.title=lang==='en'?'RE Crash Course – Requirements Engineering from Foundation to Advanced':'RE Crash Course – Requirements Engineering von Foundation bis Advanced';
@@ -1031,7 +1031,7 @@ No factual statement without a source. No remarks about where statements come fr
   function updateVert(){
     doc.classList.toggle('v-full',vert&&beamerLevel===0);
     var b=$('vertBtn');
-    b.textContent=lang==='en'?('Depth: '+(vert?'full':'short')):('Vertiefung: '+(vert?'Voll':'Kurz'));
+    b.textContent=(vert?'📚':'📄');
     b.classList.toggle('active',vert&&beamerLevel===0);
     b.setAttribute('aria-disabled',beamerLevel>0?'true':'false');
   }

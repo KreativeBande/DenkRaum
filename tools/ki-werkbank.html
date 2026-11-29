@@ -268,9 +268,9 @@ table.plan td:first-child{width:60%}
 <a class="back" href="../index.html" data-en="← Back to start page">← Zurück zur Startseite</a>
 <div class="ttl"><span data-en="AI Workbench: tokens, prompt, privacy">KI-Werkbank: Token, Prompt, Datenschutz</span></div>
 <button type="button" class="tb" id="beamerBtn" data-act="beamer" aria-pressed="false" aria-label="Beamer-Modus" title="Beamer-Modus (mehrfach klicken für größere Stufen)">☀</button>
-<button type="button" class="tb" id="vertBtn" data-act="vert" aria-pressed="false">Vertiefung: kurz</button>
+<button type="button" class="tb" id="vertBtn" data-act="vert" aria-pressed="false" aria-label="Vertiefung wechseln" title="Vertiefung wechseln">📄</button>
 <button type="button" class="tb" id="lsgBtn" data-act="lsgall" aria-pressed="false">Lösungen: aus</button>
-<button type="button" class="tb" id="langBtn" data-act="lang" aria-label="Switch to English">English</button>
+<button type="button" class="tb" id="langBtn" data-act="lang" aria-label="Switch to English" title="Sprache wechseln">🌐 EN</button>
 </header>
 <div class="split">
 <nav class="nav" aria-label="Stationen"><button type="button" class="card" data-act="goto:start" style="--gc:#3b3fb0"><span class="ct">1. <span data-en="Four tools, one prompt">Vier Tools, ein Prompt</span></span><span class="cs"><span data-en="Overview and start">Überblick und Einstieg</span></span></button><button type="button" class="card" data-act="goto:tok" style="--gc:#0f766e"><span class="ct">2. <span data-en="Token lab">Token-Labor</span></span><span class="cs"><span data-en="How tools split text">Wie Tools Text zerlegen</span></span></button><button type="button" class="card" data-act="goto:ctx" style="--gc:#0f766e"><span class="ct">3. <span data-en="Context window">Kontextfenster</span></span><span class="cs"><span data-en="What fits into a chat">Was in einen Chat passt</span></span></button><button type="button" class="card" data-act="goto:prompt" style="--gc:#1d4ed8"><span class="ct">4. <span data-en="Prompt rebuild">Prompt-Umbau</span></span><span class="cs"><span data-en="Four wrappers">Vier Verpackungen</span></span></button><button type="button" class="card" data-act="goto:nadel" style="--gc:#1d4ed8"><span class="ct">5. <span data-en="Upload needle test">Upload-Nadeltest</span></span><span class="cs"><span data-en="Does the tool read everything?">Liest das Tool alles?</span></span></button><button type="button" class="card" data-act="goto:pruef" style="--gc:#a44a07"><span class="ct">6. <span data-en="Checking results">Ergebnisse prüfen</span></span><span class="cs"><span data-en="What comes back is a draft">Was zurückkommt, ist ein Entwurf</span></span></button><button type="button" class="card" data-act="goto:daten" style="--gc:#a44a07"><span class="ct">7. <span data-en="Privacy traffic light">Datenschutz-Ampel</span></span><span class="cs"><span data-en="What may go into which tool">Was darf in welches Tool</span></span></button><button type="button" class="card" data-act="goto:recht" style="--gc:#a44a07"><span class="ct">8. <span data-en="Law: Art. 4 AI Act">Recht: Art. 4 KI-VO</span></span><span class="cs"><span data-en="AI literacy and deadlines">KI-Kompetenz und Fristen</span></span></button><button type="button" class="card" data-act="goto:bruecke" style="--gc:#6d28d9"><span class="ct">9. <span data-en="Bridge to the course">Brücke zum Kurs</span></span><span class="cs"><span data-en="Further comparisons">Weitere Vergleiche</span></span></button><button type="button" class="card" data-act="goto:bogen" style="--gc:#15803d"><span class="ct">10. <span data-en="Comparison sheet">Vergleichsbogen</span></span><span class="cs"><span data-en="Exercise for all tools">Übung für alle Tools</span></span></button><button type="button" class="card" data-act="goto:check" style="--gc:#15803d"><span class="ct">11. <span data-en="Checklist">Checkliste</span></span><span class="cs"><span data-en="Tick off defaults">Voreinstellungen abhaken</span></span></button></nav>
@@ -537,13 +537,13 @@ Keine Netzzugriffe, kein Browser-Speicher, kein Ziehen und Ablegen. Keine unbele
       b.setAttribute('aria-pressed', beamerLevel > 0 ? 'true' : 'false');
     }
     if (l) {
-      l.textContent = L('English', 'Deutsch');
+      l.textContent = L('🌐 EN', '🌐 DE');
       l.setAttribute('aria-label', L('Switch to English', 'Auf Deutsch umschalten'));
     }
     var g = $('lsgBtn');
     if (g) { g.textContent = L('Lösungen: ', 'Solutions: ') + (lsgAll ? L('an', 'on') : L('aus', 'off')); g.setAttribute('aria-pressed', lsgAll ? 'true' : 'false'); }
     if (v) {
-      v.textContent = L('Vertiefung: ', 'Depth: ') + (wantVoll && beamerLevel === 0 ? L('voll', 'full') : L('kurz', 'short'));
+      v.textContent = (wantVoll && beamerLevel === 0 ? '📚' : '📄');
       v.setAttribute('aria-pressed', wantVoll && beamerLevel === 0 ? 'true' : 'false');
       if (beamerLevel > 0) v.setAttribute('disabled', 'disabled'); else v.removeAttribute('disabled');
     }
