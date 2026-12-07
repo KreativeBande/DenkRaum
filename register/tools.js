@@ -5580,6 +5580,56 @@ window.DENKRAUM_REGISTER = {
       "notiz": "Am 01.11.2026 gemeinsam mit Michaela entwickelt, Entwurfs-PR. Leitplanken dürfen öffentlich sein (Michaela, 01.11.2026). Verlinkt über die linke Leiste von index.html, nicht über ein Regal-Kachel. K22 entfällt (Kartentool). Inhalt v2 (01.11.2026): Einleitung, Gehört-hierher-Boxen und aufklappbare Karten mit Erklärung und Beispiel je Fach, Regal-Grafik und Fach-Kacheln, Stand des Denkräume-OS-Abgleichs (zwei neue Leitplanken, Eisberg kippt)."
     },
     {
+      "id": "skills-kompetenzlandkarte",
+      "datei": "tools/skills-kompetenzlandkarte.html",
+      "titel": "Skills: L&D-Kompetenzlandkarte",
+      "kurztitel": "Skills-Landkarte",
+      "kurz": "39 L&D-Kompetenzen in acht Clustern, jede mit einem Skill (vorhanden, teilweise, Entwurf, geplant). Die acht neuen Skills lassen sich im Tool ansehen, mit Technik-Check je KI-Plattform (Claude, ChatGPT, Gemini, Copilot) und einer Übung.",
+      "rubrik": "KI Tools",
+      "bereich": "KI-Systeme bauen & steuern",
+      "aufStartseite": true,
+      "zweck": [
+        "Demonstrator",
+        "Übung"
+      ],
+      "denkraum": "basislager",
+      "faeden": [
+        "ki"
+      ],
+      "dauer": null,
+      "haufeSeminare": [
+        41851
+      ],
+      "einsatzkontext": [
+        "Workshop",
+        "Seminar"
+      ],
+      "fallwelten": [],
+      "themen": [
+        "Skills",
+        "L&D",
+        "Trainingskonzeption",
+        "Fotoprotokoll",
+        "Agent Skills"
+      ],
+      "standards": [],
+      "siegel": {
+        "status": "Automatisierte Prüfung bestanden, Siegel-Audit offen",
+        "letztesAudit": "2026-12-07",
+        "auditZeileImTool": "Zuletzt geprüft: 07.12.2026 · Status: Automatisierte Prüfung bestanden, Siegel-Audit offen",
+        "offen": [
+          "Formales Siegel-Audit K1–K22, Z1–Z10, N1–N4 steht aus"
+        ]
+      },
+      "beamer": "4-stufig",
+      "sprecherSkript": true,
+      "verwandt": [
+        "tools/konfiguration.html"
+      ],
+      "geprueft": false,
+      "notiz": "Am 07.12.2026 entwickelt. Vorlage: Infografik Claude L&D-Ordner (Titel 40, aufgelistet 39 Kompetenzen). Farbwelt vom Kreativitätskompendium. K22 entfällt (Karten und Listen)."
+    },
+    {
       "id": "hausmodell-denkraeume",
       "datei": "tools/hausmodell-denkraeume.html",
       "titel": "Hausmodell der Denkräume: fünf Räume, ein Eingangsflur, ein Prüfstand",

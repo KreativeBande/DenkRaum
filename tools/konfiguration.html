@@ -48,6 +48,7 @@ details.card>summary .ss{color:var(--dim);font-size:14px;flex:1 1 220px}
 .tile .tt .ic{font-size:1.5rem}.tile .ts{display:block;color:var(--dim);font-size:14px;margin:4px 0 8px}
 .tile .tc{display:flex;flex-wrap:wrap;gap:6px}
 .tile .chip{font-size:14px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--k) 12%,#fff);border:1px solid color-mix(in srgb,var(--k) 40%,#fff);color:var(--ink)}
+.tile.skilltile{background:#DCFCE7;border-top-color:#1E8449;text-decoration:none}
 .tile .tn{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 .lead{font-size:1em;line-height:1.65;max-width:70ch;margin:0 0 6px}
 @media(max-width:700px){.tiles,.two{grid-template-columns:1fr}}
@@ -276,7 +277,9 @@ function render(){
   m.appendChild(el('p','lead',E(T(['Beginnen Sie mit dem Fach, das Sie am meisten nervt. Meist sind das die Leitplanken: Regeln, die man immer wieder sagt.','Start with the compartment that annoys you most. Usually that is the guardrails: rules you keep repeating.']))));
   var sh=el('div','tiles');F.forEach(function(f){var chips=f.items.slice(0,3).map(function(it){return '<span class="chip">'+E(T(it.n))+'</span>'}).join('')+(f.items.length>3?'<span class="chip">+'+(f.items.length-3)+'</span>':'');
    var b=el('button','tile','<span class="tt"><span class="ic" aria-hidden="true">'+f.ic+'</span>'+E(T(f.n))+'</span><span class="ts">'+E(T(f.sub))+'</span><span class="tc">'+chips+'</span><span class="tn">'+f.items.length+' '+E(T(['Karten','cards']))+'</span>');
-   b.style.setProperty('--k',f.k);b.setAttribute('type','button');b.addEventListener('pointerup',function(){go(f.id)});sh.appendChild(b)});m.appendChild(sh);
+   b.style.setProperty('--k',f.k);b.setAttribute('type','button');b.addEventListener('pointerup',function(){go(f.id)});sh.appendChild(b)});
+   var sk=el('a','tile skilltile','<span class="tt"><span class="ic" aria-hidden="true">🧩</span>SKILLS</span><span class="ts">'+E(T(['Die L&D-Kompetenzlandkarte: Skills ansehen, einbinden und prüfen','The L&D competency map: view, load and check skills']))+'</span><span class="tn">'+E(T(['Tool öffnen →','Open tool →']))+'</span>');
+   sk.setAttribute('href','./skills-kompetenzlandkarte.html');sh.appendChild(sk);m.appendChild(sh);
  }else if(S.page==='bau'){
   back();m.appendChild(el('h2','',E(T(['So baust du deine Konfiguration','Build your configuration']))));
   STEPS.forEach(function(s){m.appendChild(el('div','box','<b>'+E(T(s[0]))+'</b><p>'+E(T(s[1]))+'</p><p class="q">'+E(T(['Frage: ','Question: ']))+E(T(s[2]))+'</p>'))});
