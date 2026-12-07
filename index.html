@@ -10,6 +10,8 @@ nav{width:230px;flex:none;background:#1d2330;color:#fff;padding:18px 14px;positi
 nav h1{font-size:1rem;margin:0 0 4px}nav p{font-size:.78rem;color:#aab3c5;margin:0 0 16px}
 nav a{display:block;color:#e8ecf5;text-decoration:none;padding:9px 10px;border-radius:8px;font-size:.92rem;margin-bottom:4px}
 nav a:hover,nav a.on{background:#2f3a52}
+nav a.skills-nav{min-height:44px;box-sizing:border-box;display:flex;align-items:center;background:#DCFCE7;color:#14532D;font-weight:700;margin-left:10px}
+nav a.skills-nav:hover{background:#BBF7D0}
 .ctl{margin-top:18px;display:flex;flex-direction:column;gap:8px}
 .ctl button{background:#2f3a52;color:#fff;border:1px solid #46557a;border-radius:8px;padding:8px;font-size:.85rem;cursor:pointer;text-align:left}
 .ctl button:hover{background:#3a4868}
@@ -53,7 +55,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="app">
 <nav aria-label="Navigation">
 <h1>Michaela Kühn</h1><p id="nvs"></p>
-<a href="#seminare" data-sec="seminare" id="n1"></a><a href="#lindenfeld" data-sec="lindenfeld" id="n2"></a><a href="#kompendien" data-sec="kompendien" id="n6"></a><a href="#spiele" data-sec="spiele" id="n9"></a><a href="#experiment" data-sec="experiment" id="n4"></a><a href="./tools/konfiguration.html" id="n8"></a><a href="#bibliothek" data-sec="bibliothek" id="n3"></a>
+<a href="#seminare" data-sec="seminare" id="n1"></a><a href="#lindenfeld" data-sec="lindenfeld" id="n2"></a><a href="#kompendien" data-sec="kompendien" id="n6"></a><a href="#spiele" data-sec="spiele" id="n9"></a><a href="#experiment" data-sec="experiment" id="n4"></a><a href="./tools/konfiguration.html" id="n8"></a><a href="./tools/skills-kompetenzlandkarte.html" id="n10" class="skills-nav"></a><a href="#bibliothek" data-sec="bibliothek" id="n3"></a>
 <a href="./archiv.html" id="n5" style="margin-top:14px;border-top:1px solid #46557a;border-radius:0;padding-top:14px"></a>
 <a href="https://www.michaela-kuehn.com/impressum" id="n7" target="_blank" rel="noopener noreferrer" style="padding-top:6px;font-size:.85rem"></a>
 <div class="ctl"><button id="bl" type="button"></button><button id="bb" type="button"></button></div>
@@ -114,7 +116,7 @@ var SGC=['#B3541E'];
 var SKC=['#00838F','#6D4C41','#3949AB','#9E8300','#455A64'];
 var SC=['#ffd54f','#81d4fa','#a5d6a7','#f48fb1','#ce93d8','#ffab91'];
 var TX={
- de:{n8:'🗄️ Konfiguration',nvs:'Seminare · Fallwelt · Bibliothek',n1:'Meine Seminare',n2:'Lindenfeld Lunch',n3:'Bibliothek',n4:'Experimentierraum',n6:'Kompendien',n9:'Spiele',t9:'Spiele: spielerisch wiederholen',s9:'Spielerische Werkzeuge für Pausen und Aufwärmrunden. Nach Regalen sortiert, jedes Spiel mit Belegen aus den Fachbüchern.',t6:'Kompendien: nachschlagen und vertiefen',s6:'Die Fachbücher unter den Werkzeugen. Nach Themengebieten ins Regal gestellt, zum Nachschlagen, Lernen und Vorbereiten.',n5:'Archiv: frühere Startseite',n7:'Impressum',t4:'Experimentierraum: KI ausprobieren',s4:'Losgelöst von den Denkräumen. Hier liegen alle KI-Werkzeuge im Regal, nach Themen sortiert. Zum Ausprobieren, Staunen und Nachschlagen.',bl:'🌐 English',bb:'📽 Beamer: Stufe ',
+ de:{n8:'🗄️ Konfiguration',n10:'🧩 SKILLS',nvs:'Seminare · Fallwelt · Bibliothek',n1:'Meine Seminare',n2:'Lindenfeld Lunch',n3:'Bibliothek',n4:'Experimentierraum',n6:'Kompendien',n9:'Spiele',t9:'Spiele: spielerisch wiederholen',s9:'Spielerische Werkzeuge für Pausen und Aufwärmrunden. Nach Regalen sortiert, jedes Spiel mit Belegen aus den Fachbüchern.',t6:'Kompendien: nachschlagen und vertiefen',s6:'Die Fachbücher unter den Werkzeugen. Nach Themengebieten ins Regal gestellt, zum Nachschlagen, Lernen und Vorbereiten.',n5:'Archiv: frühere Startseite',n7:'Impressum',t4:'Experimentierraum: KI ausprobieren',s4:'Losgelöst von den Denkräumen. Hier liegen alle KI-Werkzeuge im Regal, nach Themen sortiert. Zum Ausprobieren, Staunen und Nachschlagen.',bl:'🌐 English',bb:'📽 Beamer: Stufe ',
   h1:'Seminare, ein roter Faden und eine Bibliothek',h1p:'Hier beginnt alles bei den Seminaren. Der Lindenfeld Lunch begleitet sie als durchgehender Fall, und alle Werkzeuge liegen in der Bibliothek zum Nachschlagen.',
   t1:'Meine Seminare',s1:'Neun Seminare bei der Haufe Akademie. Jede Seite zeigt, welche Werkzeuge im Seminar vorkommen.',
   t2:'Lindenfeld Lunch: der rote Faden',s2:'Ein Fall, der durch die Seminare führt. In dieser Reihenfolge lässt er sich erzählen.',
@@ -122,7 +124,7 @@ var TX={
   q:'Suchen: Titel, Thema, Zweck …',fsA:'Alle Seminare',ffA:'Alle Fallwelten',all:'Alle',tools:' Werkzeuge',of:' von ',sem:'Seminar ',noRes:'Nichts gefunden. Filter lockern oder anders suchen.',
   prev:'Vorschau, noch nicht im Repo',step:'Schritt ',
   f1:'<b>Haufe Akademie</b><br>Nur genannt und verlinkt.',f2:'<b>Quelle</b><br>Register der DenkRaum-Werkzeuge',f3:'<b>Archiv</b><br>Die frühere Startseite liegt unter archiv.html',f4:'<b>Autorin</b><br>Michaela Kühn · PromptSchule'},
- en:{n8:'🗄️ Configuration',nvs:'Seminars · case world · library',n1:'My seminars',n2:'Lindenfeld Lunch',n3:'Library',n4:'Experiment room',n6:'Compendia',n9:'Games',t9:'Games: repeat by playing',s9:'Playful tools for breaks and warm-up rounds. Shelved by topic, every game with sources from the reference books.',t6:'Compendia: look up and deepen',s6:'The reference books among the tools. Shelved by subject area, for looking up, learning and exam preparation.',n5:'Archive: former start page',n7:'Legal notice',t4:'Experiment room: try out AI',s4:'Detached from the thinking rooms. All AI tools sit on shelves here, sorted by topic. For trying out, wondering and reference.',bl:'🌐 Deutsch',bb:'📽 Beamer: level ',
+ en:{n8:'🗄️ Configuration',n10:'🧩 SKILLS',nvs:'Seminars · case world · library',n1:'My seminars',n2:'Lindenfeld Lunch',n3:'Library',n4:'Experiment room',n6:'Compendia',n9:'Games',t9:'Games: repeat by playing',s9:'Playful tools for breaks and warm-up rounds. Shelved by topic, every game with sources from the reference books.',t6:'Compendia: look up and deepen',s6:'The reference books among the tools. Shelved by subject area, for looking up, learning and exam preparation.',n5:'Archive: former start page',n7:'Legal notice',t4:'Experiment room: try out AI',s4:'Detached from the thinking rooms. All AI tools sit on shelves here, sorted by topic. For trying out, wondering and reference.',bl:'🌐 Deutsch',bb:'📽 Beamer: level ',
   h1:'Seminars, a common thread and a library',h1p:'Everything starts with the seminars. Lindenfeld Lunch runs through them as one case, and all tools sit in the library for reference.',
   t1:'My seminars',s1:'Nine seminars at Haufe Akademie. Each page shows which tools are used in the seminar.',
   t2:'Lindenfeld Lunch: the common thread',s2:'One case that runs through the seminars. This is the order to tell it in.',
@@ -134,7 +136,7 @@ var TX={
 function cnt(nr){return D.tools.filter(function(t){return (t.haufeSeminare||[]).indexOf(nr)>-1}).length}
 function render(){
  var x=TX[L.lang];document.documentElement.lang=L.lang;
- ['nvs','n1','n2','n3','n4','n6','n9','t9','s9','n8','t6','s6','n5','n7','t4','s4','h1','t1','t2','t3','s1','s2','s3','f1','f2','f3','f4'].forEach(function(k){var e=document.getElementById(k);if(e){if(k[0]==='f')e.innerHTML=x[k];else if(k==='h1')e.textContent=x[k];else e.textContent=x[k]}});
+ ['nvs','n1','n2','n3','n4','n6','n9','t9','s9','n8','n10','t6','s6','n5','n7','t4','s4','h1','t1','t2','t3','s1','s2','s3','f1','f2','f3','f4'].forEach(function(k){var e=document.getElementById(k);if(e){if(k[0]==='f')e.innerHTML=x[k];else if(k==='h1')e.textContent=x[k];else e.textContent=x[k]}});
  document.getElementById('h1p').textContent=x.h1p;
  document.getElementById('bl').textContent=x.bl;document.getElementById('bb').textContent=x.bb+(L.b+1)+'/4';
  document.documentElement.style.setProperty('--fs',ST[L.b]);
