@@ -5943,7 +5943,7 @@ window.DENKRAUM_REGISTER = {
         "tools/projekt-werkzeugkoffer.html"
       ],
       "geprueft": false,
-      "notiz": "Neu am 26.11.2026. Firmenneutral, keine Fallwelt. Anlass: Teamworkshop Kreativität und Motivation (Egapark Erfurt). 35 Methoden mit Skizze und Lösungskarte, Ablaufplaner, Selbsttest. Kein Kompendium-Fließtext, daher K22 als Kurz/Voll-Toggle nur für Kernideen."
+      "notiz": "Neu am 26.11.2026. Firmenneutral, keine Fallwelt. Anlass: Teamworkshop Kreativität und Motivation (Egapark Erfurt). 35 Methoden mit Skizze und Lösungskarte, Ablaufplaner, Selbsttest. Kein Kompendium-Fließtext, daher K22 als Kurz/Voll-Toggle nur für Kernideen. Am 30.11.2026 vertieft: Farblegende der sechs Denkhüte (mit Leitfragen und Fallstrick) und je Methode ein Praxisblock (Passt, wenn / Stolperstein / Moderationstipp)."
     },
     {
       "id": "zeit-konflikt-kompendium",
