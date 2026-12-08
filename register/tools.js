@@ -4,7 +4,7 @@
  * Als Skript-Datei (nicht .json), damit sie auch offline per file:// lädt.
  */
 window.DENKRAUM_REGISTER = {
-  "stand": "2026-11-28",
+  "stand": "2026-12-08",
   "denkraeume": [
     {
       "id": "moeglichkeit",
@@ -6378,6 +6378,75 @@ window.DENKRAUM_REGISTER = {
       ],
         "notiz": "Überblick der Satzschablonen mit Glossar und Link zu tools/ireb-satzschablonen.html (12.11.2026). Neu am 10.11.2026. Kurzfassung der Übersetzungs-Demo aus tools/essensapp-vom-wirrwarr-zum-pflichtenheft.html für einen einzelnen Seminarblock. Beispielwerte, keine eigene Fallwelt. Seminar 9368 (Kachel hellgelb in Modul 1, 12.11.2026). K22 entfällt (Demonstrator)."
   },
+    {
+        "id": "satz-werkbank",
+        "datei": "tools/satz-werkbank.html",
+        "titel": "Die Satz-Werkbank",
+        "kurztitel": "Satz-Werkbank",
+        "kurz": "Ein Satz steht in der Mitte und setzt sich bei jedem Werkzeug sichtbar neu zusammen: Zerlegen nach Belang, ISO 25010, BSI, EARS, MASTeR, Prüfen. Zehn Kapitel führen weiter: User Stories mit 3C, Szenarien (Gherkin), Wer schreibt was, Begriffe, Use Case, Entscheidungstabelle, Vom Satz zum Prompt und die fünf Denkräume. Der Fall ist wählbar (sieben Beispiele, darunter Lindenfeld Lunch), Fall-Kennungen öffnen ein Kontextfenster. Mit Vertiefungsstufen, Quiz, Glossar und DE/EN.",
+        "rubrik": "Requirements & Business-Analyse",
+        "bereich": "Anforderungen erheben & schärfen",
+        "aufStartseite": true,
+        "zweck": [
+          "Demonstrator",
+          "Übung"
+        ],
+        "denkraum": "loesung",
+        "faeden": [
+          "re",
+          "ba",
+          "ki"
+        ],
+        "dauer": null,
+        "haufeSeminare": [],
+        "einsatzkontext": [
+          "Workshop",
+          "Seminar"
+        ],
+        "fallwelten": [
+          "Lindenfeld Lunch"
+        ],
+        "themen": [
+          "Satzschablone",
+          "EARS",
+          "MASTeR",
+          "ISO 25010",
+          "BSI IT-Grundschutz",
+          "User Story",
+          "3C",
+          "Gherkin",
+          "Szenario",
+          "Use Case",
+          "Entscheidungstabelle",
+          "Prompt",
+          "Denkräume",
+          "Glossar"
+        ],
+        "standards": [
+          "IREB",
+          "IEEE 29148",
+          "ISO 25010:2023",
+          "BSI C3A"
+        ],
+        "siegel": {
+          "status": "Offene Punkte",
+          "letztesAudit": null,
+          "auditZeileImTool": null,
+          "offen": [
+            "Erstaudit durch Michaela steht aus",
+            "K14 (Audit-Zeile erst nach Erstaudit)"
+          ]
+        },
+        "beamer": "4-stufig",
+        "sprecherSkript": true,
+        "verwandt": [
+          "tools/ireb-satzschablonen.html",
+          "tools/story-slicing-lindenfeld.html",
+          "tools/user-story-puzzle.html"
+        ],
+        "geprueft": false,
+        "notiz": "Neu am 08.12.2026. Ein Satz, zehn Kapitel, sieben wählbare Fälle (Lindenfeld-Fälle gegen die Originale im Repo abgeglichen: Kennungen und Werte GZ-3, CR-01, BR-1/3/6, FR-06/08/12/13, NFR-01/09, UC-01, US-03/06/07/11, TF-04/05/07/08/09/12/13, R-06). Die übrigen Fälle sind erfunden, Werte sind Annahmen. Ergänzt ireb-satzschablonen (dort: Atlas, Satzbauer und 41 Aufgaben mit Rohtexten), ersetzt es nicht. MASTeR nach SOPHIST-Broschüre 3. Aufl. (Kap. 1.1 S. 6)."
+      },
     {
           "id": "ireb-satzschablonen",
           "datei": "tools/ireb-satzschablonen.html",
