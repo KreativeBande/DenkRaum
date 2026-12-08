@@ -5598,7 +5598,7 @@ window.DENKRAUM_REGISTER = {
       ],
       "dauer": null,
       "haufeSeminare": [
-        41851
+        "41851"
       ],
       "einsatzkontext": [
         "Workshop",
@@ -6398,7 +6398,12 @@ window.DENKRAUM_REGISTER = {
           "ki"
         ],
         "dauer": null,
-        "haufeSeminare": [],
+        "haufeSeminare": [
+          "9368",
+          "31693",
+          "3744",
+          "41851"
+        ],
         "einsatzkontext": [
           "Workshop",
           "Seminar"
@@ -6445,7 +6450,7 @@ window.DENKRAUM_REGISTER = {
           "tools/user-story-puzzle.html"
         ],
         "geprueft": false,
-        "notiz": "Neu am 08.12.2026. Ein Satz, zehn Kapitel, sieben wählbare Fälle (Lindenfeld-Fälle gegen die Originale im Repo abgeglichen: Kennungen und Werte GZ-3, CR-01, BR-1/3/6, FR-06/08/12/13, NFR-01/09, UC-01, US-03/06/07/11, TF-04/05/07/08/09/12/13, R-06). Die übrigen Fälle sind erfunden, Werte sind Annahmen. Ergänzt ireb-satzschablonen (dort: Atlas, Satzbauer und 41 Aufgaben mit Rohtexten), ersetzt es nicht. MASTeR nach SOPHIST-Broschüre 3. Aufl. (Kap. 1.1 S. 6)."
+        "notiz": "Neu am 08.12.2026, am selben Tag auf den Seminarseiten 9368, 31693, 3744 und 41851 verlinkt. Ein Satz, zehn Kapitel, sieben wählbare Fälle (Lindenfeld-Fälle gegen die Originale im Repo abgeglichen: Kennungen und Werte GZ-3, CR-01, BR-1/3/6, FR-06/08/12/13, NFR-01/09, UC-01, US-03/06/07/11, TF-04/05/07/08/09/12/13, R-06). Die übrigen Fälle sind erfunden, Werte sind Annahmen. Ergänzt ireb-satzschablonen (dort: Atlas, Satzbauer und 41 Aufgaben mit Rohtexten), ersetzt es nicht. MASTeR nach SOPHIST-Broschüre 3. Aufl. (Kap. 1.1 S. 6)."
       },
     {
           "id": "ireb-satzschablonen",
