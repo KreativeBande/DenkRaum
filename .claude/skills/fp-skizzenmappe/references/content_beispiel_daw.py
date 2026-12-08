@@ -1,0 +1,221 @@
+# -*- coding: utf-8 -*-
+# BEISPIEL: DAW, Pragmatisches Projektmanagement. Fuer jede neue Mappe kopieren und anpassen.
+PALETTE = dict(nav="#265859",      # dunkelste Logofarbe = Navigation
+               akzent="#5AA53C",   # Hervorhebung (nur dekorativ)
+               text="#447E2D",     # Text/Buttons, mind. 4,5:1 auf Weiss
+               hell="#E1EFDC",     # helle Flaeche
+               flaeche="#F3F9F0",  # sehr helle Box
+               rgb="90,165,60")    # akzent als RGB fuer Hotspot-Hintergrund
+META = dict(titel="Pragmatisches Projektmanagement", kurz="PM DAW",
+            kunde_kurz="DAW", kunde_lang="DAW (Deutsche Amphibolin-Werke von Robert Murjahn)",
+            termin="12.\u201313. Februar 2026", ort="online",
+            marken_kommentar="  PMBOK\u00ae und PMI\u00ae sind Marken des Project Management Institute;\n  sie werden nur als Quellenverweis genannt, ihre Inhalte sind hier nicht wiedergegeben.",
+            marken_footer="PMBOK\u00ae und PMI\u00ae sind Marken des Project Management Institute. Die genannten Werke dienen als Quellenverweis, ihre Inhalte sind hier nicht wiedergegeben.",
+            dateiname="Pragmatisches-Projektmanagement-DAW-Skizzenmappe.html")
+"""Inhalte der DAW-Skizzenmappe: Skizzen, Begriffe, Quiz, Quellen."""
+
+SRC = {
+ "pmbok": ("PMI: PMBOK® Guide, Eighth Edition (kostenpflichtig bzw. Mitgliederzugang)", "https://www.pmi.org/standards/pmbok", True),
+ "stacey_de": ("Asana: Stacey-Matrix erklärt (frei zugänglich)", "https://asana.com/de/resources/stacey-matrix", False),
+ "stacey_wiki": ("Wikipedia: Ralph D. Stacey (englisch, frei zugänglich)", "https://en.wikipedia.org/wiki/Ralph_D._Stacey", False),
+ "raci": ("Wikipedia: Responsibility assignment matrix (englisch, frei zugänglich)", "https://en.wikipedia.org/wiki/Responsibility_assignment_matrix", False),
+ "dreieck": ("Haufe Akademie: Das magische Dreieck im Projektmanagement (frei zugänglich)", "https://www.haufe-akademie.de/blog/themen/projekt-prozessmanagement/das-magische-dreieck-im-projektmanagement/", False),
+ "gantt": ("Asana: Gantt-Diagramm, Grundlagen (frei zugänglich)", "https://asana.com/de/resources/gantt-chart-basics", False),
+}
+
+CHAPTERS = [
+ ("c1", "1. Einstieg", [1]),
+ ("c2", "2. Aufgabe, Projekt und Umfeld", [2, 3]),
+ ("c3", "3. Fokus, Dilemmas und Rollen", [4]),
+ ("c4", "4. Steckbrief und Abgrenzung", [5]),
+ ("c5", "5. Einordnen und planen", [6, 7, 8]),
+]
+
+# Skizzen: n, Titel, Zusammenfassung, Gruppenfrage, Lösung, Beispielfragen, Chips (Term-IDs), Hotspots (x,y,w,h,term)
+SK = {
+1: dict(
+ title="Pragmatisches Projektmanagement: Verstehen, Strukturieren, Entscheiden",
+ short="Pragmatisches Projektmanagement",
+ sum="Der Weg im Seminar führt von Verstehen über Strukturieren zu Entscheiden und dann in die Umsetzung. Ela und ihr KI-Roboter begleiten dich dabei, Nutzer zu verstehen, Chancen zu erkennen und neue Räume zu schaffen.",
+ q="Welchen der drei Schritte, Verstehen, Strukturieren oder Entscheiden, überspringst du in deinem Projektalltag am ehesten?",
+ sol="Eine einzige richtige Antwort gibt es nicht. Typisch ist, dass Verstehen übersprungen wird, weil der Druck zur Umsetzung groß ist. Pragmatisch heißt: die Schritte klein halten, aber keinen auslassen.",
+ ex=["Was haben wir verstanden, bevor wir losgelegt haben?", "Wie würden wir das Ganze auf einer Seite ordnen?", "Wer entscheidet was, und bis wann?"],
+ chips=["pragmatisches-pm","verstehen","strukturieren","entscheiden","umsetzung"],
+ hs=[(35,19,31,15,"pragmatisches-pm"),(3,4,27,30,"ela-ki-roboter"),(8,38,19,22,"verstehen"),(30,44,32,19,"strukturieren"),(75,52,21,11,"entscheiden"),(72,28,24,17,"umsetzung"),(67,4,30,24,"neue-raeume"),(21,59,18,12,"nutzer-verstehen"),(25,69,18,12,"chancen-erkennen"),(67,63,29,17,"prototyp")]),
+2: dict(
+ title="Tagesgeschäft, Sonderaufgabe, Projekt",
+ short="Tagesgeschäft, Sonderaufgabe, Projekt",
+ sum="Das Tagesgeschäft ist wiederholbar und wird priorisiert und abgearbeitet. „Mach mal“ ist kein Projekt. Eine Sonderaufgabe (SA) wird moderiert, organisiert und koordiniert und hat ein Briefing und ein Ziel. Ein Vorhaben wie die Elbphilharmonie ist ein Projekt mit mehreren Sonderaufgaben, mehrere Projekte zusammen sind ein Multiprojekt.",
+ q="Dich erreicht die Bitte „Mach mal kurz …“. Woran erkennst du, ob es Tagesgeschäft, Sonderaufgabe oder Projekt ist?",
+ sol="Wiederholbar und priorisierbar: Tagesgeschäft. Einmalig, aber überschaubar, mit Briefing, Start und Ziel: Sonderaufgabe. Groß, mit mehreren Sonderaufgaben, Auftraggeber und einem Ergebnis, das viele erwarten: Projekt.",
+ ex=["Passiert das regelmäßig oder einmalig?", "Gibt es ein Briefing und ein klares Ziel?", "Wer erwartet am Ende ein Ergebnis?"],
+ chips=["tagesgeschaeft","aufgabe","sonderaufgabe","briefing","ziel","projekt","multiprojekt"],
+ hs=[(9,0,33,10,"tagesgeschaeft"),(49,1,43,10,"tagesgeschaeft"),(30,14,16,27,"aufgabe"),(7,32,25,11,"aufgabe"),(19,47,27,22,"sonderaufgabe"),(47,50,46,14,"sonderaufgabe"),(8,69,22,11,"briefing"),(31,76,14,9,"ziel"),(48,42,35,8,"projekt"),(69,89,21,9,"multiprojekt")]),
+3: dict(
+ title="Umfeldanalyse",
+ short="Umfeldanalyse",
+ sum="Wer gehört zum Umfeld? Der Auftraggeber mit Schmerz und Benefit, Entscheider, Fachexperten, Projektleiter, Product Owner, Ressourcen und Team. Organigramm, Project Management Office, Lenkungsausschuss und Portfolio zeigen die Organisation, hier am Beispiel DAW.",
+ q="Wer ist in deinem Projekt Auftraggeber, wer Entscheider, und welchen Schmerz hat der Auftraggeber?",
+ sol="Der Auftraggeber gibt das Projekt in Auftrag und hat einen Schmerz (das Problem, das bleibt, wenn nichts passiert) oder erhofft sich einen Benefit. Der Entscheider trifft die verbindlichen Entscheidungen, er ist im RACI das A (Accountable).",
+ ex=["Wer hat das Problem, und wer hat die Entscheidungsmacht?", "Welchen Nutzen erhofft sich der Auftraggeber konkret?", "Wer muss fachlich mitarbeiten, und wer muss nur informiert werden?"],
+ chips=["umfeldanalyse","auftraggeber","schmerz-benefit","stakeholder","entscheider","projektleiter","product-owner","ressourcen","hybrides-team","organigramm","pmo","lenkungsausschuss","portfolio","dienstleister"],
+ hs=[(10,1,60,19,"umfeldanalyse"),(36,29,21,13,"auftraggeber"),(38,20,26,10,"schmerz-benefit"),(37,43,38,24,"stakeholder"),(36,50,22,9,"entscheider"),(52,50,23,9,"accountable"),(55,66,20,8,"responsible"),(68,10,29,28,"projektleiter"),(69,40,26,22,"product-owner"),(69,56,29,13,"ressourcen"),(77,66,21,13,"ressourcen"),(69,80,29,18,"hybrides-team"),(2,41,18,20,"organigramm"),(19,37,21,20,"pmo"),(2,62,21,18,"lenkungsausschuss"),(3,83,19,13,"portfolio"),(16,19,15,15,"dienstleister"),(40,62,23,14,"fachexperten")]),
+4: dict(
+ title="Fokus, Dilemmas und RACI",
+ short="Fokus, Dilemmas und RACI",
+ sum="Der Fokus fragt: Was muss ich hier denken? Dazu gehören das magische Dreieck aus Inhalt, Kosten und Zeit, die Annahme, dass etwas planbar ist, das Ergebnis und der Wert (Value) des Produkts. Zum Dilemma wird es bei der Kommunikation: Die Zahl der Kanäle wächst mit n × (n − 1) / 2. Das RACI ordnet die Verantwortung.",
+ q="Wie viele Kommunikationskanäle gibt es bei 10 Beteiligten, und wie viele bei 25?",
+ sol="Bei 10 Personen: 10 × 9 / 2 = 45 Kanäle. Bei 25 Personen: 25 × 24 / 2 = 300 Kanäle. Die Zahl wächst viel schneller als die Gruppe, deshalb braucht es Regeln für Kanäle und Verantwortung.",
+ ex=["Über welche Kanäle erreichen wir wen, und was gilt wo als verbindlich?", "Wer ist bei dieser Aufgabe Responsible, wer Accountable?", "Wen müssen wir nur informieren, und wen vorher fragen?"],
+ chips=["fokus","magisches-dreieck","annahme","ergebnis","value","kommunikationskanaele","dilemma","raci","responsible","accountable","consultant","informed"],
+ hs=[(48,26,20,20,"fokus"),(31,12,26,28,"magisches-dreieck"),(12,11,23,13,"annahme"),(10,55,23,12,"annahme"),(3,3,10,30,"projektleiter"),(3,38,16,28,"product-owner"),(25,38,27,32,"value"),(49,3,20,20,"ergebnis"),(74,3,20,25,"kommunikationskanaele"),(71,32,26,22,"kommunikationskanaele"),(63,50,33,10,"dilemma"),(72,61,25,28,"kommunikationskanaele"),(6,74,29,12,"raci"),(4,84,13,14,"responsible"),(17,85,18,13,"accountable"),(29,85,17,12,"consultant"),(48,75,30,24,"informed")]),
+5: dict(
+ title="Canvas, Steckbrief, One Pager",
+ short="Canvas, Steckbrief, One Pager",
+ sum="Canvas, Steckbrief und One Pager fassen ein Projekt auf einer Seite zusammen: Ausgangslage und Wunsch, das Warum, die Idee, Risiken, beteiligte Abteilungen, Regularien, Meilensteine, Vereinbarungen und der Umfang mit In und Out.",
+ q="Welche drei Felder des Steckbriefs kannst du heute schon für dein Projekt ausfüllen, und welches ist am schwersten?",
+ sol="Meist leicht: Ausgangslage, Idee und Warum. Meist schwer: Out (was gehört nicht dazu), Risiko und Regularien. Die Skizze rät, beim Umfang zuerst In und Out zu klären, das ist der erste Fokus.",
+ ex=["Was ist heute, und was soll morgen sein?", "Warum ist das jetzt wichtig, und für wen?", "Was gehört ausdrücklich nicht dazu?"],
+ chips=["projekt-canvas","ist-zustand","soll-zustand","warum","idee","risiko","abteilungen","regularien","meilenstein","vereinbarung","scope"],
+ hs=[(28,26,38,29,"projekt-canvas"),(58,25,14,13,"warum"),(32,2,29,21,"ist-zustand"),(62,7,34,29,"soll-zustand"),(2,5,22,26,"risiko"),(24,21,16,19,"wie"),(5,40,22,20,"idee"),(7,63,26,30,"abteilungen"),(28,72,21,23,"regularien"),(49,66,31,14,"meilenstein"),(49,79,31,15,"vereinbarung"),(66,39,32,24,"scope"),(82,62,15,10,"scope")]),
+6: dict(
+ title="Stacey-Matrix",
+ short="Stacey-Matrix",
+ sum="Die Stacey-Matrix unterscheidet einfach, kompliziert, komplex und chaotisch. Einfach ist das planbare Tagesgeschäft mit Checkliste. Kompliziert braucht eine gemeinsame Sicht, zum Beispiel ein Kanban, und selbstorganisiertes Abarbeiten. Komplex fährt auf Sicht in Sprints. Chaos ist kein Projekt.",
+ q="Ordne drei Aufgaben aus deinem Alltag in die Matrix ein, und begründe kurz.",
+ sol="Beispiele: Reisekosten abrechnen ist einfach (planbar, Checkliste). Das Berichtswesen mit klarem Ziel umstellen ist kompliziert (gemeinsame Sicht, Kanban). Ein neues digitales Angebot bei unklaren Nutzerwünschen ist komplex (auf Sicht, Sprints). Ein akuter Ausfall ohne bekannte Ursache ist chaotisch (erst stabilisieren, kein Projekt).",
+ ex=["Wissen wir, was zu tun ist, oder müssen wir es erst herausfinden?", "Wie viele Beteiligte müssen sich abstimmen?", "Können wir den Weg vorab planen, oder fahren wir auf Sicht?"],
+ chips=["stacey-matrix","einfach","kompliziert","komplex","chaos","tagesgeschaeft","kanban","gemeinsame-sicht","selbstorganisation","auf-sicht-fahren","sprint","checkliste"],
+ hs=[(28,0,47,10,"stacey-matrix"),(1,9,19,9,"einfach"),(1,19,22,19,"tagesgeschaeft"),(1,63,21,26,"checkliste"),(21,9,22,9,"kompliziert"),(22,38,22,23,"kanban"),(23,32,22,7,"gemeinsame-sicht"),(21,61,23,14,"selbstorganisation"),(48,9,22,9,"komplex"),(49,32,28,22,"auf-sicht-fahren"),(49,54,15,9,"sprint"),(74,9,21,12,"chaos"),(74,27,22,10,"chaos")]),
+7: dict(
+ title="Auftraggeber, Management-Sicht und Meilensteine",
+ short="Auftraggeber, Management-Sicht und Meilensteine",
+ sum="Was braucht der Auftraggeber? Eine Aufstellung der Kosten und ein Budget, den Lenkungsausschuss mit Inhalt, Kosten und Zeit und eine vorläufige Umsetzung. Die Management-Sicht zeigt das Gantt-Chart, die Meilensteine zeigen die Zwischenstände, hier am Beispiel Kuchen backen.",
+ q="Welche Meilensteine hat ein Projekt „Kuchen backen“, und woran erkennst du, dass einer erreicht ist?",
+ sol="Laut Skizze: Start, Rezept, Küche klar, Gebacken, Ende. Ein Meilenstein ist erreicht, wenn das Zwischenergebnis prüfbar vorliegt, zum Beispiel das Rezept ausgewählt oder der Kuchen aus dem Ofen.",
+ ex=["Woran merken wir, dass dieser Zwischenstand erreicht ist?", "Welche Sicht braucht das Management, welche das Team?", "Was will der Auftraggeber wirklich wissen, wenn er nach dem Stand fragt?"],
+ chips=["auftraggeber","budget","kostenaufstellung","lenkungsausschuss","vorlaeufige-umsetzung","gantt-chart","meilenstein","wie-der-auftraggeber-denkt"],
+ hs=[(30,22,23,38,"auftraggeber"),(43,19,13,19,"budget"),(0,25,23,36,"kostenaufstellung"),(22,0,33,20,"lenkungsausschuss"),(57,2,40,33,"vorlaeufige-umsetzung"),(0,49,30,9,"gantt-chart"),(0,57,43,38,"gantt-chart"),(44,46,53,41,"meilenstein"),(40,82,32,16,"wie-der-auftraggeber-denkt")]),
+8: dict(
+ title="Briefing, Scope und Checkliste",
+ short="Briefing, Scope und Checkliste",
+ sum="Briefing, Scope (In und Out), die Einordnung in die Stacey-Matrix und der Planner führen zur Checkliste für den Projektstart: Stakeholder (mit dem), Nutzer (für den), Risiko (Bedrohungen und Chancen) und exemplarische Planung.",
+ q="Du übernimmst ein Projekt. Welche Fragen stellst du im Briefing, damit du sicher starten kannst?",
+ sol="Entlang der Checkliste: Mit wem arbeiten wir (Stakeholder)? Für wen machen wir es (Nutzer)? Was bedroht oder begünstigt uns (Risiko)? Wie sieht ein exemplarischer Plan aus? Dazu: Was ist In, was ist Out (Scope), und wo liegt die Aufgabe in der Stacey-Matrix?",
+ ex=["Mit wem arbeiten wir, und wer entscheidet?", "Für wen entsteht das Ergebnis, und was braucht diese Person?", "Welche Bedrohungen und welche Chancen sehen wir?"],
+ chips=["briefing","scope","stacey-matrix","planner","checkliste","stakeholder","nutzer","risiko","exemplarische-planung","projektleiter"],
+ hs=[(15,1,26,22,"briefing"),(41,0,29,26,"scope"),(70,1,28,38,"stacey-matrix"),(24,27,19,18,"planner"),(5,47,12,38,"projektleiter"),(19,47,49,10,"stakeholder"),(19,56,38,9,"nutzer"),(19,63,62,11,"risiko"),(19,72,51,10,"exemplarische-planung")]),
+}
+
+# Begriffe: id -> (Name, Definition, [Quellen])
+T = {
+"pragmatisches-pm": ("Pragmatisches Projektmanagement", "Ein Vorgehen, das mit wenig Aufwand das Wesentliche klärt: erst verstehen, dann strukturieren, dann entscheiden und umsetzen. Im Seminar begleiten Ela und ein KI-Roboter diesen Weg.", ["pmbok"]),
+"ela-ki-roboter": ("Ela und KI-Roboter", "Die beiden Begleitfiguren im Seminar. Ela steht für die Projektperson, der KI-Roboter für die Unterstützung beim Verstehen, Ordnen und Vorbereiten von Entscheidungen.", []),
+"verstehen": ("Verstehen", "Erster Schritt: Situation, Nutzer und Umfeld verstehen, bevor geplant wird.", []),
+"strukturieren": ("Strukturieren", "Zweiter Schritt: Das Verstandene ordnen, zum Beispiel in Ideen, Zusammenhänge, Aufgaben und Ergebnisse.", []),
+"entscheiden": ("Entscheiden", "Dritter Schritt: Aus den geordneten Möglichkeiten wählen und festlegen, was als Nächstes getan wird.", []),
+"umsetzung": ("Umsetzung", "Die Phase, in der das Entschiedene Schritt für Schritt gebaut, getestet und geliefert wird.", []),
+"neue-raeume": ("Neue Räume schaffen", "Platz für Zusammenarbeit und neue Ideen schaffen, zum Beispiel durch Workshops, gemeinsame Boards und passende Arbeitsumgebungen.", []),
+"nutzer-verstehen": ("Nutzer verstehen", "Herausfinden, wer das Ergebnis nutzt, was diese Menschen brauchen und was sie stört.", []),
+"chancen-erkennen": ("Chancen erkennen", "Möglichkeiten sehen, die sich aus dem Verstehen ergeben, zum Beispiel einen größeren Nutzen oder einen einfacheren Weg.", []),
+"prototyp": ("Prototyp", "Ein früher, einfacher Entwurf des Ergebnisses, mit dem man Ideen schnell zeigt und Rückmeldungen einholt, bevor viel Aufwand entsteht.", []),
+
+"tagesgeschaeft": ("Tagesgeschäft", "Wiederholbare Arbeit, die priorisiert und abgearbeitet wird. Es ist planbar und braucht kein Projekt. In der Stacey-Matrix liegt es im Bereich „einfach“.", []),
+"aufgabe": ("Aufgabe", "Eine überschaubare Arbeit, die jemand erledigt. „Mach mal“ ist laut Seminar kein Projekt, sondern eine Aufgabe.", []),
+"sonderaufgabe": ("Sonderaufgabe (SA)", "Eine einmalige, aber überschaubare Aufgabe außerhalb des Tagesgeschäfts. Sie wird moderiert, organisiert und koordiniert und hat ein Briefing und ein Ziel. Ein Projekt besteht oft aus mehreren Sonderaufgaben.", []),
+"briefing": ("Briefing", "Die Einweisung in eine Aufgabe oder ein Projekt: Worum geht es, was ist das Ziel, was gehört dazu, wer ist beteiligt.", []),
+"ziel": ("Ziel", "Das gewünschte Ergebnis am Ende des Wegs von Start zu Ziel. Ohne klares Ziel lässt sich weder planen noch der Erfolg prüfen.", ["pmbok"]),
+"projekt": ("Projekt", "Ein zeitlich begrenztes Vorhaben, das ein einmaliges Ergebnis liefert. Im Seminar ist die Elbphilharmonie das Bild dafür: groß, mit mehreren Sonderaufgaben und vielen Beteiligten.", ["pmbok"]),
+"multiprojekt": ("Multiprojekt", "Mehrere Projekte, die gleichzeitig laufen und sich Ressourcen oder Abhängigkeiten teilen.", ["pmbok"]),
+
+"umfeldanalyse": ("Umfeldanalyse", "Die Untersuchung, wer und was ein Projekt umgibt: Auftraggeber, Entscheider, Fachexperten, Team, Ressourcen und Organisation.", ["pmbok"]),
+"auftraggeber": ("Auftraggeber", "Die Person oder Stelle, die das Projekt beauftragt und bezahlt und die ein Ergebnis erwartet. Sie hat einen Schmerz, den das Projekt lindern soll, und erhofft sich einen Nutzen.", ["pmbok"]),
+"schmerz-benefit": ("Schmerz und Benefit", "Der Schmerz ist das Problem des Auftraggebers, das ohne Projekt bleibt. Der Benefit ist der Nutzen, den er sich vom Projekt erhofft. Beides zu kennen hilft, Ziele und Nutzen zu klären.", []),
+"stakeholder": ("Stakeholder", "Alle Personen, Gruppen oder Organisationen, die ein Projekt beeinflussen oder von ihm betroffen sind. In der Checkliste lautet die Leitfrage: mit dem.", ["pmbok"]),
+"entscheider": ("Entscheider", "Wer verbindlich entscheidet, zum Beispiel über Budget oder Umfang. Im RACI entspricht das dem A (Accountable).", ["raci"]),
+"fachexperten": ("Fachexperten", "Personen mit fachlichem oder technischem Wissen, die zuarbeiten und beraten. Im RACI sind sie oft Responsible (R) oder Consulted (C).", ["raci"]),
+"projektleiter": ("Projektleiter", "Die Person, die ein Projekt führt: Sie plant, organisiert, koordiniert und hält die Beteiligten zusammen.", ["pmbok"]),
+"product-owner": ("Product Owner", "Die Rolle, die den Wert des Produkts verantwortet und festlegt, was gebaut wird und in welcher Reihenfolge. Sie entscheidet auch über Änderungen am Produkt.", []),
+"ressourcen": ("Ressourcen", "Menschen, Zeit, Geld und Material, die ein Projekt braucht. Ressourcen werden verplant, zum Beispiel für ein Quartal, und sind oft knapp.", ["pmbok"]),
+"hybrides-team": ("Hybrides Team", "Ein Team, in dem agiles und klassisches Arbeiten zusammenkommen. Die Skizze zeigt agile Teams und den Gedanken: arbeiten, sofort loslegen und bald liefern.", []),
+"organigramm": ("Organigramm", "Die grafische Darstellung der Organisation mit Bereichen, Stellen und Berichtswegen. Es zeigt, wer wo eingeordnet ist.", []),
+"pmo": ("Project Management Office (PMO)", "Eine Stelle, die Projektmanagement in der Organisation unterstützt, zum Beispiel mit Standards, Vorlagen, Berichten und Überblick über Projekte.", ["pmbok"]),
+"lenkungsausschuss": ("Lenkungsausschuss", "Ein Gremium aus Führungskräften, das ein Projekt steuert und über Inhalt, Kosten und Zeit entscheidet, wenn der Rahmen überschritten wird.", ["pmbok"]),
+"portfolio": ("Portfolio", "Die Gesamtheit aller Projekte und Vorhaben einer Organisation, die gemeinsam priorisiert und gesteuert werden.", ["pmbok"]),
+"dienstleister": ("Dienstleister", "Ein externer oder interner Anbieter, der Leistungen für das Projekt erbringt.", []),
+
+"fokus": ("Fokus", "Die Frage „Was muss ich hier denken?“: den Blick auf das Wesentliche richten, bevor man sich in Einzelheiten verliert.", []),
+"magisches-dreieck": ("Magisches Dreieck", "Das Spannungsfeld aus Inhalt (Leistung), Kosten und Zeit. Verändert man eine Größe, wirkt sich das auf die anderen aus.", ["dreieck"]),
+"annahme": ("Annahme", "Etwas, das man als wahr ansetzt, ohne es sicher zu wissen, zum Beispiel dass etwas planbar ist oder dass sich Anforderungen kaum ändern. Annahmen sollte man sichtbar machen und prüfen.", ["pmbok"]),
+"ergebnis": ("Ergebnis", "Das, was ein Projekt liefert, zum Beispiel eine Studie, ein Produkt, eine App oder ein Service.", []),
+"value": ("Value (Wert des Produkts)", "Der Nutzen, den ein Produkt schafft. Er ergibt sich aus Faktoren wie Markt, Zielgruppe, Ausprägung und Fusionen.", []),
+"kommunikationskanaele": ("Kommunikationskanäle", "Die Zahl möglicher Verbindungen zwischen n Beteiligten: n × (n − 1) / 2. Bei 10 Personen sind es 45, bei 25 Personen 300. Mit der Gruppe wächst der Abstimmungsaufwand schnell. Die Skizze nennt auch Kanäle wie E-Mail, SMS, Portal, Telefon und das Gespräch von Angesicht zu Angesicht.", ["pmbok"]),
+"dilemma": ("Dilemma", "Eine Zwickmühle, in der jede Option einen Preis hat, zum Beispiel zwischen Verantwortung und Kommunikation.", []),
+"raci": ("RACI", "Eine Matrix, die Verantwortung zuordnet: Responsible (führt aus), Accountable (trägt die Gesamtverantwortung), Consulted (wird gefragt) und Informed (wird informiert).", ["raci"]),
+"responsible": ("Responsible (R)", "Wer die Arbeit ausführt. In der Skizze: fachlich.", ["raci"]),
+"accountable": ("Accountable (A)", "Wer für das Ergebnis geradesteht und entscheidet, pro Aufgabe nur eine Person. In der Skizze: juristisch.", ["raci"]),
+"consultant": ("Consulted (C), Berater", "Wer vor einer Entscheidung oder Ausführung gefragt wird und mit seiner Expertise berät.", ["raci"]),
+"informed": ("Informed (I)", "Wer über Stand und Ergebnisse informiert wird, zum Beispiel über Reports, aber nicht mitentscheidet.", ["raci"]),
+
+"projekt-canvas": ("Projekt-Canvas, Steckbrief, One Pager", "Eine einseitige Übersicht über ein Projekt, die Ziel, Nutzen, Umfang, Risiken, Beteiligte, Termine und Vereinbarungen bündelt, damit alle dasselbe Bild haben.", ["pmbok"]),
+"ist-zustand": ("Ist-Zustand (Ausgangslage)", "Die Lage heute: Was ist da, was funktioniert, was nicht.", []),
+"soll-zustand": ("Soll-Zustand (Wunsch)", "Die gewünschte Zukunft: Was soll anders oder besser sein. Zusammen mit dem Ist-Zustand zeigt er die Lücke, die das Projekt schließt.", []),
+"warum": ("Warum", "Der Anlass und Nutzen des Projekts. Beispiele aus der Skizze: Lieferzeiten steigern, Kinderprogramm, Gesetz.", []),
+"risiko": ("Risiko", "Ein Ereignis oder eine Entwicklung, die Ziele beeinflussen kann, als Bedrohung oder als Chance. Die Frage dazu: Was wäre, wenn?", ["pmbok"]),
+"wie": ("Wie", "Die Frage nach dem Weg: Wie kommen wir vom Ist zum Soll?", []),
+"idee": ("Idee", "Der Ausgangsgedanke für ein Vorhaben, oft verbunden mit einem Kosten- oder Nutzengedanken. Eine Idee wird erst durch Prüfung zur Anforderung oder zum Auftrag.", []),
+"abteilungen": ("Abteilungen", "Die Bereiche der Organisation, die beteiligt oder betroffen sind und im Steckbrief genannt werden sollten.", []),
+"regularien": ("Regularien", "Regeln und Normen, die ein Projekt einhalten muss, zum Beispiel DIN, ISO, EN und andere Standards.", []),
+"vereinbarung": ("Vereinbarung", "Eine verbindliche Absprache zwischen Beteiligten, zum Beispiel zu Terminen, Umfang oder Zusammenarbeit.", []),
+"scope": ("Scope (In und Out)", "Der Umfang eines Projekts: Was gehört dazu (In), was bewusst nicht (Out). Die Abgrenzung ist der erste Fokus und verhindert Missverständnisse.", ["pmbok"]),
+
+"stacey-matrix": ("Stacey-Matrix", "Ein Modell von Ralph D. Stacey, das Aufgaben nach Sicherheit über Anforderungen und Technik in einfach, kompliziert, komplex und chaotisch einteilt. Daraus folgt das passende Vorgehen. In der Skizze: einfach abarbeiten, kompliziert terminieren, komplex und chaotisch stoppen und klären.", ["stacey_de","stacey_wiki"]),
+"einfach": ("Einfach (Stacey)", "Klare Ursache und Wirkung, planbar. Das Vorgehen: abarbeiten, zum Beispiel mit einer Checkliste. Typisch ist das Tagesgeschäft.", ["stacey_de"]),
+"kompliziert": ("Kompliziert (Stacey)", "Viele Teile, aber analysierbar. Das Vorgehen: gemeinsame Sicht schaffen, selbstorganisiert abarbeiten und terminieren, zum Beispiel mit einem Kanban.", ["stacey_de"]),
+"komplex": ("Komplex (Stacey)", "Ursache und Wirkung sind erst im Nachhinein erkennbar. Das Vorgehen: auf Sicht fahren, in Sprints arbeiten und kontrolliert vorgehen.", ["stacey_de"]),
+"chaos": ("Chaos (Stacey)", "Keine erkennbaren Zusammenhänge. Laut Skizze ist das kein Projekt: Erst muss Ordnung entstehen.", ["stacey_de"]),
+"kanban": ("Kanban", "Eine Methode, Arbeit auf einem Board mit Spalten (zum Beispiel To do, In Progress, Done) sichtbar zu machen und den Fluss zu steuern.", []),
+"gemeinsame-sicht": ("Gemeinsame Sicht", "Ein Bild der Arbeit, das alle Beteiligten teilen, zum Beispiel ein Board. Es ist die Grundlage fürs selbstorganisierte Arbeiten.", []),
+"selbstorganisation": ("Selbstorganisation (Eigenverantwortung)", "Das Team teilt sich die Arbeit selbst ein und übernimmt Verantwortung für das Abarbeiten, statt von außen gesteuert zu werden.", []),
+"auf-sicht-fahren": ("Auf Sicht fahren", "In unklarem Gelände nur so weit planen, wie man sehen kann, und nach jedem Schritt neu entscheiden.", []),
+"sprint": ("Sprint", "Ein kurzer, fester Arbeitszeitraum, an dessen Ende ein nutzbares Ergebnis steht. Begriff aus Scrum.", []),
+"checkliste": ("Checkliste", "Eine Liste von Punkten, die man abhakt. Sie eignet sich für Planbares und für den Projektstart. Die Checkliste in der Skizze fragt nach Stakeholder, Nutzer, Risiko und exemplarischer Planung.", []),
+
+"budget": ("Budget", "Der finanzielle Rahmen, den der Auftraggeber für das Projekt bereitstellt.", ["pmbok"]),
+"kostenaufstellung": ("Kostenaufstellung", "Eine Liste der erwarteten Kosten des Projekts, aus der sich Budget und Wirtschaftlichkeit ableiten lassen.", []),
+"vorlaeufige-umsetzung": ("Vorläufige Umsetzung", "Eine erste, noch nicht endgültige Vorstellung davon, wie umgesetzt wird. Sie dient als Gesprächsgrundlage mit dem Auftraggeber.", []),
+"gantt-chart": ("Gantt-Chart (Management-Sicht)", "Ein Balkenplan, der Aufgaben auf einer Zeitachse zeigt, mit Abhängigkeiten und Meilensteinen. Er liefert die grobe Management-Sicht auf den Plan.", ["gantt"]),
+"meilenstein": ("Meilenstein", "Ein wichtiger Zeitpunkt, an dem ein Zwischenergebnis vorliegen soll. Im Beispiel Kuchen backen: Start, Rezept, Küche klar, Gebacken, Ende.", ["pmbok"]),
+"wie-der-auftraggeber-denkt": ("Wie der Auftraggeber denkt", "Der Hinweis der Skizze: Finde heraus, wie der Auftraggeber denkt, und richte Plan und Sprache danach aus.", []),
+
+"planner": ("Planner", "Ein digitales Werkzeug, in dem Aufgaben und Termine geplant und verteilt werden.", []),
+"nutzer": ("Nutzer", "Die Menschen, für die das Ergebnis gemacht wird. In der Checkliste lautet die Leitfrage: für den.", []),
+"exemplarische-planung": ("Exemplarische Planung", "Ein beispielhafter Plan, der zeigt, wie das Projekt ablaufen könnte, damit Aufwand, Reihenfolge und Risiken greifbar werden.", []),
+}
+
+# Quiz: Bild-Ausschnitt (Sk, x,y,w,h in %), Frage, richtige Antwort, Falsche, Position der richtigen (0-3), Erklärung
+QUIZ = [
+ (4,(70,59,28,32),"Dieser Ausschnitt zeigt die Formel für Kommunikationskanäle. Wie viele Kanäle ergeben sich bei 12 Beteiligten?","66",["12","78","132"],1,"12 × 11 / 2 = 66. Die Zahl der Kanäle wächst viel schneller als die Gruppe, deshalb braucht man ab einer gewissen Größe Regeln für Kanäle."),
+ (2,(0,0,48,45),"„Mach mal“ ist kein Projekt. Was kennzeichnet laut Skizze das Tagesgeschäft?",
+   "Es ist wiederholbar und wird priorisiert und abgearbeitet.",["Es ist einmalig und hat einen Lenkungsausschuss.","Es besteht aus mehreren Projekten.","Es braucht immer ein Briefing und Meilensteine."],0,"Tagesgeschäft ist Wiederkehrendes: priorisieren und abarbeiten. Einmalige, überschaubare Dinge sind Sonderaufgaben, große Vorhaben mit Auftraggeber sind Projekte."),
+ (6,(19,30,26,50),"Kanban, gemeinsame Sicht und Selbstorganisation: In welchen Bereich der Stacey-Matrix gehört das?",
+   "Kompliziert",["Einfach","Komplex","Chaotisch"],2,"Kompliziert: viele Teile, aber analysierbar. Man schafft eine gemeinsame Sicht und arbeitet selbstorganisiert ab."),
+ (6,(73,7,24,34),"Was gilt laut Skizze für den Bereich „Chaos“?",
+   "Es ist kein Projekt.",["Es wird in Sprints gelöst.","Es wird mit einer Checkliste abgearbeitet.","Es gehört ins Portfolio."],3,"Im Chaos gibt es keine erkennbaren Zusammenhänge. Die Skizze hält fest: kein Projekt, erst muss Ordnung entstehen."),
+ (4,(2,72,56,27),"Wer ist laut Skizze im RACI fachlich Responsible, wer juristisch Accountable?",
+   "R führt fachlich aus, A trägt die Verantwortung und steht für das Ergebnis gerade.",["R entscheidet über das Budget, A informiert nur.","R wird nur informiert, A führt aus.","R und A sind dieselbe Rolle."],0,"Responsible führt aus, Accountable trägt die Gesamtverantwortung, pro Aufgabe sollte das eine Person sein."),
+ (4,(30,10,28,32),"Welche drei Größen bilden das magische Dreieck?",
+   "Inhalt, Kosten und Zeit",["Qualität, Risiko und Stakeholder","Scope, Team und Tool","Plan, Do und Check"],1,"Das magische Dreieck beschreibt das Spannungsfeld aus Inhalt (Leistung), Kosten und Zeit."),
+ (7,(44,46,53,42),"Was ist ein Meilenstein, wie im Beispiel Kuchen backen?",
+   "Ein Zeitpunkt, an dem ein Zwischenergebnis vorliegen soll, etwa Rezept oder Gebacken.",["Eine Tätigkeit, die mehrere Wochen dauert.","Ein Mitglied des Lenkungsausschusses.","Eine Annahme über den Plan."],2,"Meilensteine markieren erreichte Zwischenergebnisse, keine Tätigkeiten. Sie erscheinen im Plan als Punkte auf der Zeitachse."),
+ (7,(0,48,45,48),"Dieser Ausschnitt trägt den Titel „Management Sicht“. Was zeigt ein Gantt-Chart?",
+   "Aufgaben als Balken auf einer Zeitachse, mit Abhängigkeiten",["Wer wem berichtet","Welche Risiken am wahrscheinlichsten sind","Wie viele Kanäle es gibt"],1,"Ein Gantt-Chart ordnet Aufgaben als Balken der Zeit zu und zeigt Reihenfolge und Abhängigkeiten, daher passt er für die Management-Sicht."),
+ (8,(70,0,28,40),"Wie wird bei „einfach“ und „kompliziert“ vorgegangen?",
+   "Einfach: abarbeiten. Kompliziert: Termin setzen.",["Einfach: Termin setzen. Kompliziert: abarbeiten.","Beide: sofort stoppen.","Einfach: Sprint. Kompliziert: Chaos."],2,"Nach der Skizze wird Einfaches abgearbeitet, Kompliziertes mit Termin geplant. Bei komplex und chaotisch heißt es Stopp: erst klären."),
+ (5,(65,38,33,30),"Wofür dient die Aufteilung in „In“ und „Out“?",
+   "Sie grenzt den Umfang ab: Was gehört zum Projekt, was nicht.",["Sie trennt Tagesgeschäft und Projekt.","Sie verteilt die Rollen im RACI.","Sie sortiert Kosten in Ein- und Ausgaben."],3,"Mit In und Out wird der Scope abgegrenzt. Das ist laut Skizze der erste Fokus."),
+ (3,(35,17,42,45),"Was beschreiben „Schmerz“ und „Benefit“ beim Auftraggeber?",
+   "Was ihn belastet und was er sich vom Projekt erhofft.",["Welche Kosten und welche Einnahmen es gibt.","Welche Termine früh und welche spät sind.","Welche Teammitglieder gut und welche schlecht arbeiten."],0,"Schmerz ist das Problem ohne Projekt, Benefit der erhoffte Nutzen. Beides bestimmt, worauf es dem Auftraggeber ankommt."),
+ (8,(16,45,72,42),"In der Checkliste steht: Stakeholder „mit dem“, Nutzer „für den“. Was bedeutet das?",
+   "Mit den Stakeholdern arbeitet man zusammen, für die Nutzer entsteht das Ergebnis.",["Stakeholder bezahlen, Nutzer entscheiden.","Beide sind dieselbe Gruppe.","Nutzer arbeiten mit, Stakeholder nutzen."],1,"Stakeholder sind Beteiligte, mit denen man arbeitet. Nutzer sind die, für die man das Ergebnis herstellt."),
+]
