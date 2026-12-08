@@ -6078,7 +6078,7 @@ window.DENKRAUM_REGISTER = {
       "datei": "tools/story-slicing-lindenfeld.html",
       "titel": "Lindenfeld Lunch: Vom Epic zur fertigen Story",
       "kurztitel": "Lindenfeld: Epic zur Story",
-      "kurz": "Ein Epic der Cafeteria-App wird Schritt für Schritt zu fertigen Stories: Epic und Use Case unterscheiden, in der Use-Case-Werkstatt sehen, welcher Eintrag welches Artefakt füllt (Use Case, Lastenheft, Stakeholder-Analyse, Business Case, Change Request), über Verben zerlegen, mit SPIDR schneiden, Personas zuordnen, mit MoSCoW priorisieren, die Definition of Ready mit SMART und die Definition of Done mit INVEST prüfen. Dazu Qualität und Sicherheit nach ISO/IEC 25010 und 27001, Testfälle, Change Request, Wirkung, Refinement und ein Workflow in Claude Code bis zum Jira-Import. Mit Gruppenfragen, Einzelfrage-Übung und DE/EN.",
+      "kurz": "Ein Epic der Cafeteria-App wird Schritt für Schritt zu fertigen Stories: Epic und Use Case unterscheiden, in der Use-Case-Werkstatt sehen, welcher Eintrag welches Artefakt füllt (Use Case, Lastenheft, Stakeholder-Analyse, Business Case, Change Request), über Verben zerlegen, mit SPIDR schneiden, Personas zuordnen, mit MoSCoW priorisieren, die Definition of Ready mit SMART und die Definition of Done mit INVEST prüfen. Dazu Qualität und Sicherheit nach ISO/IEC 25010 und 27001, Testfälle, Change Request, Wirkung, Refinement (mit DEEP) und ein Workflow in Claude Code bis zum Jira-Import. Neu: durchgehend am echten Fall (US-01 bis US-12, UC-01 bis UC-07, BR-1 bis BR-6, CR-01), Kontextfenster für alle Kennungen, Prüfbretter für SMART und INVEST, Schlangen-Workflow zum Antippen, Vertiefungs-Umschalter und der Blick über die Schulter des Umsetzers (US-06 in SQL, Python und Test). Mit Gruppenfragen, Einzelfrage-Übung und DE/EN.",
       "rubrik": "Requirements & Business-Analyse",
       "bereich": "FA/NFA, User Stories & Traceability",
       "aufStartseite": true,
@@ -6093,7 +6093,7 @@ window.DENKRAUM_REGISTER = {
         "pm",
         "ki"
       ],
-      "dauer": "ca. 2 Std. 40 min komplett (einzelne Abschnitte 5–20 min)",
+      "dauer": "ca. 2 Std. 50 min komplett (einzelne Abschnitte 5–20 min)",
       "haufeSeminare": [
         "3744",
         "9368",
@@ -6134,6 +6134,12 @@ window.DENKRAUM_REGISTER = {
         "Jira",
         "Claude Code",
         "Workflow-Automatisierung",
+        "DEEP",
+        "Story Elaboration",
+        "Entscheidungstabelle",
+        "MASTeR",
+        "Geschäftsregel",
+        "Umsetzung in Code",
         "ISO 25010",
         "ISO 27001"
       ],
@@ -6150,6 +6156,8 @@ window.DENKRAUM_REGISTER = {
         "auditZeileImTool": "2026-11-26",
         "offen": [
           "Erstaudit durch Michaela steht aus (Selbstprüfung am 25.11.2026, Protokoll: tools/Audit-Protokoll_Story-Slicing-Lindenfeld.md)",
+          "Umbau auf den Fall (25.–26.11.2026 Entwurf, 08.12.2026 eingebaut): Kennungen und Zahlen gegen die Originale im Repo (tools/) abgleichen; Seitenzahlen der Fundstellen stammen aus Suchtreffern, nicht aus seitenweiser Lektüre",
+          "Station 13a: Beispielcode ist eine Annahme (Datenmodell nicht gelesen, nicht ausgeführt); Zuordnung der Aktionen zu R1 bis R4 abgeleitet; BR-2-Wortlaut und TF-21 nicht Zelle für Zelle geprüft",
           "Fachliche Prüfung der Beispielinhalte in Station 3a durch Michaela",
           "Epic-Agent (externes Artefakt) ohne DE/EN, vier Footer-Boxen und Audit"
         ]
@@ -6158,7 +6166,7 @@ window.DENKRAUM_REGISTER = {
       "sprecherSkript": true,
       "verwandt": [],
       "geprueft": false,
-      "notiz": "Neu am 25.11.2026 (Upload von Michaela). Durchgängige Lindenfeld-Lunch-Reise vom Epic bis zum Jira-Import. K22 entfällt (Demonstrator mit Übungen), im Handbuch begründet. Keine Persistenz, kein localStorage. Station 3 (Zerlegen) wieder mit Block „Epic oder Use Case“ und Sortierübung; neu am 25.11.2026: Station 3a Use-Case-Werkstatt (animiert, Umschalter Use Case, Lastenheft, Stakeholder-Analyse, Business Case, Change Request: welcher Eintrag welches Artefakt füllt), feste Schalterleiste unten, Link zum Epic-Agenten (separates claude.ai-Artefakt, braucht Internet, noch ohne DE/EN, Footer und Audit). Inhalte der Beispiele (Betriebsrat, 30-Tage-Löschfrist, Zuschuss, Bestellschluss 10:00) sind Beispielwerte und von Michaela fachlich zu prüfen. Teilnehmendenversion: story-slicing-lindenfeld-teilnehmende.html. Audit-Protokoll: tools/Audit-Protokoll_Story-Slicing-Lindenfeld.md. 26.11.2026: Station 3 auf Michaelas schlanke Variante zurückgestellt (ohne Block „Epic oder Use Case?“ und Sortierübung)."
+      "notiz": "Neu am 25.11.2026 (Upload von Michaela). Durchgängige Lindenfeld-Lunch-Reise vom Epic bis zum Jira-Import. K22 entfällt (Demonstrator mit Übungen), im Handbuch begründet. Keine Persistenz, kein localStorage. Station 3 (Zerlegen) wieder mit Block „Epic oder Use Case“ und Sortierübung; neu am 25.11.2026: Station 3a Use-Case-Werkstatt (animiert, Umschalter Use Case, Lastenheft, Stakeholder-Analyse, Business Case, Change Request: welcher Eintrag welches Artefakt füllt), feste Schalterleiste unten, Link zum Epic-Agenten (separates claude.ai-Artefakt, braucht Internet, noch ohne DE/EN, Footer und Audit). Inhalte der Beispiele (Betriebsrat, 30-Tage-Löschfrist, Zuschuss, Bestellschluss 10:00) sind Beispielwerte und von Michaela fachlich zu prüfen. Teilnehmendenversion: story-slicing-lindenfeld-teilnehmende.html. Audit-Protokoll: tools/Audit-Protokoll_Story-Slicing-Lindenfeld.md. 26.11.2026: Station 3 auf Michaelas schlanke Variante zurückgestellt (ohne Block „Epic oder Use Case?“ und Sortierübung). 08.12.2026: Umbau auf den echten Fall Lindenfeld Lunch (US-01 bis US-12, UC-01 bis UC-07, BR-1 bis BR-6, CR-01; frühere eigene Personas, Zuschuss und Bestellschluss 10:00 entfallen), Kontextfenster (Z10), Prüfbretter, Schlangen-Workflow, Vertiefungs-Umschalter (K22), DEEP, Satzschablone und Entscheidungstabelle, Station 13a Blick über die Schulter. Alte Fassung ersetzt. Teilnehmendenversion neu erzeugt. Audit nach K/Z/N steht aus, kein Siegel."
     },
     {
       "id": "story-slicing-lindenfeld-teilnehmende",

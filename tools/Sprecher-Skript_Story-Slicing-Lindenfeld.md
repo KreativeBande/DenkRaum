@@ -14,5 +14,8 @@
 11. Wirkung (ca. 10 Min.): Die Kette von Value bis Impact verfolgen, die Aussagen sortieren, dann die Messung lesen und die Gruppe entscheiden lassen, was zurück ins Backlog geht.
 12. Refinement (ca. 10 Min.): Das Board Schritt für Schritt abspielen; bei jedem Schritt zuerst die Gruppe fragen, dann das Ergebnis zeigen. Zum Schluss die Sortierübung.
 13. Automatisierung (ca. 10 Min.): Den Skill-Entwurf durchgehen; fragen: „Was würden Sie zuerst ins Gedächtnis legen?“
+13a. Blick über die Schulter (ca. 10 Min.): US-06 im SQL-Reiter zeigen, Zeilen antippen und fragen, woher sie kommen. Dann Vorarbeit ausschalten („Akzeptanzkriterien“, „Anforderungen“) und die Gruppe sagen lassen, was der Umsetzer raten müsste. Schnitt US-06a/US-06b zeigen, dann die Rückfragen einzeln stellen, Antwort erst nach der Diskussion aufdecken.
 14. Ausgabe (ca. 5 Min.): Die Karte Schritt für Schritt aufbauen, dann die Datei für Jira zeigen.
 15. Gesamtdurchlauf (ca. 5 Min.): Den Durchlauf abspielen, die Tabelle als Spickzettel mitgeben.
+
+Hinweis: Der Schalter „Kurz/Voll“ in der Seitenleiste blendet die Vertiefungen ein. Im Beamer-Modus bleibt immer die kurze Fassung.
