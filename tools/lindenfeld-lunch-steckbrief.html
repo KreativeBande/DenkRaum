@@ -17,6 +17,11 @@
     --amberbg: #fbf3e6;
     --border: #ccd0dd;
     --grey: #5a5f6e;
+    --nav: #1a2138;
+    --acc: #1e6b52;
+    --acc-ink: #1e6b52;
+    --on-acc: #ffffff;
+    --tile-bg: #e4f1eb;
   }
   html{ color-scheme: light; }
   *{ box-sizing: border-box; }
@@ -30,23 +35,6 @@
     line-height:1.5;
   }
 
-  /* ---------- Topbar: Zurück-Link + Meta-Controls (Pflicht) ---------- */
-  .topbar{
-    display:flex;
-    align-items:center;
-    gap:16px;
-    flex-wrap:wrap;
-    padding:16px 24px 0 24px;
-  }
-  .back-link{
-    display:inline-block;
-    font-size:14px;
-    font-weight:700;
-    color:var(--grey);
-    text-decoration:none;
-  }
-  .back-link:hover{ color:var(--accent); }
-  .meta-controls{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
 
   /* ---------- Signatur oben rechts (Pflicht, K21: immer position:fixed) ---------- */
   .sig{
@@ -66,7 +54,6 @@
   .sig a{ color:var(--accent); text-decoration:none; font-weight:600; }
   @media (max-width:900px){
     .sig{ padding:3px 8px; }
-    .topbar{ padding:16px 235px 0 24px; }
   }
 
   .btn-ghost{
@@ -82,7 +69,7 @@
   }
   .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
 
-  /* ---------- Beamer-Modus-Button (K18, vierstufig, kanonisches Muster) ---------- */
+  /* ---------- Beamer-Modus-Button (K18, dreistufig; Kachel siehe K25) ---------- */
   .beamer-btn{
     background:transparent; border:1.5px solid var(--border);
     color:var(--grey); font-size:15px; font-weight:700;
@@ -91,8 +78,7 @@
   }
   .beamer-btn:hover{ border-color:var(--accent); color:var(--accent); }
   html.beamer .beamer-btn,
-  html.beamer-xl .beamer-btn,
-  html.beamer-xxl .beamer-btn{ background:var(--dark); color:#fff; border-color:var(--dark); }
+  html.beamer-xl .beamer-btn{ background:var(--dark); color:#fff; border-color:var(--dark); }
 
   header.hero{
     background:var(--dark);
@@ -303,7 +289,7 @@
   html.beamer p, html.beamer li,
   html.beamer .field-box .value, html.beamer .persona-card .p-quote,
   html.beamer .closing-box .value,
-  html.beamer .quote-box,
+  html.beamer .quote-box, html.beamer .purpose-box,
   html.beamer td{ font-size:22px; }
   html.beamer h2{ font-size:44px; }
   html.beamer .subtitle, html.beamer .field-box label, html.beamer .persona-card .p-role,
@@ -317,7 +303,7 @@
   html.beamer-xl p, html.beamer-xl li,
   html.beamer-xl .field-box .value, html.beamer-xl .persona-card .p-quote,
   html.beamer-xl .closing-box .value,
-  html.beamer-xl .quote-box,
+  html.beamer-xl .quote-box, html.beamer-xl .purpose-box,
   html.beamer-xl td{ font-size:28px; }
   html.beamer-xl h2{ font-size:54px; }
   html.beamer-xl .subtitle, html.beamer-xl .field-box label, html.beamer-xl .persona-card .p-role,
@@ -327,26 +313,59 @@
   html.beamer-xl header.hero h1{ font-size:40px; }
   html.beamer-xl header.hero p{ font-size:21px; }
 
-  html.beamer-xxl body,
-  html.beamer-xxl p, html.beamer-xxl li,
-  html.beamer-xxl .field-box .value, html.beamer-xxl .persona-card .p-quote,
-  html.beamer-xxl .closing-box .value,
-  html.beamer-xxl .quote-box,
-  html.beamer-xxl td{ font-size:34px; }
-  html.beamer-xxl h2{ font-size:64px; }
-  html.beamer-xxl .subtitle, html.beamer-xxl .field-box label, html.beamer-xxl .persona-card .p-role,
-  html.beamer-xxl .persona-card .p-name, html.beamer-xxl th,
-  html.beamer-xxl .tab-btn, html.beamer-xxl .closing-box .label{ font-size:21px; }
-  html.beamer-xxl .beamer-btn, html.beamer-xxl .btn-ghost{ font-size:20px; min-height:60px; }
-  html.beamer-xxl header.hero h1{ font-size:46px; }
-  html.beamer-xxl header.hero p{ font-size:24px; }
 
   html.beamer{ --grey:#3D4A5C; }
   html.beamer-xl{ --grey:#3D4A5C; }
-  html.beamer-xxl{ --grey:#3D4A5C; }
 
-  html.beamer footer, html.beamer-xl footer, html.beamer-xxl footer,
-  html.beamer .crosslink, html.beamer-xl .crosslink, html.beamer-xxl .crosslink{ display:none; }
+
+  /* ---------- Seitenleiste links (K23) mit Icon-Kacheln (K25) ---------- */
+  body{ padding-left:248px; }
+  nav.sidebar{ position:fixed; left:0; top:0; bottom:0; width:232px; background:var(--nav); color:#ffffff;
+    padding:16px 14px; overflow-y:auto; z-index:400; display:flex; flex-direction:column; gap:14px; }
+  .sb-label{ font-size:14px; font-weight:700; color:#c9cfe3; margin:4px 4px 0; letter-spacing:.02em; }
+  .sb-tabs{ display:flex; flex-direction:column; gap:6px; }
+  nav.sidebar .tab-btn{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; min-height:44px;
+    padding:10px 12px; font-size:16px; font-weight:600; color:#ffffff; background:transparent;
+    border:none; border-left:4px solid transparent; border-radius:10px; cursor:pointer; }
+  nav.sidebar .tab-btn:hover{ background:rgba(255,255,255,.08); }
+  nav.sidebar .tab-btn.active{ background:rgba(255,255,255,.14); border-left-color:#8fd8b8; font-weight:800; }
+  nav.sidebar .tab-btn svg{ width:22px; height:22px; flex:0 0 22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  nav.sidebar .tab-btn:focus-visible, .mtile:focus-visible{ outline:3px solid #ffb300; outline-offset:2px; }
+  .mtiles{ display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:8px; }
+  .mtile{ width:48px; height:48px; border-radius:12px; border:2px solid var(--acc-ink); background:var(--tile-bg);
+    color:var(--acc-ink); display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:0; padding:0; font:800 15px/1 "Segoe UI", Arial, sans-serif; cursor:pointer; }
+  .mtile svg{ width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .mtile[aria-pressed="true"]{ background:var(--acc); border-color:var(--acc); color:var(--on-acc); }
+  .mtile .mt-xl{ font-size:14px; font-weight:800; line-height:1; }
+  .mtile .mt-xl:empty{ display:none; }
+  .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  /* Comiclogo neben der Signatur (K21) */
+  .sig{ display:flex; align-items:center; gap:10px; }
+  .sig .clogo img{ display:block; width:40px; height:auto; border-radius:6px; }
+  @media (max-width:900px){
+    body{ padding-left:80px; }
+    nav.sidebar{ width:72px; padding:10px 8px; align-items:center; }
+    .sb-label, nav.sidebar .tab-btn .lbl{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    nav.sidebar .tab-btn{ justify-content:center; padding:10px 0; border-left-width:3px; }
+    .mtiles{ flex-direction:column; align-items:center; }
+    nav.sidebar .dr-sprung{ padding:4px !important; width:100%; }
+    nav.sidebar .dr-sprung a, nav.sidebar .dr-sprung summary{ font-size:0 !important; padding:8px 0 !important; text-align:center; }
+    nav.sidebar .dr-sprung a::before, nav.sidebar .dr-sprung summary::before{ content:"←"; font-size:20px; }
+    nav.sidebar .dr-sprung small{ display:none; }
+    .sig .clogo img{ width:32px; }
+  }
+  /* Platz für Comiclogo und Signatur oben rechts */
+  header.hero{ padding-right:300px; }
+  @media (max-width:900px){ header.hero{ padding:72px 16px 18px 16px; } }
+  /* Kontextfenster und Rücksprung-Knopf nicht hinter die Seitenleiste legen */
+  #idxpop{ left:264px !important; }
+  #idxback{ left:264px !important; }
+  @media (max-width:900px){ #idxpop{ left:88px !important; right:8px !important; } #idxback{ left:88px !important; } }
+  html.beamer nav.sidebar .tab-btn{ font-size:18px; }
+  html.beamer-xl nav.sidebar .tab-btn{ font-size:20px; }
+  html.beamer footer, html.beamer-xl footer,
+  html.beamer .crosslink, html.beamer-xl .crosslink{ display:none; }
 </style>
 <style id="idx-css">
 a.idx{white-space:nowrap;color:inherit;text-decoration:none;border-bottom:2px dotted currentColor;cursor:pointer;font-weight:inherit;border-radius:3px}
@@ -366,31 +385,30 @@ tr.idx-flash,.idx-flash{animation:idxfl 2.4s ease-out 1}
 #idxpop .ip-b button.go{background:var(--acc,var(--accent,#1F5FBF));color:#fff;border-color:var(--acc,var(--accent,#1F5FBF))}
 html.beamer #idxpop{font-size:22px;max-width:760px}html.beamer #idxpop .ip-h{font-size:22px}html.beamer #idxpop .ip-id{font-size:30px}
 html.beamer-xl #idxpop{font-size:28px;max-width:900px}html.beamer-xl #idxpop .ip-h{font-size:28px}html.beamer-xl #idxpop .ip-id{font-size:36px}
-html.beamer-xxl #idxpop{font-size:34px;max-width:1100px}html.beamer-xxl #idxpop .ip-h{font-size:34px}html.beamer-xxl #idxpop .ip-id{font-size:42px}
 @media (max-width:600px){#idxpop{left:8px;right:8px;bottom:8px;padding:12px 14px}}
 </style>
 </head>
 <body>
 
-<div class="sig"><strong data-i18n="sigName">Michaela Kühn</strong><a href="https://www.michaela-kuehn.com" target="_blank" rel="noopener">www.michaela-kuehn.com</a></div>
+<div class="sig"><a class="clogo" href="https://www.michaela-kuehn.com" target="_blank" rel="noopener"><img src="data:image/jpeg;base64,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" alt="Comiclogo Michaela Kühn"></a><div><strong data-i18n="sigName">Michaela Kühn</strong><a href="https://www.michaela-kuehn.com" target="_blank" rel="noopener">www.michaela-kuehn.com</a></div></div>
 
-<header class="topbar">
-  <a class="back-link" href="../index.html" data-i18n="backlink">← Zurück zur Startseite</a>
-  <div class="meta-controls">
-    <button id="langBtn" type="button" class="btn-ghost" aria-label="Sprache wechseln" title="Sprache wechseln">🌐 EN</button>
-    <button id="beamerBtn" type="button" class="beamer-btn" title="Vergrößert die Darstellung für Präsentationen aus größerer Entfernung — mehrfach klicken für weitere Stufen" aria-label="Beamer-Modus">☀</button>
+<nav class="sidebar" aria-label="Navigation">
+  <div class="sb-label" data-i18n="sbNav">Inhalt</div>
+  <div class="sb-tabs">
+    <button class="tab-btn active" data-tab="steckbrief" type="button" title="Steckbrief"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.8-1.7 5.6-1.7 6.4 0M14 10h4M14 13.5h4"/></svg><span class="lbl" data-i18n="tabSteckbrief">Steckbrief</span></button>
+    <button class="tab-btn" data-tab="businesscase" type="button" title="Business Case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg><span class="lbl" data-i18n="tabBusinessCase">Business Case</span></button>
   </div>
-</header>
+  <div class="mtiles">
+    <button id="langBtn" type="button" class="mtile" aria-pressed="false" aria-label="Sprache: Deutsch. Wechseln zu Englisch" title="Sprache wechseln zu Englisch">DE</button>
+    <button id="beamerBtn" type="button" class="mtile" aria-pressed="false" aria-label="Beamer-Modus: aus. Einschalten" title="Beamer-Modus einschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="2"/><circle cx="15" cy="12" r="2.6"/><path d="M6 11h3M6 17.5l-1.5 2.5M18 17.5l1.5 2.5"/></svg><span class="mt-xl"></span></button>
+    <button id="vertiefungBtn" type="button" class="mtile" aria-pressed="false" aria-label="Vertiefung: kurz. Alle Aufklapper öffnen" title="Vertiefung: alle Aufklapper öffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+  </div>
+</nav>
 
 <header class="hero">
   <h1 data-i18n="pageTitle">Fallwelt-Steckbrief &amp; Business Case — Lindenfeld Systemtechnik GmbH / Lindenfeld Lunch</h1>
   <p data-i18n="pageSubtitle">Referenzseite für die Fallstudienwelt „Lindenfeld Lunch“ (fiktiv) · konsistente Fakten für Fall, Fahrplan und neue Denkraum-Tools</p>
 </header>
-
-<nav class="tabs">
-  <button class="tab-btn active" data-tab="steckbrief" type="button" data-i18n="tabSteckbrief">Steckbrief</button>
-  <button class="tab-btn" data-tab="businesscase" type="button" data-i18n="tabBusinessCase">Business Case</button>
-</nav>
 
 <main>
 
@@ -399,7 +417,7 @@ html.beamer-xxl #idxpop{font-size:34px;max-width:1100px}html.beamer-xxl #idxpop 
     <h2 data-i18n="k76">Steckbrief — Lindenfeld Systemtechnik GmbH</h2>
     <p class="subtitle" data-i18n="k77">Systemtechnik · 1.150 Mitarbeitende · führt die Cafeteria-App Lindenfeld Lunch ein</p>
 
-    <div class="purpose-box" data-i18n="k78">Diese Seite ist kein eigenständiges Trainingstool, sondern eine Referenz: Sie hält die Fakten der Fallwelt Lindenfeld Lunch fest, damit Fall, Durchlauf-Fahrplan und weitere Tools dazu konsistent bleiben. Alle Angaben sind fiktiv; rechtliche Aussagen sind Fallaussagen und nicht geprüft.</div>
+    <div class="purpose-box" data-i18n="k78">Diese Seite ist kein eigenständiges Trainingstool, sondern eine Referenz: Sie hält die Fakten der Fallwelt Lindenfeld Lunch fest, damit Fall, Durchlauf-Fahrplan und weitere Tools dazu konsistent bleiben. Alle Angaben sind fiktiv; rechtliche Aussagen sind Fallaussagen und nicht geprüft. Herkunft: Ohne Vermerk steht ein Wert im Fall; abgeleitete Werte, Annahmen und Begriffe aus Denkräume OS sind gekennzeichnet.</div>
 
     <div class="identity-row">
       <div class="field-box">
@@ -435,7 +453,7 @@ html.beamer-xxl #idxpop{font-size:34px;max-width:1100px}html.beamer-xxl #idxpop 
       </div>
       <div class="field-box">
         <label data-i18n="k15">Zeitlinie (Lehrbeispiel)</label>
-        <span class="value" data-i18n="k16">Release 1 Cafeteria, Release 2 Restaurants und Abonnements, Release 3 Vollausbau. Messfenster der Ziele: 6 und 12 Monate nach Release 1.</span>
+        <span class="value" data-i18n="k16">Release 1 Cafeteria, Release 2 Restaurants und Abonnements, Release 3 Vollausbau. Messfenster der Ziele: 6 und 12 Monate nach Release 1. Stage Gate 6 Monate nach Go-live (Projektmonat 12, M6): Entscheidung über Release 2.</span>
       </div>
       <div class="field-box">
         <span class="anc" id="GZ-1"></span><span class="anc" id="GZ-2"></span><span class="anc" id="GZ-3"></span><span class="anc" id="GZ-4"></span><label data-i18n="k17">Business-Ziel</label>
@@ -450,8 +468,20 @@ html.beamer-xxl #idxpop{font-size:34px;max-width:1100px}html.beamer-xxl #idxpop 
         <span class="value" data-i18n="k183">L-1 Datensparsamkeit · L-2 Mitbestimmung (Betriebsrat früh einbinden) · L-3 keine Leistungs- und Verhaltenskontrolle · L-4 Entscheiden nach Daten, nicht nach Lautstärke. Nur L-3 ist im Fall nummeriert, die übrigen Nummern sind abgeleitet.</span>
       </div>
       <div class="field-box">
+        <label data-i18n="k184">Erfolgsmaß EM-1</label>
+        <span class="value" data-i18n="k185">EM-1 Nutzungsquote (entspricht KR1.2): Anteil der Gäste, die per App bestellen. Start 0 %, Endziel 50 %, Schwelle am Stage Gate 35 %.</span>
+      </div>
+      <div class="field-box">
+        <label data-i18n="k186">Stage Gate G6 (Release 2)</label>
+        <span class="value" data-i18n="k187">Grün nur bei EM-1 mindestens 35 %, GZ-1 höchstens 26,5 % und GZ-4 mindestens 770 Gästen pro Tag; eine ungeklärte Beschwerde nach L-3 verhindert Grün. Die 26,5 % sind die Freigabeschwelle, das Ziel von GZ-1 bleibt unter 20 %. Die Ampel allein entscheidet nicht; Abweichungen begründet die Sponsorin schriftlich.</span>
+      </div>
+      <div class="field-box">
+        <label data-i18n="k188">Gates (Gateplan)</label>
+        <span class="value" data-i18n="k189">G0 Entscheidung (vor Monat 0) · G1 Projektauftrag (M0) · G2 Anforderungsbasis (M1) · G3 Pflichtenheft (M2) · G4 Abnahme und Go-live (Monat 5 bis 6) · G5 Check-in (Monat 9) · G6 Stage Gate (Monat 12). G steht nur für Gates; die Schleusen zwischen den Denkräumen heißen S1 bis S6 (aus Denkräume OS, nicht aus dem Fall).</span>
+      </div>
+      <div class="field-box">
         <label data-i18n="k19">Wiederkehrende Systemelemente</label>
-        <span class="value" data-i18n="k20">16 funktionale und 9 nichtfunktionale Anforderungen, 6 Geschäftsregeln (BR-1 bis BR-6), 8 Epics, 12 User Stories, 21 Testfälle, Hebel je Story, Änderungsanfrage CR-01</span>
+        <span class="value" data-i18n="k20">16 funktionale und 9 nichtfunktionale Anforderungen im Fall (NFR-01 bis NFR-09), dazu im Pflichtenheft NFR-10 (abgeleitet aus CR-01) und NFR-11 (Annahme, aus der Vision 2050), 6 Geschäftsregeln (BR-1 bis BR-6), 8 Epics, 12 User Stories, 21 Testfälle, Hebel je Story, Änderungsanfrage CR-01</span>
       </div>
       <div class="field-box">
         <label data-i18n="k21">Regulatorischer Rahmen</label>
@@ -489,7 +519,7 @@ html.beamer-xxl #idxpop{font-size:34px;max-width:1100px}html.beamer-xxl #idxpop 
       <div class="persona-card">
         <div class="p-name">Gudrun Stahl</div>
         <div class="p-role" data-i18n="k33">Leiterin Entgeltabrechnung</div>
-        <div class="p-quote" data-i18n="k34">Hat keine Kapazität für eine Lohnabzugs-Schnittstelle; das beeinflusst die Zahlungsarten.</div>
+        <div class="p-quote" data-i18n="k34">Hat keine Kapazität für eine Lohnabzugs-Schnittstelle; das beeinflusst die Zahlungsarten. Ihre Aufgaben ES-1 bis ES-8 (41 h bei 36 h Kapazität, Station 10) sind eine Annahme.</div>
       </div>
       <div class="persona-card">
         <div class="p-name">Nadine Koch</div>
@@ -528,11 +558,11 @@ html.beamer-xxl #idxpop{font-size:34px;max-width:1100px}html.beamer-xxl #idxpop 
     <p data-i18n="k86">640 Gäste × 220 Tage × 4,50 € Wareneinsatz ergeben 633.600 € pro Jahr, bei den angestrebten 900 Gästen (GZ-4) sind es 891.000 €; 33 % davon landen im Abfall. Ein Mittagessen dauert im Schnitt 65 Minuten, davon etwa 20 für Wege, Warten und Bezahlen. Die Cafeteria kostet zusätzlich 540.000 € pro Jahr im Betrieb. Heike Brandl will wissen, was drei Optionen für die App bringen.</p>
 
     <h2 data-i18n="k87">Szenarienvergleich</h2>
-    <table><thead><tr><th data-i18n="k43"> </th><th data-i18n="k44">Szenario A – ohne Zielsteuerung</th><th data-i18n="k45">Szenario B – zielgesteuert mit Hebel und Stage Gate</th></tr></thead><tbody><tr><td class="rowlabel" data-i18n="k46">Zielklärung</td><td data-i18n="k47">Funktionen nach Zuruf; „weniger Schlange, weniger Abfall“ bleibt ohne Zahl</td><td data-i18n="k48">GZ-1 bis GZ-4 mit Ausgangswert, Zielwert und Frist; jedes Ziel hat eine Verantwortliche</td></tr><tr><td class="rowlabel" data-i18n="k49">Priorisierung</td><td data-i18n="k50">Reihenfolge nach Lautstärke der Stakeholder</td><td data-i18n="k51">Hebel je Story aus den OKR-Check-ins macht die Reihenfolge diskutierbar; Pflichtstories wie US-03 bleiben bewusst drin</td></tr><tr><td class="rowlabel" data-i18n="k52">Nutzennachweis</td><td data-i18n="k53">Nach Release 1 ist unklar, ob Abfall und Zeit sich bewegt haben</td><td data-i18n="k54">Stage Gate nach 6 Monaten mit gemessenem Abfallanteil und gemessener Zeit je Mittagessen</td></tr><tr><td class="rowlabel" data-i18n="k55">Änderung</td><td data-i18n="k56">CR-01 (Vorlaufzeit 60 → 90 Minuten) wird nach Lautstärke entschieden</td><td data-i18n="k57">CR-01 wird gegen GZ-1 und GZ-3 abgewogen; genehmigt mit Bedingung: 90 Minuten für Release 1, nach drei Monaten neu entschieden</td></tr><tr><td class="rowlabel" data-i18n="k58">Stakeholder-Effekt</td><td data-i18n="k59">Betriebsrat und Datenschutz melden sich erst nach dem Start</td><td data-i18n="k60">Betriebsrat, Datenschutz und Entgeltabrechnung sind vor der ersten Anforderungsrunde eingebunden</td></tr></tbody></table>
+    <table><thead><tr><th data-i18n="k43"> </th><th data-i18n="k44">Szenario A – ohne Zielsteuerung</th><th data-i18n="k45">Szenario B – zielgesteuert mit Hebel und Stage Gate</th></tr></thead><tbody><tr><td class="rowlabel" data-i18n="k46">Zielklärung</td><td data-i18n="k47">Funktionen nach Zuruf; „weniger Schlange, weniger Abfall“ bleibt ohne Zahl</td><td data-i18n="k48">GZ-1 bis GZ-4 mit Ausgangswert, Zielwert und Frist; jedes Ziel hat eine Verantwortliche</td></tr><tr><td class="rowlabel" data-i18n="k49">Priorisierung</td><td data-i18n="k50">Reihenfolge nach Lautstärke der Stakeholder</td><td data-i18n="k51">Hebel je Story aus den OKR-Check-ins macht die Reihenfolge diskutierbar; Pflichtstories wie US-03 bleiben bewusst drin</td></tr><tr><td class="rowlabel" data-i18n="k52">Nutzennachweis</td><td data-i18n="k53">Nach Release 1 ist unklar, ob Abfall und Zeit sich bewegt haben</td><td data-i18n="k54">Stage Gate 6 Monate nach Go-live (Projektmonat 12) mit gemessenem Abfallanteil und gemessener Zeit je Mittagessen</td></tr><tr><td class="rowlabel" data-i18n="k55">Änderung</td><td data-i18n="k56">CR-01 (Vorlaufzeit 60 → 90 Minuten) wird nach Lautstärke entschieden</td><td data-i18n="k57">CR-01 wird gegen GZ-1 und GZ-3 abgewogen; genehmigt mit Bedingung: 90 Minuten für Release 1, nach drei Monaten neu entschieden</td></tr><tr><td class="rowlabel" data-i18n="k58">Stakeholder-Effekt</td><td data-i18n="k59">Betriebsrat und Datenschutz melden sich erst nach dem Start</td><td data-i18n="k60">Betriebsrat, Datenschutz und Entgeltabrechnung sind vor der ersten Anforderungsrunde eingebunden</td></tr></tbody></table>
 
     <h2 data-i18n="k88">Quantifizierter Impact (Planungsannahmen des Fallbeispiels)</h2>
-    <table><thead><tr><th data-i18n="k61">Kostenfaktor / Nutzen</th><th data-i18n="k62">Ohne Steuerung bzw. Ausgangslage</th><th data-i18n="k63">Mit Zielsteuerung bzw. Plan</th></tr></thead><tbody><tr><td class="rowlabel" data-i18n="k64">Abfall (GZ-1)</td><td data-i18n="k65">Wareneinsatz 633.600 € pro Jahr (bei 900 Gästen 891.000 €), davon 33 % Abfall = 209.088 € pro Jahr (294.030 € bei 900 Gästen), ohne Steuerung unverändert</td><td data-i18n="k66">Plan 20 %: 115.830 € pro Jahr gespart; Stretch 15 %: 160.380 € pro Jahr (bei 900 Gästen; bei 640: 82.368 € und 114.048 €)</td></tr><tr><td class="rowlabel" data-i18n="k67">Option A (Investition 380.000 €)</td><td data-i18n="k68">Betrieb 60.000 € pro Jahr; Kapitalwert bei 0 % Zeitverwertung −17.454 € (bei 900 Gästen; bei 640: −134.732 €)</td><td data-i18n="k69">Kapitalwert bei 10 % Zeitverwertung 546.096 €, bei 25 % 1.391.421 €; Break-even bei 0,3 % (bei 640 Gästen: 3,3 %)</td></tr><tr><td class="rowlabel" data-i18n="k70">Option B und C im Vergleich</td><td data-i18n="k71">B: 670.000 € Investition, Break-even 3,1 %; C: 910.000 €, Break-even 5,1 % (bei 640 Gästen: 6,7 % und 10,1 %)</td><td data-i18n="k72">Empfehlung Option A mit Stage Gate nach 6 Monaten</td></tr><tr class="total"><td class="rowlabel" data-i18n="k73">Geschätzte Gesamtwirkung</td><td data-i18n="k74">—</td><td data-i18n="k75">Planeinsparung bei Abfall plus nicht gemessener Zeitnutzen; wirtschaftlich tragfähig bei Option A ab 0,3 % Zeitverwertung, wenn GZ-4 erreicht wird (sonst ab 3,3 %)</td></tr></tbody></table>
-    <p class="note" data-i18n="k89">Hinweis: Die Zahlen sind Planungsannahmen des Trainingsfalls (Diskontsatz 6 %, fünf Jahre), keine Prognose und keine Anlageberatung. Der Anteil der Zeitverwertung ist nicht gemessen, und wie viel des Gästezuwachses die App bewirkt, ist offen; deshalb das Stage Gate nach 6 Monaten.</p>
+    <table><thead><tr><th data-i18n="k61">Kostenfaktor / Nutzen</th><th data-i18n="k62">Ohne Steuerung bzw. Ausgangslage</th><th data-i18n="k63">Mit Zielsteuerung bzw. Plan</th></tr></thead><tbody><tr><td class="rowlabel" data-i18n="k64">Abfall (GZ-1)</td><td data-i18n="k65">Wareneinsatz 633.600 € pro Jahr (bei 900 Gästen 891.000 €), davon 33 % Abfall = 209.088 € pro Jahr (294.030 € bei 900 Gästen), ohne Steuerung unverändert</td><td data-i18n="k66">Plan 20 %: 115.830 € pro Jahr gespart; Stretch 15 %: 160.380 € pro Jahr (bei 900 Gästen; bei 640: 82.368 € und 114.048 €)</td></tr><tr><td class="rowlabel" data-i18n="k67">Option A (Investition 380.000 €)</td><td data-i18n="k68">Betrieb 60.000 € pro Jahr; Kapitalwert bei 0 % Zeitverwertung −17.454 € (bei 900 Gästen; bei 640: −134.732 €)</td><td data-i18n="k69">Kapitalwert bei 10 % Zeitverwertung 546.096 €, bei 25 % 1.391.421 €; Break-even bei 0,3 % (bei 640 Gästen: 3,3 %)</td></tr><tr><td class="rowlabel" data-i18n="k70">Option B und C im Vergleich</td><td data-i18n="k71">B: 670.000 € Investition, Break-even 3,1 %; C: 910.000 €, Break-even 5,1 % (bei 640 Gästen: 6,7 % und 10,1 %)</td><td data-i18n="k72">Empfehlung Option A mit Stage Gate 6 Monate nach Go-live (Projektmonat 12)</td></tr><tr class="total"><td class="rowlabel" data-i18n="k73">Geschätzte Gesamtwirkung</td><td data-i18n="k74">—</td><td data-i18n="k75">Planeinsparung bei Abfall plus nicht gemessener Zeitnutzen; wirtschaftlich tragfähig bei Option A ab 0,3 % Zeitverwertung, wenn GZ-4 erreicht wird (sonst ab 3,3 %)</td></tr></tbody></table>
+    <p class="note" data-i18n="k89">Hinweis: Die Zahlen sind Planungsannahmen des Trainingsfalls (Diskontsatz 6 %, fünf Jahre), keine Prognose und keine Anlageberatung. Der Anteil der Zeitverwertung ist nicht gemessen, und wie viel des Gästezuwachses die App bewirkt, ist offen; deshalb das Stage Gate 6 Monate nach Go-live (Projektmonat 12).</p>
 
     <h2 data-i18n="k90">Weicher Impact</h2>
     <ul class="impact-list">
@@ -567,7 +597,6 @@ html.beamer-xxl #idxpop{font-size:34px;max-width:1100px}html.beamer-xxl #idxpop 
   <div class="footer-sig">
     <strong data-i18n="sigName">Michaela Kühn</strong> · <a href="https://www.michaela-kuehn.com" data-i18n="sigLink">www.michaela-kuehn.com</a><br>
     <span data-i18n="normList">ISO/IEC 25010:2023 · IREB CPRE · BABOK® v3 · OKR · Five Case Model</span><br>
-    <span data-i18n="auditLine">Zuletzt geprüft: 22.10.2026 · Status: ✅ Zertifiziert · Details siehe Audit-Protokoll</span>
   </div>
   <div class="footer-details">
     <details class="footer-box">
@@ -579,17 +608,17 @@ Nutzerin will ein Fallwelt-Profil wie bei Vantera/TalentMatch AI, damit Fall, Du
 
 STRUKTUR
 - Grundmuster wie tools/vantera-talentmatch-steckbrief.html: Topbar, dunkler Hero, zwei Tabs (Steckbrief / Business Case), Footer mit vier Boxen plus Glossar, Crosslink-Block vor dem Footer.
-- Tab Steckbrief: Faktenraster (Unternehmen, Produkt, Einstufung, Branche, Größe, Anwendungsfall, Prozess, Zeitlinie, Business-Ziel, Systemelemente, Regulatorik, Werkzeuge) als Lesefelder, Karten für neun Stakeholder mit Rolle und Interesse (keine erfundenen Zitate), Kernsatz.
+- Tab Steckbrief: Faktenraster (Unternehmen, Produkt, Einstufung, Branche, Größe, Anwendungsfall, Prozess, Zeitlinie, Business-Ziel, Vision 2050, Leitplanken, Erfolgsmaß EM-1, Stage Gate G6, Gates G0–G6, Systemelemente, Regulatorik, Werkzeuge) als Lesefelder, Karten für neun Stakeholder mit Rolle und Interesse (keine erfundenen Zitate), Kernsatz.
 - Tab Business Case: Ausgangssituation, Szenarienvergleich (ohne Zielsteuerung / zielgesteuert), quantifizierter Impact, weicher Impact, Kernaussage.
 
 FAKTENBASIS (aus dem Fall BA/RE-Case Lindenfeld Lunch, per Skript berechnet)
-640 Gäste/Tag, Ziel GZ-4: 900; 220 Tage, 4,50 EUR Wareneinsatz je Gast = 633.600 EUR/Jahr (891.000 EUR bei 900 Gästen); Abfall 33 % = 209.088 EUR (294.030 EUR bei 900 Gästen); Planeinsparung bei 900 Gästen 115.830 EUR (auf 20 %), Stretch 160.380 EUR (auf 15 %); bei 640 Gästen 82.368 und 114.048 EUR; Betriebskosten 540.000 EUR/Jahr; 65 Minuten je Mittagessen; Diskontsatz 6 %; Optionen A/B/C Investition 380.000/670.000/910.000 EUR; Kapitalwerte, Break-even bei 900 Gästen 0,3/3,1/5,1 % (bei 640 Gästen 3,3/6,7/10,1 %); Empfehlung Option A mit Stage Gate nach 6 Monaten.
+640 Gäste/Tag, Ziel GZ-4: 900; 220 Tage, 4,50 EUR Wareneinsatz je Gast = 633.600 EUR/Jahr (891.000 EUR bei 900 Gästen); Abfall 33 % = 209.088 EUR (294.030 EUR bei 900 Gästen); Planeinsparung bei 900 Gästen 115.830 EUR (auf 20 %), Stretch 160.380 EUR (auf 15 %); bei 640 Gästen 82.368 und 114.048 EUR; Betriebskosten 540.000 EUR/Jahr; 65 Minuten je Mittagessen; Diskontsatz 6 %; Optionen A/B/C Investition 380.000/670.000/910.000 EUR; Kapitalwerte, Break-even bei 900 Gästen 0,3/3,1/5,1 % (bei 640 Gästen 3,3/6,7/10,1 %); Empfehlung Option A mit Stage Gate 6 Monate nach Go-live (Projektmonat 12). EM-1 Nutzungsquote = KR1.2, Endziel 50 %; G6-Regel: Grün nur bei EM-1 ≥ 35 %, GZ-1 ≤ 26,5 % (Freigabeschwelle, Ziel unter 20 %), GZ-4 ≥ 770 Gäste/Tag, keine ungeklärte L-3-Beschwerde; Gates G0 (vor Monat 0), G1 M0, G2 M1, G3 M2, G4 Monat 5–6, G5 Monat 9, G6 Monat 12; NFR-10 abgeleitet aus CR-01, NFR-11 Annahme aus Vision 2050; ES-1 bis ES-8 = Aufgaben von Gudrun Stahl (Annahme).
 
 DESIGN-VORGABEN
-Weißer Grund, color-scheme light, eigene Akzentfarbe (Grün), Radius 16px Karten, 999px Meta-Controls, 4px Akzentboxen, Text mindestens 16px (sekundär 14px), vierstufiger Beamer-Modus, Signatur position:fixed (K21), DE/EN ohne Reload, deutscher Inhalt ohne JS lesbar.
+Weißer Grund, color-scheme light, eigene Akzentfarbe (Grün), Radius 16px Karten, 999px Meta-Controls, 4px Akzentboxen, Text mindestens 16px (sekundär 14px), Navigation und Meta-Schalter links in einer Seitenleiste (K23) als Icon-Kacheln Sprache, Beamer, Vertiefung (K25, Vertiefung öffnet die Aufklapper), dreistufiger Beamer-Modus (K18), Comiclogo und Signatur position:fixed oben rechts (K21), DE/EN ohne Reload, deutscher Inhalt ohne JS lesbar.
 
 NICHT TUN
-Keine echten Firmennamen; keine erfundenen Zitate; keine Rechtsberatung; DSGVO, BetrVG, WCAG, LMIV und PCI DSS nur als Fallaussagen kennzeichnen; keine Einstufung nach EU AI Act behaupten; keine Zahlen von Hand tippen, die aus dem Fall berechnet werden.</div>
+Keine echten Firmennamen; keine erfundenen Zitate; keine Rechtsberatung; DSGVO, BetrVG, WCAG, LMIV und PCI DSS nur als Fallaussagen kennzeichnen; keine Einstufung nach EU AI Act behaupten; keine Zahlen von Hand tippen, die aus dem Fall berechnet werden; Fakten nur nach Rückfrage „Fallfakt oder Gedankenspiel?“ ändern.</div>
     </details>
     <details class="footer-box">
       <summary class="footer-summary" data-i18n="k159">Handbuch</summary>
@@ -599,7 +628,7 @@ Aufbau: Der Reiter Steckbrief liefert das Faktenraster und die neun Personen. De
 
 Didaktische Konstruktion: Der Fall trägt das ganze Portfolio (Vision, Stakeholder, Anforderungen, Qualität, Stories, Prozess, OKR, Wirtschaft, Änderung, KI, Rolle). Der Durchlauf-Fahrplan ordnet den Phasen die DenkRaum-Werkzeuge zu.
 
-Nachbau-Tipp: Zahlen nie von Hand tippen, sondern aus einer Datenquelle berechnen und die Seite daraus erzeugen. Rechtsaussagen bleiben Fallaussagen, bis sie geprüft sind.</div>
+Pflege: Der BA/RE-Case ist der Ursprung der Fakten, diese Seite das Faktenblatt dazu. Ändert sich ein Fakt im Fall, wird diese Seite im selben Schritt angepasst, aber erst nach der Rückfrage, ob es ein Fallfakt oder ein Gedankenspiel ist. Ein Gedankenspiel ändert weder den Fall noch diese Seite. Zahlen werden aus dem Fall berechnet, nicht von Hand getippt. Rechtsaussagen bleiben Fallaussagen.</div>
     </details>
     <details class="footer-box">
       <summary class="footer-summary" data-i18n="k161">Vortrags-Skript</summary>
@@ -613,7 +642,7 @@ Nachbau-Tipp: Zahlen nie von Hand tippen, sondern aus einer Datenquelle berechne
 „Neun Personen mit gegensätzlichen Interessen. Frage an die Gruppe: Wen sprechen Sie zuerst, und warum?“ Lösung: Betriebsrat und Datenschutz früh, weil sie Umfang und Zeitplan ändern können; Entgeltabrechnung früh, weil dort keine Kapazität für eine Schnittstelle ist.
 
 (Klick: Reiter Business Case.)
-„Warum lohnt sich das? Wareneinsatz 633.600 Euro im Jahr, bei 900 Gästen 891.000, ein Drittel davon Abfall. Option A rechnet sich ab 0,3 Prozent Zeitverwertung, wenn wir die 900 Gäste erreichen; bleibt es bei 640, erst ab 3,3 Prozent. Beides kennen wir nicht, deshalb das Stage Gate nach sechs Monaten.“ Frage an die Gruppe: Welche Annahmen tragen den Business Case am stärksten? Lösung: das Gästeziel GZ-4 und die Zeitverwertung; bei 0 Prozent ist Option A knapp negativ, bei 10 Prozent deutlich positiv.
+„Warum lohnt sich das? Wareneinsatz 633.600 Euro im Jahr, bei 900 Gästen 891.000, ein Drittel davon Abfall. Option A rechnet sich ab 0,3 Prozent Zeitverwertung, wenn wir die 900 Gäste erreichen; bleibt es bei 640, erst ab 3,3 Prozent. Beides kennen wir nicht, deshalb das Stage Gate sechs Monate nach Go-live, im Projektmonat 12. Release 2 gibt es nur, wenn mindestens 35 Prozent per App bestellen, der Abfall höchstens 26,5 Prozent beträgt und mindestens 770 Gäste am Tag kommen.“ Frage an die Gruppe: Welche Annahmen tragen den Business Case am stärksten? Lösung: das Gästeziel GZ-4 und die Zeitverwertung; bei 0 Prozent ist Option A knapp negativ, bei 10 Prozent deutlich positiv.
 
 Übergang: „Jetzt gehen wir in den Fall selbst.“
 
@@ -625,19 +654,19 @@ Regie: Zahlen sind Planungsannahmen, das ausdrücklich sagen. Rechtliche Begriff
         <table class="footer-table">
           <thead><tr><th data-i18n="k163">Framework/Quelle</th><th data-i18n="k164">Fassung/Status</th><th data-i18n="k165">Prüfstatus</th></tr></thead>
           <tbody>
-            <tr><td>ISO/IEC 25010:2023 (<a href="https://www.iso.org/standard/78176.html" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr1v">Edition 2, veröffentlicht November 2023 (Stufe 60.60); Vorgängerfassung 2011 zurückgezogen.</td><td data-i18n="nr1s">✔ geprüft 17.10.2026 (ISO-Seite abgerufen)</td></tr>
-            <tr><td>IREB CPRE Foundation Level Lehrplan (<a href="https://cpre.ireb.org/en/downloads-and-resources/downloads" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr2v">Version 3.3.0 laut IREB-Downloadseite (Datum 03.07.2026 aus früherer Prüfung, auf der Seite nicht angegeben).</td><td data-i18n="nr2s">✔ Version geprüft 17.10.2026 (Seite abgerufen)</td></tr>
-            <tr><td>BABOK Guide v3 (IIBA) (<a href="https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr3v">Die IIBA-Seite führt v3 mit Errata; eine neuere Fassung wird dort nicht genannt.</td><td data-i18n="nr3s">✔ geprüft 17.10.2026 (Seite abgerufen; „current“ steht dort nicht ausdrücklich)</td></tr>
-            <tr><td>HM Treasury: Guidance on developing business cases (Five Case Model) (<a href="https://www.gov.uk/government/publications/guidance-on-developing-business-cases" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr4v">Zuletzt aktualisiert am 30.06.2026; Leitfaden zu Projekten und Programmen auf Basis des Five Case Model.</td><td data-i18n="nr4s">✔ geprüft 17.10.2026 (Seite abgerufen)</td></tr>
-            <tr><td>Google re:Work: Set goals with OKRs (<a href="https://rework.withgoogle.com/en/guides/set-goals-with-okrs" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr5v">Bewertung 0,0 bis 1,0; „Sweet Spot“ 60 bis 70 %; drei bis fünf Objectives.</td><td data-i18n="nr5s">✔ geprüft 17.10.2026 (Seite abgerufen)</td></tr>
-            <tr><td>WCAG 2.2 (<a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr6v">W3C-Empfehlung vom 12.12.2024; Stufe AA als Zielwert in NFR-06 (Fallaussage).</td><td data-i18n="nr6s">✔ geprüft 17.10.2026 (W3C-Seite abgerufen; Seite nennt 2.1 als Vorgänger)</td></tr>
-            <tr><td>DSGVO (EU) 2016/679 (<a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr7v">Verordnung vom 27.04.2016, Inkrafttreten 24.05.2016. Im Steckbrief nur als Fallaussage erwähnt; keine Artikel zitiert.</td><td data-i18n="nr7s">✔ Titel und Datum geprüft 17.10.2026 (EUR-Lex); Geltungsstatus nicht gesondert geprüft</td></tr>
-            <tr><td>BetrVG § 87 Abs. 1 Nr. 6 (<a href="https://www.gesetze-im-internet.de/betrvg/__87.html" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr8v">Mitbestimmung bei „technischen Einrichtungen, die dazu bestimmt sind, das Verhalten oder die Leistung der Arbeitnehmer zu überwachen“.</td><td data-i18n="nr8s">✔ Wortlaut geprüft 17.10.2026 (gesetze-im-internet.de; Seite nennt keinen Stand)</td></tr>
-            <tr><td>LMIV (EU) Nr. 1169/2011 (<a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr9v">Verordnung vom 25.10.2011 über die Information der Verbraucher über Lebensmittel; Inkrafttreten 12.12.2011. Anwendung auf App-Bestellungen mit der Behörde zu klären.</td><td data-i18n="nr9s">✔ Titel und Daten geprüft 17.10.2026 (EUR-Lex); Inhalt von Anhang II nicht abgerufen und im Steckbrief nicht behauptet</td></tr>
-            <tr><td>PCI DSS v4.0.1 (<a href="https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr10v">Veröffentlicht 11.06.2024; der Blog kündigt die Ablösung von v4.0 zum 31.12.2024 an.</td><td data-i18n="nr10s">✔ geprüft 17.10.2026 (PCI-SSC-Blog); Websuche ergab keine neuere Fassung</td></tr>
+            <tr><td>ISO/IEC 25010:2023 (<a href="https://www.iso.org/standard/78176.html" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr1v">Edition 2, veröffentlicht November 2023, Stufe 60.60 (gültig); keine Überarbeitung angekündigt. Vorgängerfassung 2011 zurückgezogen.</td><td data-i18n="nr1s">✔ geprüft 15.12.2026</td></tr>
+            <tr><td>IREB CPRE Foundation Level Lehrplan (<a href="https://cpre.ireb.org/en/downloads-and-resources/downloads" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr2v">Version 3.3.0 laut IREB-Downloadseite.</td><td data-i18n="nr2s">✔ geprüft 15.12.2026</td></tr>
+            <tr><td>BABOK Guide v3 (IIBA) (<a href="https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr3v">BABOK Guide v3 mit Errata ist die aktuelle Fassung. Daneben gibt die IIBA die kostenlose „Business Analysis Standard“ heraus; sie ersetzt den BABOK Guide nicht.</td><td data-i18n="nr3s">✔ geprüft 15.12.2026</td></tr>
+            <tr><td>HM Treasury: Guidance on developing business cases (Five Case Model) (<a href="https://www.gov.uk/government/publications/guidance-on-developing-business-cases" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr4v">Zuletzt aktualisiert am 30.06.2026 (nach dem Green Book Review 2025); Projekte und Programme in einem Leitfaden auf Basis des Five Case Model.</td><td data-i18n="nr4s">✔ geprüft 15.12.2026</td></tr>
+            <tr><td>Google re:Work: Set goals with OKRs (<a href="https://rework.withgoogle.com/en/guides/set-goals-with-okrs" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr5v">Bewertung 0,0 bis 1,0; „Sweet Spot“ 60 bis 70 %; drei bis fünf Objectives.</td><td data-i18n="nr5s">✔ geprüft 15.12.2026</td></tr>
+            <tr><td>WCAG 2.2 (<a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr6v">W3C-Empfehlung, letzte Fassung vom 12.12.2024; WCAG 3 ist noch Arbeitsentwurf. Stufe AA als Zielwert in NFR-06 (Fallaussage).</td><td data-i18n="nr6s">✔ geprüft 15.12.2026</td></tr>
+            <tr><td>DSGVO (EU) 2016/679 (<a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr7v">Verordnung vom 27.04.2016, gilt seit 25.05.2018. Änderungen aus dem „Digital Omnibus“ sind noch Vorschlag (Stand Dezember 2026). Im Steckbrief nur als Fallaussage erwähnt.</td><td data-i18n="nr7s">✔ geprüft 15.12.2026</td></tr>
+            <tr><td>BetrVG § 87 Abs. 1 Nr. 6 (<a href="https://www.gesetze-im-internet.de/betrvg/__87.html" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr8v">Mitbestimmung bei „technischen Einrichtungen, die dazu bestimmt sind, das Verhalten oder die Leistung der Arbeitnehmer zu überwachen“.</td><td data-i18n="nr8s">✔ geprüft 15.12.2026</td></tr>
+            <tr><td>LMIV (EU) Nr. 1169/2011 (<a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr9v">Verordnung vom 25.10.2011 über die Information der Verbraucher über Lebensmittel, gilt mit späteren Änderungen (konsolidierte Fassung 01.04.2025). Anwendung auf App-Bestellungen mit der Behörde zu klären.</td><td data-i18n="nr9s">✔ geprüft 15.12.2026</td></tr>
+            <tr><td>PCI DSS v4.0.1 (<a href="https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1" target="_blank" rel="noopener">Link</a>)</td><td data-i18n="nr10v">Aktuelle Fassung, veröffentlicht 11.06.2024. Eine Konsultation zu einer möglichen Überarbeitung lief bis 20.07.2026; eine neue Fassung gibt es noch nicht.</td><td data-i18n="nr10s">✔ geprüft 15.12.2026</td></tr>
             </tbody>
         </table>
-        <p data-i18n="k166">Alle Normen und Quellen wurden am 17.10.2026 per Abruf der jeweiligen Seite geprüft; die Spalte „Prüfstatus“ nennt die Grenzen der Prüfung. Rechtsaussagen sind Fallaussagen, keine Rechtsberatung. Vor Weiterverwendung gegen den aktuellen Stand prüfen.</p>
+        <p data-i18n="k166">Alle Normen und Quellen wurden am 15.12.2026 per Websuche und Abruf der jeweiligen Seite geprüft. Rechtsaussagen sind Fallaussagen, keine Rechtsberatung. Vor Weiterverwendung gegen den aktuellen Stand prüfen.</p>
       </div>
     </details>
     <details class="footer-box">
@@ -698,6 +727,16 @@ Regie: Zahlen sind Planungsannahmen, das ausdrücklich sagen. Rechtliche Begriff
           <dd data-i18n="k154">Business Analysis Body of Knowledge</dd>
           <dt>ISTQB</dt>
           <dd data-i18n="k155">International Software Testing Qualifications Board</dd>
+          <dt>ES</dt>
+          <dd data-i18n="k190">Kennung der Aufgaben von Gudrun Stahl im Fall (ES-1 bis ES-8, Station 10)</dd>
+          <dt>G0–G6</dt>
+          <dd data-i18n="k191">Gates des Gateplans (Entscheidungspunkte im Projekt)</dd>
+          <dt>L-1 bis L-4</dt>
+          <dd data-i18n="k192">Leitplanken aus der Vision</dd>
+          <dt>M0–M6</dt>
+          <dd data-i18n="k193">Meilensteine im Projektauftrag</dd>
+          <dt>S1–S6</dt>
+          <dd data-i18n="k194">Schleusen zwischen den Denkräumen (Denkräume OS)</dd>
           </dl>
       </div>
     </details>
@@ -724,15 +763,26 @@ Regie: Zahlen sind Planungsannahmen, das ausdrücklich sagen. Rechtliche Begriff
     "k13": {en:"Process (short form)"},
     "k14": {en:"Choose menu and slot → check lead time → check delivery capacity → pay → kitchen → pickup or delivery. Free cancellation up to 30 minutes before."},
     "k15": {en:"Timeline (teaching example)"},
-    "k16": {en:"Release 1 cafeteria, Release 2 restaurants and subscriptions, Release 3 full scope. Goal measurement windows: 6 and 12 months after Release 1."},
+    "k16": {en:"Release 1 cafeteria, Release 2 restaurants and subscriptions, Release 3 full scope. Goal measurement windows: 6 and 12 months after Release 1. Stage gate 6 months after go-live (project month 12, M6): decision on release 2."},
     "k17": {en:"Business goal"},
     "k18": {en:"GZ-1 waste from 33 % to below 20 % · GZ-2 operating costs −15 % · GZ-3 time per lunch from 65 to at most 50 minutes · GZ-4 guests from 640 to 900 per day"},
     "k180": {en:"Vision 2050 (assumption)"},
     "k181": {en:"In the long run, until 2050, a multicultural company. A guiding image, not a goal: no baseline, no deadline; release 1 delivers German and keeps the door open with NFR-11. An assumption until the sponsor confirms it."},
     "k182": {en:"Guardrails"},
     "k183": {en:"L-1 data minimisation · L-2 co-determination (involve the works council early) · L-3 no performance and behaviour monitoring · L-4 decide by data, not by volume. Only L-3 is numbered in the case, the other numbers are derived."},
+    "k184": {en:"Success measure EM-1"},
+    "k185": {en:"EM-1 usage rate (equals KR1.2): share of guests ordering via the app. Start 0 %, final target 50 %, threshold at the stage gate 35 %."},
+    "k186": {en:"Stage gate G6 (release 2)"},
+    "k187": {en:"Green only with EM-1 at least 35 %, GZ-1 at most 26.5 % and GZ-4 at least 770 guests per day; an unresolved complaint under L-3 prevents green. The 26.5 % is the release threshold; the goal of GZ-1 stays below 20 %. The traffic light alone does not decide; the sponsor justifies deviations in writing."},
+    "k188": {en:"Gates (gate plan)"},
+    "k189": {en:"G0 decision (before month 0) · G1 project charter (M0) · G2 requirements baseline (M1) · G3 system specification (M2) · G4 acceptance and go-live (months 5 to 6) · G5 check-in (month 9) · G6 stage gate (month 12). G stands for gates only; the locks between the thinking rooms are called S1 to S6 (from Denkräume OS, not from the case)."},
+    "k190": {en:"ID of Gudrun Stahl's tasks in the case (ES-1 to ES-8, station 10)"},
+    "k191": {en:"Gates of the gate plan (decision points in the project)"},
+    "k192": {en:"Guardrails from the vision"},
+    "k193": {en:"Milestones in the project charter"},
+    "k194": {en:"Locks between the thinking rooms (Denkräume OS)"},
     "k19": {en:"Recurring system elements"},
-    "k20": {en:"16 functional and 9 non-functional requirements, 6 business rules (BR-1 to BR-6), 8 epics, 12 user stories, 21 test cases, lever per story, change request CR-01"},
+    "k20": {en:"16 functional and 9 non-functional requirements in the case (NFR-01 to NFR-09), plus NFR-10 (derived from CR-01) and NFR-11 (assumption, from Vision 2050) in the system specification, 6 business rules (BR-1 to BR-6), 8 epics, 12 user stories, 21 test cases, lever per story, change request CR-01"},
     "k21": {en:"Regulatory frame"},
     "k22": {en:"ISO/IEC 25010:2023 for quality. GDPR, BetrVG § 87, WCAG 2.2, LMIV and PCI DSS appear as case statements and are not legally verified."},
     "k23": {en:"RE/BA tools in the case"},
@@ -746,7 +796,7 @@ Regie: Zahlen sind Planungsannahmen, das ausdrücklich sagen. Rechtliche Begriff
     "k31": {en:"Data protection officer"},
     "k32": {en:"Demands data minimisation and a documented legal basis."},
     "k33": {en:"Head of payroll"},
-    "k34": {en:"Has no capacity for a payroll-deduction interface; this affects the payment methods."},
+    "k34": {en:"Has no capacity for a payroll-deduction interface; this affects the payment methods. Her tasks ES-1 to ES-8 (41 h at 36 h capacity, station 10) are an assumption."},
     "k35": {en:"Design engineer, guest"},
     "k36": {en:"Often orders for her team of 8 and wants group orders (rule BR-4: up to 12 people)."},
     "k37": {en:"Field service technician, guest"},
@@ -766,7 +816,7 @@ Regie: Zahlen sind Planungsannahmen, das ausdrücklich sagen. Rechtliche Begriff
     "k51": {en:"Lever per story from the OKR check-ins makes the order discussable; duty stories such as US-03 stay in on purpose"},
     "k52": {en:"Benefit evidence"},
     "k53": {en:"After Release 1 it is unclear whether waste and time have moved"},
-    "k54": {en:"Stage gate after 6 months with measured waste share and measured time per lunch"},
+    "k54": {en:"Stage gate 6 months after go-live (project month 12) with measured waste share and measured time per lunch"},
     "k55": {en:"Change"},
     "k56": {en:"CR-01 (lead time 60 → 90 minutes) is decided by who pushes hardest"},
     "k57": {en:"CR-01 is weighed against GZ-1 and GZ-3; approved with a condition: 90 minutes for Release 1, decided again after three months"},
@@ -784,13 +834,13 @@ Regie: Zahlen sind Planungsannahmen, das ausdrücklich sagen. Rechtliche Begriff
     "k69": {en:"NPV at 10 % time utilisation EUR 546,096, at 25 % EUR 1,391,421; break-even at 0.3 % (at 640 guests: 3.3 %)"},
     "k70": {en:"Options B and C compared"},
     "k71": {en:"B: EUR 670,000 investment, break-even 3.1 %; C: EUR 910,000, break-even 5.1 % (at 640 guests: 6.7 % and 10.1 %)"},
-    "k72": {en:"Recommendation: Option A with a stage gate after 6 months"},
+    "k72": {en:"Recommendation: Option A with a stage gate 6 months after go-live (project month 12)"},
     "k73": {en:"Estimated total effect"},
     "k74": {en:"—"},
     "k75": {en:"Planned waste saving plus unmeasured time benefit; economically viable for option A from 0.3 % time utilisation if GZ-4 is reached (otherwise from 3.3 %)"},
     "k76": {en:"Profile — Lindenfeld Systemtechnik GmbH"},
     "k77": {en:"Systems engineering · 1,150 employees · introducing the cafeteria app Lindenfeld Lunch"},
-    "k78": {en:"This page is not a standalone training tool but a reference: it records the facts of the Lindenfeld Lunch case world so that the case, the walkthrough plan and further tools stay consistent. All details are fictional; legal statements are case statements and not verified."},
+    "k78": {en:"This page is not a standalone training tool but a reference: it records the facts of the Lindenfeld Lunch case world so that the case, the walkthrough plan and further tools stay consistent. All details are fictional; legal statements are case statements and not verified. Origin: values without a note are in the case; derived values, assumptions and terms from Denkräume OS are marked."},
     "k79": {en:"People in the Lindenfeld case"},
     "k80": {en:"Nine stakeholders with their own stance. The cards give role and interest, no invented quotes."},
     "k81": {en:"One sentence that sums up the case"},
@@ -801,7 +851,7 @@ Regie: Zahlen sind Planungsannahmen, das ausdrücklich sagen. Rechtliche Begriff
     "k86": {en:"640 guests × 220 days × EUR 4.50 food cost gives EUR 633,600 per year, or EUR 891,000 at the targeted 900 guests (GZ-4); 33 % of it ends up as waste. A lunch takes 65 minutes on average, about 20 of them for walking, waiting and paying. The cafeteria costs a further EUR 540,000 per year to run. Heike Brandl wants to know what three options for the app deliver."},
     "k87": {en:"Scenario comparison"},
     "k88": {en:"Quantified impact (planning assumptions of the case example)"},
-    "k89": {en:"Note: the figures are planning assumptions of the training case (discount rate 6 %, five years), not a forecast and not financial advice. The share of time utilisation is not measured; hence the stage gate after 6 months."},
+    "k89": {en:"Note: the figures are planning assumptions of the training case (discount rate 6 %, five years), not a forecast and not financial advice. The share of time utilisation is not measured, and how much of the guest growth the app causes is open; hence the stage gate 6 months after go-live (project month 12)."},
     "k90": {en:"Soft impact"},
     "k91": {en:"Time: 65 down to at most 50 minutes per lunch is noticeable to employees but only demonstrable with measurement"},
     "k92": {en:"Trust: involving works council and data protection early reduces the risk of late blockades"},
@@ -856,46 +906,45 @@ Regie: Zahlen sind Planungsannahmen, das ausdrücklich sagen. Rechtliche Begriff
     "k153": {en:"International Requirements Engineering Board"},
     "k154": {en:"Business Analysis Body of Knowledge"},
     "k155": {en:"International Software Testing Qualifications Board"},
-    "k156": {en:"Build a single, offline-capable HTML reference page (not a training tool in the classic sense, no exercise, no stations) for the case world \"Lindenfeld Systemtechnik GmbH / Lindenfeld Lunch\", which serves as a continuous example for requirements engineering, business analysis and project steering.\n\nTRIGGER\nThe user wants a case world profile like Vantera/TalentMatch AI so that the case, the walkthrough plan and future tools use the same facts. Pure fact collection, no form.\n\nSTRUCTURE\n- Basic pattern as in tools/vantera-talentmatch-steckbrief.html: top bar, dark hero, two tabs (profile / business case), footer with four boxes plus glossary, crosslink block before the footer.\n- Profile tab: fact grid (company, product, classification, industry, size, use case, process, timeline, business goal, system elements, regulation, tools) as read-only fields, cards for nine stakeholders with role and interest (no invented quotes), key sentence.\n- Business case tab: starting point, scenario comparison (without goal steering / goal-steered), quantified impact, soft impact, key statement.\n\nFACT BASE (from the case BA/RE-Case Lindenfeld Lunch, calculated by script)\n640 guests/day, goal GZ-4: 900; 220 days, EUR 4.50 food cost per guest = EUR 633,600/year (EUR 891,000 at 900 guests); waste 33 % = EUR 209,088 (EUR 294,030 at 900 guests); planned saving at 900 guests EUR 115,830 (to 20 %), stretch EUR 160,380 (to 15 %); at 640 guests EUR 82,368 and EUR 114,048; operating costs EUR 540,000/year; 65 minutes per lunch; discount rate 6 %; options A/B/C investment EUR 380,000/670,000/910,000; NPVs, break-even at 900 guests 0.3/3.1/5.1 % (at 640 guests 3.3/6.7/10.1 %); recommendation option A with a stage gate after 6 months.\n\nDESIGN\nWhite background, color-scheme light, own accent colour (green), radius 16px cards, 999px meta controls, 4px accent boxes, text at least 16px (secondary 14px), four-level beamer mode, signature position:fixed (K21), DE/EN without reload, German content readable without JS.\n\nDO NOT\nNo real company names; no invented quotes; no legal advice; mark GDPR, BetrVG, WCAG, LMIV and PCI DSS only as case statements; do not assert an EU AI Act classification; do not type by hand figures that are calculated from the case."},
+    "k156": {en:"Build a single, offline-capable HTML reference page (not a training tool in the classic sense, no exercise, no stations) for the case world \"Lindenfeld Systemtechnik GmbH / Lindenfeld Lunch\", which serves as a continuous example for requirements engineering, business analysis and project steering.\n\nTRIGGER\nThe user wants a case world profile like Vantera/TalentMatch AI so that the case, the walkthrough plan and future tools use the same facts. Pure fact collection, no form.\n\nSTRUCTURE\n- Basic pattern as in tools/vantera-talentmatch-steckbrief.html: top bar, dark hero, two tabs (profile / business case), footer with four boxes plus glossary, crosslink block before the footer.\n- Profile tab: fact grid (company, product, classification, industry, size, use case, process, timeline, business goal, Vision 2050, guardrails, success measure EM-1, stage gate G6, gates G0–G6, system elements, regulation, tools) as read-only fields, cards for nine stakeholders with role and interest (no invented quotes), key sentence.\n- Business case tab: starting point, scenario comparison (without goal steering / goal-steered), quantified impact, soft impact, key statement.\n\nFACT BASE (from the case BA/RE-Case Lindenfeld Lunch, calculated by script)\n640 guests/day, goal GZ-4: 900; 220 days, EUR 4.50 food cost per guest = EUR 633,600/year (EUR 891,000 at 900 guests); waste 33 % = EUR 209,088 (EUR 294,030 at 900 guests); planned saving at 900 guests EUR 115,830 (to 20 %), stretch EUR 160,380 (to 15 %); at 640 guests EUR 82,368 and EUR 114,048; operating costs EUR 540,000/year; 65 minutes per lunch; discount rate 6 %; options A/B/C investment EUR 380,000/670,000/910,000; NPVs, break-even at 900 guests 0.3/3.1/5.1 % (at 640 guests 3.3/6.7/10.1 %); recommendation option A with a stage gate 6 months after go-live (project month 12). EM-1 usage rate = KR1.2, final target 50 %; G6 rule: green only with EM-1 ≥ 35 %, GZ-1 ≤ 26.5 % (release threshold, goal below 20 %), GZ-4 ≥ 770 guests/day, no unresolved L-3 complaint; gates G0 (before month 0), G1 M0, G2 M1, G3 M2, G4 months 5–6, G5 month 9, G6 month 12; NFR-10 derived from CR-01, NFR-11 assumption from Vision 2050; ES-1 to ES-8 = tasks of Gudrun Stahl (assumption).\n\nDESIGN\nWhite background, color-scheme light, own accent colour (green), radius 16px cards, 999px meta controls, 4px accent boxes, text at least 16px (secondary 14px), navigation and meta switches on the left in a sidebar (K23) as icon tiles language, beamer, depth (K25, depth opens the collapsible sections), three-level beamer mode (K18), comic logo and signature position:fixed top right (K21), DE/EN without reload, German content readable without JS.\n\nDO NOT\nNo real company names; no invented quotes; no legal advice; mark GDPR, BetrVG, WCAG, LMIV and PCI DSS only as case statements; do not assert an EU AI Act classification; do not type by hand figures that are calculated from the case; change facts only after asking “case fact or thought experiment?”."},
     "k157": {en:"System prompt"},
-    "k158": {en:"This page is a reference, not an exercise: before a new tool on the Lindenfeld Lunch case is built, the facts (size, figures, goals, people, options) are in one place.\n\nStructure: the Profile tab provides the fact grid and the nine people. The Business Case tab shows why goal steering matters economically, with the figures of the case.\n\nDidactic construction: the case carries the whole portfolio (vision, stakeholders, requirements, quality, stories, process, OKR, economics, change, AI, role). The walkthrough plan assigns the DenkRaum tools to the phases.\n\nRebuild tip: never type figures by hand but calculate them from a data source and generate the page from it. Legal statements remain case statements until they are verified."},
+    "k158": {en:"This page is a reference, not an exercise: before a new tool on the Lindenfeld Lunch case is built, the facts (size, figures, goals, people, options) are in one place.\n\nStructure: the Profile tab provides the fact grid and the nine people. The Business Case tab shows why goal steering matters economically, with the figures of the case.\n\nDidactic construction: the case carries the whole portfolio (vision, stakeholders, requirements, quality, stories, process, OKR, economics, change, AI, role). The walkthrough plan assigns the DenkRaum tools to the phases.\n\nMaintenance: the BA/RE case is the origin of the facts, this page is its fact sheet. When a fact changes in the case, this page is updated in the same step, but only after asking whether it is a case fact or a thought experiment. A thought experiment changes neither the case nor this page. Figures are calculated from the case, not typed by hand. Legal statements remain case statements."},
     "k159": {en:"Manual"},
-    "k160": {en:"(Click: open page, Profile tab.)\n“This is the case world in which we play through everything in this seminar: Lindenfeld Systemtechnik in Würzburg, 1,150 employees, a cafeteria app. The page records the facts so that we do not contradict ourselves.”\n\n(Click: walk through the fact grid slowly, linger at business goal.)\n“Four goals, each with baseline, target and deadline: waste from 33 to below 20 percent, operating costs minus 15 percent, time per lunch from 65 to at most 50 minutes, and guests per day from 640 to 900.”\n\n(Click: show the people cards.)\n“Nine people with conflicting interests. Question for the group: whom do you speak to first, and why?” Solution: works council and data protection early because they can change scope and schedule; payroll early because there is no capacity for an interface.\n\n(Click: Business Case tab.)\n“Why is it worth it? Food cost EUR 633,600 a year, EUR 891,000 at 900 guests, a third of it waste. Option A pays off from 0.3 percent time utilisation if we reach the 900 guests; if it stays at 640, only from 3.3 percent. We know neither, hence the stage gate after six months.” Question for the group: which assumptions carry the business case most? Solution: the guest target GZ-4 and time utilisation; at 0 percent option A is just negative, at 10 percent clearly positive.\n\nTransition: “Now we go into the case itself.”\n\nDirection: figures are planning assumptions, say so explicitly. Mention legal terms only as case statements. Do not start with the business case; start with the people."},
+    "k160": {en:"(Click: open page, Profile tab.)\n“This is the case world in which we play through everything in this seminar: Lindenfeld Systemtechnik in Würzburg, 1,150 employees, a cafeteria app. The page records the facts so that we do not contradict ourselves.”\n\n(Click: walk through the fact grid slowly, linger at business goal.)\n“Four goals, each with baseline, target and deadline: waste from 33 to below 20 percent, operating costs minus 15 percent, time per lunch from 65 to at most 50 minutes, and guests per day from 640 to 900.”\n\n(Click: show the people cards.)\n“Nine people with conflicting interests. Question for the group: whom do you speak to first, and why?” Solution: works council and data protection early because they can change scope and schedule; payroll early because there is no capacity for an interface.\n\n(Click: Business Case tab.)\n“Why is it worth it? Food cost EUR 633,600 a year, EUR 891,000 at 900 guests, a third of it waste. Option A pays off from 0.3 percent time utilisation if we reach the 900 guests; if it stays at 640, only from 3.3 percent. We know neither, hence the stage gate six months after go-live, in project month 12. Release 2 only comes if at least 35 percent order via the app, waste is at most 26.5 percent and at least 770 guests come per day.” Question for the group: which assumptions carry the business case most? Solution: the guest target GZ-4 and time utilisation; at 0 percent option A is just negative, at 10 percent clearly positive.\n\nTransition: “Now we go into the case itself.”\n\nDirection: figures are planning assumptions, say so explicitly. Mention legal terms only as case statements. Do not start with the business case; start with the people."},
     "k161": {en:"Speaker script"},
     "k162": {en:"Standards register"},
     "k163": {en:"Framework/source"},
     "k164": {en:"Version/status"},
     "k165": {en:"Check status"},
-    "k166": {en:"All standards and sources were checked on 17 Oct 2026 by retrieving the respective page; the “Check status” column states the limits of the check. Legal statements are case statements, not legal advice. Check against the current status before reuse."},
+    "k166": {en:"All standards and sources were checked on 15 Dec 2026 by web search and by retrieving the respective page. Legal statements are case statements, not legal advice. Check against the current state before reuse."},
     "k167": {en:"📖 Glossary"},
     "pageTitle": {en:"Case World Profile &amp; Business Case — Lindenfeld Systemtechnik GmbH / Lindenfeld Lunch"},
     "pageSubtitle": {en:"Reference page for the “Lindenfeld Lunch” case world (fictional) · consistent facts for the case, the plan and new Denkraum tools"},
-    "auditLine": {en:"Last reviewed: 17 Oct 2026 · Status: ✅ Certified · See audit log for details"},
-    "backlink": {en:"← Back to homepage"},
+    "sbNav": {en:"Contents"},
     "sigLink": {en:"www.michaela-kuehn.com"},
     "normList": {en:"ISO/IEC 25010:2023 · IREB CPRE · BABOK® v3 · OKR · Five Case Model"},
     "tabSteckbrief": {en:"Profile"},
     "tabBusinessCase": {en:"Business Case"},
-    "nr1v": {en:"Edition 2, published November 2023 (stage 60.60); previous edition 2011 withdrawn."},
-    "nr1s": {en:"✔ checked 17 Oct 2026 (ISO page retrieved)"},
-    "nr2v": {en:"Version 3.3.0 per IREB download page (date 3 July 2026 from an earlier check, not shown on the page)."},
-    "nr2s": {en:"✔ version checked 17 Oct 2026 (page retrieved)"},
-    "nr3v": {en:"The IIBA page lists v3 with errata; no newer version is named there."},
-    "nr3s": {en:"✔ checked 17 Oct 2026 (page retrieved; “current” is not stated explicitly)"},
-    "nr4v": {en:"Last updated 30 June 2026; guidance for projects and programmes based on the Five Case Model."},
-    "nr4s": {en:"✔ checked 17 Oct 2026 (page retrieved)"},
+    "nr1v": {en:"Edition 2, published November 2023, stage 60.60 (current); no revision announced. Previous edition 2011 withdrawn."},
+    "nr1s": {en:"✔ checked 15 Dec 2026"},
+    "nr2v": {en:"Version 3.3.0 per IREB download page."},
+    "nr2s": {en:"✔ checked 15 Dec 2026"},
+    "nr3v": {en:"BABOK Guide v3 with errata is the current version. IIBA also publishes the free “Business Analysis Standard”; it does not replace the BABOK Guide."},
+    "nr3s": {en:"✔ checked 15 Dec 2026"},
+    "nr4v": {en:"Last updated 30 June 2026 (after the 2025 Green Book Review); projects and programmes in one guide based on the Five Case Model."},
+    "nr4s": {en:"✔ checked 15 Dec 2026"},
     "nr5v": {en:"Grading 0.0 to 1.0; “sweet spot” 60 to 70 %; three to five objectives."},
-    "nr5s": {en:"✔ checked 17 Oct 2026 (page retrieved)"},
-    "nr6v": {en:"W3C Recommendation of 12 Dec 2024; level AA as target in NFR-06 (case statement)."},
-    "nr6s": {en:"✔ checked 17 Oct 2026 (W3C page retrieved; page names 2.1 as predecessor)"},
-    "nr7v": {en:"Regulation of 27 April 2016, entry into force 24 May 2016. Mentioned in the profile only as a case statement; no articles cited."},
-    "nr7s": {en:"✔ title and date checked 17 Oct 2026 (EUR-Lex); validity status not checked separately"},
+    "nr5s": {en:"✔ checked 15 Dec 2026"},
+    "nr6v": {en:"W3C Recommendation, latest edition 12 Dec 2024; WCAG 3 is still a working draft. Level AA as target in NFR-06 (case statement)."},
+    "nr6s": {en:"✔ checked 15 Dec 2026"},
+    "nr7v": {en:"Regulation of 27 April 2016, applies since 25 May 2018. Changes from the “Digital Omnibus” are still a proposal (as of December 2026). Mentioned in the profile only as a case statement."},
+    "nr7s": {en:"✔ checked 15 Dec 2026"},
     "nr8v": {en:"Co-determination for “technical devices intended to monitor the behaviour or performance of employees” (German wording quoted in translation)."},
-    "nr8s": {en:"✔ wording checked 17 Oct 2026 (gesetze-im-internet.de; page gives no status date)"},
-    "nr9v": {en:"Regulation of 25 Oct 2011 on food information to consumers; entry into force 12 Dec 2011. Application to app orders to be clarified with the authority."},
-    "nr9s": {en:"✔ title and dates checked 17 Oct 2026 (EUR-Lex); content of Annex II not retrieved and not claimed in the profile"},
-    "nr10v": {en:"Published 11 June 2024; the blog announces retirement of v4.0 on 31 Dec 2024."},
-    "nr10s": {en:"✔ checked 17 Oct 2026 (PCI SSC blog); web search found no newer version"}
+    "nr8s": {en:"✔ checked 15 Dec 2026"},
+    "nr9v": {en:"Regulation of 25 Oct 2011 on food information to consumers, in force with later amendments (consolidated version 1 Apr 2025). Application to app orders to be clarified with the authority."},
+    "nr9s": {en:"✔ checked 15 Dec 2026"},
+    "nr10v": {en:"Current version, published 11 June 2024. A consultation on a possible revision ran until 20 July 2026; there is no new version yet."},
+    "nr10s": {en:"✔ checked 15 Dec 2026"}
   };
 
   var currentLang = "de";
@@ -926,24 +975,48 @@ Regie: Zahlen sind Planungsannahmen, das ausdrücklich sagen. Rechtliche Begriff
   langBtn.addEventListener("click", function(){
     collectGerman();
     currentLang = (currentLang === "de") ? "en" : "de";
-    langBtn.textContent = (currentLang === "de") ? "🌐 EN" : "🌐 DE";
     applyLang(currentLang);
+    if (window.__paintTiles) window.__paintTiles();
   });
 
   var BEAMER_LEVELS = [
-    { classes: [],                                    label: "☀" },
-    { classes: ["beamer"],                             label: "☀ XL" },
-    { classes: ["beamer", "beamer-xl"],                label: "☀ XXL" },
-    { classes: ["beamer", "beamer-xl", "beamer-xxl"],  label: "☀ ↺" }
+    { classes: [],                   xl: "",   de: "Beamer-Modus: aus. Einschalten", en: "Beamer mode: off. Turn on", tde: "Beamer-Modus einschalten", ten: "Turn on beamer mode" },
+    { classes: ["beamer"],           xl: "",   de: "Beamer-Modus: an. Weiter zu Beamer XL", en: "Beamer mode: on. Next: beamer XL", tde: "Weiter zu Beamer XL", ten: "Next: beamer XL" },
+    { classes: ["beamer","beamer-xl"], xl: "XL", de: "Beamer-Modus: XL. Zurück zu Normal", en: "Beamer mode: XL. Back to normal", tde: "Zurück zu Normal", ten: "Back to normal" }
   ];
   var beamerLevel = 0;
   var beamerBtn = document.getElementById("beamerBtn");
-
+  var vtBtn = document.getElementById("vertiefungBtn");
+  function isEN(){ return document.documentElement.lang === "en"; }
+  function paintTiles(){
+    var L = BEAMER_LEVELS[beamerLevel];
+    beamerBtn.setAttribute("aria-pressed", beamerLevel > 0 ? "true" : "false");
+    beamerBtn.querySelector(".mt-xl").textContent = L.xl;
+    beamerBtn.setAttribute("aria-label", isEN() ? L.en : L.de);
+    beamerBtn.title = isEN() ? L.ten : L.tde;
+    var on = vtBtn.getAttribute("aria-pressed") === "true";
+    vtBtn.setAttribute("aria-label", isEN() ? (on ? "Depth: full. Close all sections" : "Depth: short. Open all sections") : (on ? "Vertiefung: ausführlich. Alle Aufklapper schließen" : "Vertiefung: kurz. Alle Aufklapper öffnen"));
+    vtBtn.title = isEN() ? (on ? "Depth: close all sections" : "Depth: open all sections") : (on ? "Vertiefung: alle Aufklapper schließen" : "Vertiefung: alle Aufklapper öffnen");
+    var en = isEN();
+    langBtn.textContent = en ? "EN" : "DE";
+    langBtn.setAttribute("aria-label", en ? "Language: English. Switch to German" : "Sprache: Deutsch. Wechseln zu Englisch");
+    langBtn.title = en ? "Switch language to German" : "Sprache wechseln zu Englisch";
+  }
+  function setDepth(on){
+    vtBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    document.querySelectorAll("main details, footer details").forEach(function(d){ d.open = on; });
+    paintTiles();
+  }
+  window.__paintTiles = paintTiles;
   beamerBtn.addEventListener("click", function(){
     beamerLevel = (beamerLevel + 1) % BEAMER_LEVELS.length;
-    document.documentElement.classList.remove("beamer", "beamer-xl", "beamer-xxl");
+    document.documentElement.classList.remove("beamer", "beamer-xl");
     BEAMER_LEVELS[beamerLevel].classes.forEach(function(c){ document.documentElement.classList.add(c); });
-    beamerBtn.textContent = BEAMER_LEVELS[beamerLevel].label;
+    if (beamerLevel > 0) setDepth(false); else paintTiles();
+  });
+  vtBtn.addEventListener("click", function(){
+    if (beamerLevel > 0) return;
+    setDepth(vtBtn.getAttribute("aria-pressed") !== "true");
   });
 
   var tabBtns = document.querySelectorAll(".tab-btn");

@@ -12,7 +12,7 @@ Synchron zur Footer-Box „Vortrags-Skript“ im Tool.
 „Neun Personen mit gegensätzlichen Interessen. Frage an die Gruppe: Wen sprechen Sie zuerst, und warum?“ Lösung: Betriebsrat und Datenschutz früh, weil sie Umfang und Zeitplan ändern können; Entgeltabrechnung früh, weil dort keine Kapazität für eine Schnittstelle ist.
 
 (Klick: Reiter Business Case.)
-„Warum lohnt sich das? Wareneinsatz 633.600 Euro im Jahr, bei 900 Gästen 891.000, ein Drittel davon Abfall. Option A rechnet sich ab 0,3 Prozent Zeitverwertung, wenn wir die 900 Gäste erreichen; bleibt es bei 640, erst ab 3,3 Prozent. Beides kennen wir nicht, deshalb das Stage Gate nach sechs Monaten.“ Frage an die Gruppe: Welche Annahmen tragen den Business Case am stärksten? Lösung: das Gästeziel GZ-4 und die Zeitverwertung; bei 0 Prozent ist Option A knapp negativ, bei 10 Prozent deutlich positiv.
+„Warum lohnt sich das? Wareneinsatz 633.600 Euro im Jahr, bei 900 Gästen 891.000, ein Drittel davon Abfall. Option A rechnet sich ab 0,3 Prozent Zeitverwertung, wenn wir die 900 Gäste erreichen; bleibt es bei 640, erst ab 3,3 Prozent. Beides kennen wir nicht, deshalb das Stage Gate sechs Monate nach Go-live, im Projektmonat 12. Release 2 gibt es nur, wenn mindestens 35 Prozent per App bestellen, der Abfall höchstens 26,5 Prozent beträgt und mindestens 770 Gäste am Tag kommen.“ Frage an die Gruppe: Welche Annahmen tragen den Business Case am stärksten? Lösung: das Gästeziel GZ-4 und die Zeitverwertung; bei 0 Prozent ist Option A knapp negativ, bei 10 Prozent deutlich positiv.
 
 Übergang: „Jetzt gehen wir in den Fall selbst.“
 
