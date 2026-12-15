@@ -2356,10 +2356,10 @@ window.DENKRAUM_REGISTER = {
       "siegel": {
         "status": "Auditiert & zertifiziert",
         "letztesAudit": "2026-10-22",
-        "auditZeileImTool": "22.10.2026",
-        "offen": null
+        "auditZeileImTool": null,
+        "offen": "15.12.2026: Faktenstand an den Case vom 26.11. angeglichen, auf K18/K21/K23/K25 (Checkliste v2.6) umgebaut, Audit-Zeile entfernt. Offen: K17 (Normen-Register Stand 17.10.2026, nicht neu geprüft), Z10 (L-, ES-, G-, S-Kennungen nicht antippbar). Kein neues Audit."
       },
-      "beamer": "4-stufig",
+      "beamer": "3-stufig (K18 v2.3)",
       "sprecherSkript": true,
       "verwandt": [
         "tools/okr-kaskade.html",
