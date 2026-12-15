@@ -4,7 +4,7 @@ var CASE='ba-re-case-lindenfeld-lunch.html',PH='lindenfeld-projektauftrag-pflich
 var R=document.documentElement;
 var HOST=document.getElementById('navHub')?'g':(document.querySelector('.tab[data-s="0"]')&&document.getElementById('st0')?'p':'s');
 var framed=window.parent!==window;
-var RE=/\b(?:(?:GZ|FE|BR|FR|NFR|NT|UC|US|TF|CR|EM|OP|ADR|R)-\d+|KR\d\.\d|M[0-6]|E[1-8]|O[1-3])\b/g;
+var RE=/\b(?:(?:GZ|FE|BR|FR|NFR|NT|UC|US|TF|CR|EM|OP|ADR|ES|L|R)-\d+|KR\d\.\d|M[0-6]|E[1-8]|O[1-3]|G[0-6]|S[1-6])\b/g;
 var SKIP='a,button,script,style,textarea,input,select,option,svg,h1,summary,.tab,.chip,.opt,.fallk,.footer-mono,#idxpop,#fallpop,.ansbtn,.snav';
 var pop=document.createElement('div');pop.id='idxpop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Kürzel');document.body.appendChild(pop);
 var cur=null;
@@ -19,7 +19,7 @@ function link(){
   var t=tn.nodeValue,last=0,fr=document.createDocumentFragment(),any=false,m;
   RE.lastIndex=0;
   while((m=RE.exec(t))){
-   var id=m[0];if(!D.ids[id])continue;
+   var id=m[0];if(!D.ids[id]||(D.ids[id].nh&&D.ids[id].nh.indexOf(HOST)>=0))continue;
    if(m.index>last)fr.appendChild(document.createTextNode(t.slice(last,m.index)));
    var a=document.createElement('a');a.className='idx';a.href='#';a.setAttribute('role','button');a.setAttribute('data-idx',id);a.setAttribute('aria-haspopup','dialog');a.textContent=id;
    fr.appendChild(a);last=m.index+id.length;any=true;
@@ -30,7 +30,7 @@ function link(){
 function close(){pop.hidden=true;cur=null;}
 function render(id){
  var e=D.ids[id],k=D.kinds[e.k],x=en(),h='';
- var tp=e.p?pick(e.p):'',tc=e.c?pick(e.c):'',title=tp.length>=tc.length?tp:tc;
+ var tp=e.p?pick(e.p):'',tc=e.c?pick(e.c):'',title=tp.length>=tc.length?tp:tc;if(e.t)title=pick(e.t);
  if(e.k==='NT'&&title)title=(x?'tests ':'prüft ')+title;
  h+='<p class="ip-h"><span class="ip-id">'+id+'</span> · '+(x?k[1]:k[0])+'</p>';
  if(title)h+='<p class="ip-t">'+title.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>';

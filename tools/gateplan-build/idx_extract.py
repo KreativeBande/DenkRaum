@@ -30,8 +30,21 @@ KINDS = {
  'OP': ['Offener Punkt', 'Open point', 'Bekannte ungeklärte Frage mit Eigentümer und Frist.', 'Known unresolved question with an owner and a due date.'],
  'R': ['Risiko', 'Risk', 'Eintrag im Risikoregister des Projektauftrags: Wahrscheinlichkeit mal Auswirkung, mit Maßnahme und Verantwortlichen.', 'Entry in the risk register of the project charter: probability times impact, with a measure and an owner.'],
  'ADR': ['Architekturentscheidung', 'Architecture decision record', 'Kurze Notiz zu einer Entscheidung mit Stand, Kriterien und Entscheider.', 'Short note on a decision with status, criteria and decision maker.'],
+ 'L': ['Leitplanke', 'Guardrail', 'Grenze aus der Vision, die jede Lösung einhalten muss; im Fall nummeriert ist nur L-3, L-1, L-2 und L-4 sind abgeleitet.', 'Limit from the vision that every solution must respect; only L-3 is numbered in the case, L-1, L-2 and L-4 are derived.'],
+ 'ES': ['Aufgabe Entgeltabrechnung', 'Payroll task', 'Aufgabe auf dem Schreibtisch von Gudrun Stahl (Station 10); Liste und Aufwände sind eine Annahme.', 'Task on the desk of Gudrun Stahl (station 10); list and effort are an assumption.'],
+ 'G': ['Gate', 'Gate', 'Entscheidungspunkt im Gateplan: Hier wird entschieden, ob das Projekt weitergeht.', 'Decision point in the gate plan: here it is decided whether the project continues.'],
+ 'S': ['Schleuse', 'Lock', 'Übergang zwischen zwei Denkräumen aus Denkräume OS, mit Pflichtfragen; nicht Teil des Falls.', 'Transition between two thinking rooms from Denkräume OS, with mandatory questions; not part of the case.'],
  'M': ['Meilenstein', 'Milestone', 'Termin im Projektauftrag, an dem ein vereinbartes Ergebnis vorliegen muss.', 'Date in the project charter by which an agreed result must exist.'],
 }
+
+SCHLEUSEN = [
+ ('S1', 'Horizontraum → Analyseraum', 'Horizon room → analysis room', 'Product Owner', 'product owner'),
+ ('S2', 'Analyseraum → Lösungsraum', 'Analysis room → solution room', 'Business Analyst', 'business analyst'),
+ ('S3', 'Lösungsraum → Umsetzungsraum', 'Solution room → implementation room', 'Product Owner', 'product owner'),
+ ('S4', 'Umsetzungsraum → Abnahme', 'Implementation room → acceptance', 'Product Owner und Qualitätssicherung', 'product owner and quality assurance'),
+ ('S5', 'Störraum → Raum je Change-Typ', 'Disruption room → room by change type', 'Product Owner', 'product owner'),
+ ('S6', 'Rückschleuse Umsetzungsraum → Lösungsraum', 'Way back implementation room → solution room', 'Business Analyst', 'business analyst'),
+]
 
 CASE_JS = r"""(function(){
  function titleOf(h){var t='';
@@ -47,7 +60,7 @@ CASE_JS = r"""(function(){
  return out;})()"""
 
 PH_JS = r"""(function(){
- var re=/^((?:OP|GZ|BR|FR|NFR|CR|EM|ADR|R)-\d+|M[0-9])(?:\s+(.*))?$/;
+ var re=/^((?:OP|GZ|BR|FR|NFR|CR|EM|ADR|L|R)-\d+|M[0-9])(?:\s+(.*))?$/;
  function txt(c){return c.textContent.replace(/\s+/g,' ').trim();}
  var out={};
  document.querySelectorAll('tr').forEach(function(tr){
@@ -96,6 +109,13 @@ async def main():
     # EM-1 ist im Case das Key Result KR1.2
     if 'KR1.2' in ids and 'EM-1' in ids and 'c' not in ids['EM-1']:
         ids['EM-1']['c'] = dict(ids['KR1.2']['c'], r='KR1.2')
+    # Gates (aus hub_data.py) und Schleusen (aus Denkräume OS, Tool raum-schleusen.html): ohne Sprungziel
+    import importlib.util
+    sp = importlib.util.spec_from_file_location('hub_data', os.path.join(B, 'hub_data.py')); hd = importlib.util.module_from_spec(sp); sp.loader.exec_module(hd)
+    for g in hd.GATES:
+        ids[g[0]] = {'k': 'G', 'nh': 'g', 't': {'d': f'{g[1]} · {g[3]} · {g[5]}', 'e': f'{g[2]} · {g[4]} · {g[6]}'}}
+    for sid, de, en, dde, den in SCHLEUSEN:
+        ids[sid] = {'k': 'S', 't': {'d': f'{de}, entscheidet: {dde}', 'e': f'{en}, decided by: {den}'}}
     # Anker im Case: Ziel-ID nur, wenn als CSS-Selektor tauglich (kein Punkt)
     for i, e in ids.items():
         if 'c' in e:
