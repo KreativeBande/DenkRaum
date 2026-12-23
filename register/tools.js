@@ -5253,6 +5253,67 @@ window.DENKRAUM_REGISTER = {
       "notiz": "Von Michaela fertig angeliefert (21.10.2026), beim Einbau nur Crosslinks ergänzt. Die Dreiteilung ist ausdrücklich ein didaktisches Modell, kein Rollentyp von BABOK oder IREB. PO ist im Fall nicht benannt und als Übungsannahme gekennzeichnet."
     },
     {
+      "id": "ki-risiken-lindenfeld",
+      "datei": "tools/ki-risiken-lindenfeld.html",
+      "titel": "KI-Risiken im Fall Lindenfeld Lunch",
+      "kurztitel": "KI-Risiken Lindenfeld",
+      "kurz": "Zehn Risiken künstlicher Intelligenz (Halluzination, Verzerrung, Datenabfluss, Prompt Injection, Datenvergiftung, Modell-Drift, Übervertrauen, übermäßige Handlungsmacht, Deepfake-Betrug, Ressourcenübernutzung), jedes mit einer Szene aus dem Fall Lindenfeld Lunch, Gegenmittel, Beispielfragen und Gruppenfrage mit Lösung. Der Block „Der Fall in zwei Minuten“ holt Teilnehmende ohne Fallkenntnis ab. Übung mit zehn Szenen, antippbare Kennungen, Deutsch/Englisch.",
+      "rubrik": "KI Tools",
+      "bereich": "Governance, Recht & Sicherheit",
+      "aufStartseite": true,
+      "zweck": [
+        "Übung",
+        "Fallwelt-Referenz"
+      ],
+      "denkraum": "stoer",
+      "faeden": [
+        "ki",
+        "re"
+      ],
+      "dauer": null,
+      "haufeSeminare": [],
+      "einsatzkontext": [
+        "Seminar",
+        "Workshop"
+      ],
+      "fallwelten": [
+        "Lindenfeld Lunch"
+      ],
+      "themen": [
+        "KI-Risiken",
+        "Halluzination",
+        "Prompt Injection",
+        "Datenabfluss",
+        "Deepfake",
+        "OWASP LLM Top 10",
+        "Fallwelt"
+      ],
+      "standards": [
+        "OWASP LLM Top 10",
+        "EU AI Act"
+      ],
+      "siegel": {
+        "status": "Auditiert & zertifiziert",
+        "letztesAudit": "2026-12-23",
+        "auditZeileImTool": null,
+        "offen": [
+          "K11 (Kann, dauerhaft offen)",
+          "K14 (Kann, Audit-Zeile fehlt)",
+          "Z9 (Kann, keine Teilnehmenden-Variante)"
+        ]
+      },
+      "beamer": "3-stufig (K18 v2.3)",
+      "sprecherSkript": true,
+      "verwandt": [
+        "tools/ki-risiko-klassifikationsraum.html",
+        "tools/guardrails-governance-assurance.html",
+        "tools/lindenfeld-lunch-steckbrief.html",
+        "tools/ba-re-case-lindenfeld-lunch.html"
+      ],
+      "geprueft": false,
+      "notiz": "Eigene Ausarbeitung nach Anregung durch eine fremde Infografik (nicht übernommen). KI-Funktionen und Szenen sind Gedankenspiele (GS); FR-17 und BR-7 sind bewusst erfundene Kennungen als Halluzinationsbeispiel. OWASP-Stand geprüft 23.12.2026: Ausgabe 2026 (04.08.2026) ist aktuell. EU AI Act: Digital Omnibus am 27.07.2026 in Kraft, Hochrisiko Anhang III ab 02.12.2027. Navigation links, Raumfarben nicht verwendet. Logo im Tool ist ein Platzhalter (roter MK-Kreis). Quelle der Tool-Dateien: Bauskript außerhalb des Repos."
+    },
+    {
       "id": "lindenfeld-gateplan",
       "datei": "tools/lindenfeld-gateplan.html",
       "titel": "Lindenfeld Lunch: Gateplan",
