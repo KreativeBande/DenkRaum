@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<!-- © 2026 Michaela Kühn · www.michaela-kuehn.com · Alle Rechte vorbehalten · Impressum: https://www.michaela-kuehn.com/impressum -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="author" content="Michaela Kühn">
+<meta name="copyright" content="© 2026 Michaela Kühn, https://www.michaela-kuehn.com/impressum">
+<title>KI-Risiken im Fall Lindenfeld Lunch</title>
+<style>
+:root{--ink:#1d2330;--ink-dim:#4B5565;--line:#C9D0DA;--acc:#B23A2E;--on-acc:#ffffff;--acc-ink:#B23A2E;--acc-tint:#FDF1EF;--nav:#1d2330;--sw:220px;--okc:#1E6B3A;--altc:#7A4B00}
+html{color-scheme:light;scroll-behavior:smooth}
+html,body{margin:0;padding:0;background:#ffffff;color:var(--ink)}
+body{overflow-wrap:break-word;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+a{color:var(--acc)}
+.side{position:fixed;left:0;top:0;bottom:0;width:var(--sw);background:var(--nav);color:#fff;padding:14px 10px;overflow-y:auto;z-index:20}
+.brand{padding:4px 6px 12px;line-height:1.25}
+.brand .bt{display:block;font-size:18px;font-weight:700}
+.brand small{display:block;font-size:14px;color:#D5DBE5;margin-top:2px}
+.brand em{font-style:normal;background:#fff;color:var(--ink);border-radius:999px;padding:0 8px;font-size:14px;margin-left:2px}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;padding:4px 6px 14px}
+.mtile{width:44px;height:44px;min-width:44px;border-radius:12px;border:2px solid var(--acc-ink);background:var(--acc-tint);color:var(--acc-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:16px;line-height:1;font-family:inherit;cursor:pointer;padding:0}
+.mtile svg{width:22px;height:22px}
+.mtile .xl{display:none;font-size:14px;line-height:1;font-weight:700}
+html.beamer-xl .mtile .xl{display:block}
+html.beamer-xl #beamerBtn svg{width:18px;height:18px}
+.mtile[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);border-color:var(--acc);box-shadow:0 0 0 2px #fff}
+.mtile[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.mtile:focus-visible,.pill:focus-visible,.opt:focus-visible,.cid:focus-visible,.side a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--acc)}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav a{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;padding:8px 10px;border-radius:10px;font-size:16px;line-height:1.25;min-height:44px}
+.side nav a:hover{background:#2c3446}
+.side nav a.on{background:#fff;color:var(--ink);font-weight:700}
+.lbl{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.nn{display:none;width:30px;height:30px;border-radius:50%;background:#2c3446;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:none}
+.side nav a.on .nn{background:var(--acc);color:#fff}
+.sig{position:fixed;top:10px;right:12px;z-index:30;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;font-size:14px}
+.sig a{color:var(--ink);text-decoration:none}
+.sig .st{display:flex;flex-wrap:wrap}
+.sig .dot{margin:0 .35em;white-space:pre}
+.sig .logo{display:flex;width:34px;height:34px}
+.main{margin-left:var(--sw);padding:76px 24px 48px}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font-size:34px;line-height:1.2;margin:0 0 10px}
+h2{font-size:26px;margin:44px 0 12px;scroll-margin-top:70px}
+h3{font-size:20px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h4{font-size:16px;margin:0 0 4px}
+.lead{font-size:18px}
+.t{font-size:16px;margin:8px 0}
+.s{font-size:14px;color:var(--ink-dim);margin:4px 0}
+.legend{margin:10px 0}
+.gs,.mk{display:inline-block;font-size:14px;font-weight:700;line-height:1.3;border:1.5px solid var(--acc);color:var(--acc);border-radius:6px;padding:0 6px;vertical-align:middle;background:#fff}
+figure{margin:18px 0}
+.flow{display:block;width:100%;max-width:360px;height:auto}
+figcaption{font-size:14px;color:var(--ink-dim)}
+.risk{border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:14px;padding:16px 18px;margin:18px 0;scroll-margin-top:70px;background:#fff}
+.num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;align-items:center;justify-content:center;font-size:16px;flex:none}
+.rname{font-size:22px;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.what{font-weight:700}
+.scene{display:flex;gap:10px;align-items:flex-start;background:var(--acc-tint);border-radius:10px;padding:8px 12px;margin:8px 0}
+.scene .gs{margin-top:6px;flex:none}
+.scene .t{margin:4px 0}
+.depth-full{display:none}
+html.deep .depth-full{display:block}
+html.deep .depth-short{display:none}
+html.beamer .depth-full{display:none!important}
+html.beamer .depth-short{display:block!important}
+.lab{font-size:16px;font-weight:700;margin:12px 0 4px}
+.asks ul{margin:4px 0 4px 20px;padding:0}
+.asks li{font-size:16px;margin:4px 0}
+.gq{border-top:1px dashed var(--line);margin-top:12px;padding-top:4px}
+.pill{font:inherit;font-size:16px;min-height:44px;padding:8px 20px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.pill:hover{background:#EEF1F5}
+.pill[disabled]{opacity:.45;cursor:not-allowed}
+.sol{display:none;background:#F2F8F4;border-left:5px solid var(--okc);padding:6px 12px;border-radius:8px}
+.sol.on{display:block}
+.cid{font:inherit;color:inherit;background:none;border:0;padding:0 4px;display:inline-block;min-width:44px;min-height:44px;line-height:44px;margin:-10px -3px;vertical-align:middle;text-decoration:underline dotted;text-decoration-color:var(--acc);text-underline-offset:5px;cursor:pointer;font-weight:600}
+.pop{position:fixed;left:calc(var(--sw) + 16px);right:16px;bottom:16px;max-width:760px;background:#fff;border:3px solid var(--acc);border-radius:16px;padding:12px 18px;z-index:40;box-shadow:0 6px 24px rgba(29,35,48,.25)}
+.pop p{margin:4px 0;font-size:16px}
+.pbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+#backBtn{position:fixed;right:16px;bottom:16px;z-index:41;background:var(--acc);color:#fff;border-color:var(--acc)}
+.kitem{border-left:4px solid var(--line);padding:2px 12px;margin:12px 0;scroll-margin-top:72px}
+.flash{background:var(--acc-tint);outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.chip{font-size:14px;line-height:1.4;border:1.5px solid var(--line);border-radius:999px;padding:2px 12px;background:#fff;color:var(--ink)}
+a.chip{text-decoration:none;border-color:var(--acc);color:var(--acc);font-weight:700}
+.plist{margin:6px 0 6px 20px;padding:0}
+.plist li{margin:8px 0;font-size:16px}
+.sub{font-size:20px;margin:26px 0 6px}
+.jump{font-weight:700}
+.steps{margin:6px 0 6px 22px;padding:0}
+.steps li{margin:3px 0;font-size:16px}
+#fall .kitem,#fall .plist li{scroll-margin-top:72px}
+.kid{font-weight:700}
+#quiz{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.qtext{font-size:18px}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{font:inherit;font-size:16px;text-align:left;min-height:44px;padding:10px 14px;border:2px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--ink-dim)}
+.opt.sel{border-width:3px}
+.opt.ok{border-color:var(--okc);background:#F2F8F4;font-weight:700}
+.opt.ok::before{content:"✔ "}
+.opt.alt{border-color:var(--altc);background:#FFF8EC}
+.opt.alt::before{content:"≈ "}
+.opt.bad{border-color:var(--acc);background:var(--acc-tint)}
+.opt.bad::before{content:"✘ "}
+.fb{border-top:1px dashed var(--line);margin-top:8px;padding-top:6px}
+.fb[hidden]{display:none}
+.fbhead{font-size:18px;margin:4px 0}
+.qnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+dl{margin:0}
+dt{font-weight:700;font-size:16px;margin-top:8px}
+dd{margin:0 0 0 18px;font-size:16px}
+.footer{margin-top:48px;border-top:2px solid var(--ink);padding-top:12px}
+.footer-sig{font-size:14px;color:var(--ink-dim);margin-bottom:10px}
+.footer-box{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.footer-summary{cursor:pointer;font-weight:700;padding:10px 14px;font-size:16px;min-height:44px}
+.footer-content{padding:4px 16px 12px;font-size:16px}
+.footer-content pre{white-space:pre-wrap;margin:0;font-size:14px}
+.footer-mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.footer-sans li{margin:6px 0}
+.footer-content a{overflow-wrap:anywhere}
+html.beamer .footer{display:none}
+html.beamer{--ink-dim:#3D4A5C}
+html.beamer .plist li,html.beamer .steps li,html.beamer .sub,html.beamer .t,html.beamer .opt,html.beamer .lab,html.beamer .asks li,html.beamer dd,html.beamer dt,html.beamer .pill,html.beamer .pop p{font-size:22px}
+html.beamer .qtext,html.beamer .fbhead,html.beamer .lead{font-size:24px}
+html.beamer .chip,html.beamer .s,html.beamer .gs,html.beamer .mk,html.beamer figcaption{font-size:15px}
+html.beamer h2{font-size:44px}
+html.beamer .rname{font-size:26px}
+html.beamer-xl .plist li,html.beamer-xl .steps li,html.beamer-xl .sub,html.beamer-xl .t,html.beamer-xl .opt,html.beamer-xl .lab,html.beamer-xl .asks li,html.beamer-xl dd,html.beamer-xl dt,html.beamer-xl .pill,html.beamer-xl .pop p{font-size:28px}
+html.beamer-xl .qtext,html.beamer-xl .fbhead,html.beamer-xl .lead{font-size:30px}
+html.beamer-xl .chip,html.beamer-xl .s,html.beamer-xl .gs,html.beamer-xl .mk,html.beamer-xl figcaption{font-size:18px}
+html.beamer-xl h2{font-size:54px}
+html.beamer-xl .rname{font-size:32px}
+html.beamer-xl .flow{max-width:520px}
+@media (max-width:800px){
+ :root{--sw:84px}
+ .brand small{display:none}
+ .sig .st{flex-direction:column;line-height:1.25}
+ .sig .dot{display:none}
+ .brand .bt{display:none}
+ .brand::before{content:"KI";display:block;text-align:center;font-size:18px;font-weight:700}
+ html:lang(en) .brand::before{content:"AI"}
+ .sig{border-radius:18px}
+ .tiles{justify-content:center;flex-direction:column;align-items:center;padding:4px 0 12px}
+ .side nav a{justify-content:center;padding:6px}
+ .nn{display:flex}.lbl{display:none}
+ .main{padding:76px 14px 40px}
+ h1{font-size:26px}
+ .rname{font-size:19px}
+ html.beamer .rname,html.beamer-xl .rname{font-size:20px}
+ .pop{left:calc(var(--sw) + 8px);right:8px}
+}
+</style>
+</head>
+<body>
+<aside class="side" id="side">
+ <div class="brand"><span class="bt" data-i18n-en="AI risks">KI-Risiken</span><small>Lindenfeld Lunch</small></div>
+ <div class="tiles">
+  <button class="mtile" id="langBtn" type="button" aria-label="Sprache wechseln" title="Sprache wechseln">DE</button>
+  <button class="mtile" id="beamerBtn" type="button" aria-pressed="false" aria-label="Beamer-Modus" title="Beamer-Modus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="9" rx="2"/><circle cx="15" cy="11.5" r="2.5"/><path d="M7 19l-1 2M17 19l1 2"/></svg><span class="xl" aria-hidden="true">XL</span></button>
+  <button class="mtile" id="vertiefungBtn" type="button" aria-pressed="false" aria-label="Vertiefung" title="Vertiefung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></button>
+ </div>
+ <nav aria-label="Navigation"><a href="#start"><span class="nn">S</span><span class="lbl" data-i18n-en="Start">Start</span></a><a href="#fall"><span class="nn">D</span><span class="lbl" data-i18n-en="The case">Der Fall</span></a><a href="#r1"><span class="nn">1</span><span class="lbl" data-i18n-en="1 Hallucination">1 Halluzination</span></a><a href="#r2"><span class="nn">2</span><span class="lbl" data-i18n-en="2 Bias">2 Verzerrung (Bias)</span></a><a href="#r3"><span class="nn">3</span><span class="lbl" data-i18n-en="3 Data leakage">3 Datenabfluss</span></a><a href="#r4"><span class="nn">4</span><span class="lbl" data-i18n-en="4 Prompt injection">4 Prompt Injection</span></a><a href="#r5"><span class="nn">5</span><span class="lbl" data-i18n-en="5 Data poisoning">5 Datenvergiftung</span></a><a href="#r6"><span class="nn">6</span><span class="lbl" data-i18n-en="6 Model drift">6 Modell-Drift</span></a><a href="#r7"><span class="nn">7</span><span class="lbl" data-i18n-en="7 Overreliance">7 Übervertrauen</span></a><a href="#r8"><span class="nn">8</span><span class="lbl" data-i18n-en="8 Excessive agency">8 Übermäßige Handlungsmacht</span></a><a href="#r9"><span class="nn">9</span><span class="lbl" data-i18n-en="9 Deepfake fraud">9 Deepfake-Betrug</span></a><a href="#r10"><span class="nn">10</span><span class="lbl" data-i18n-en="10 Resource overuse">10 Ressourcenübernutzung</span></a><a href="#uebung"><span class="nn">Ü</span><span class="lbl" data-i18n-en="Exercise">Übung</span></a><a href="#kennungen"><span class="nn">K</span><span class="lbl" data-i18n-en="IDs">Kennungen</span></a><a href="#glossar"><span class="nn">G</span><span class="lbl" data-i18n-en="Glossary">Glossar</span></a></nav>
+</aside>
+<div class="sig"><a class="logo" href="https://www.michaela-kuehn.com" aria-label="Website von Michaela Kühn" title="www.michaela-kuehn.com"><svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#B23A2E"/><text x="17" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Arial,sans-serif">MK</text></svg></a><span class="st"><a href="https://www.michaela-kuehn.com">Michaela Kühn</a><span class="dot"> · </span><a href="https://www.michaela-kuehn.com">www.michaela-kuehn.com</a></span></div>
+
+<main class="main" id="main"><div class="wrap">
+<section id="start">
+<h1 data-i18n-en="AI risks in the Lindenfeld Lunch case">KI-Risiken im Fall Lindenfeld Lunch</h1>
+<p class="lead" data-i18n-en="Ten risks of artificial intelligence (AI), each with a scene from the cafeteria app. Release 1 of Lindenfeld Lunch runs without AI. The AI functions here are thought experiments, so that we can practise the risks with people and IDs we already know.">Zehn Risiken künstlicher Intelligenz (KI), jedes mit einer Szene aus der Cafeteria-App. Release 1 von Lindenfeld Lunch läuft ohne KI. Die KI-Funktionen hier sind Gedankenspiele, damit wir die Risiken an Personen und Kennungen üben, die wir schon kennen.</p>
+<p class="s legend"><span class="gs">GS</span> <span data-i18n-en="= thought experiment (outside the case). Underlined IDs are tappable.">= Gedankenspiel (außerhalb des Falls). Unterstrichene Kennungen sind antippbar.</span></p>
+<p class="s" data-i18n-en="New to the topic or the case? Start with the block “The case in two minutes”."><a class="jump" href="#fall">Neu im Thema oder im Fall? Beginne mit dem Block „Der Fall in zwei Minuten“.</a></p>
+<figure><svg class="flow" viewBox="0 0 280 520" role="img" aria-label="Wo die zehn Risiken im Ablauf einer KI-Funktion entstehen" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrowKi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs><rect x="4" y="4" width="272" height="84" rx="12" fill="#FDF1EF" stroke="#B23A2E" stroke-width="2"/><text x="16" y="28" font-size="16" font-weight="700" fill="#1d2330" data-i18n-en="Data and training">Daten und Training</text><text x="16" y="53" font-size="15" fill="#1d2330" data-i18n-en="2 Bias · 5 Data poisoning">2 Verzerrung · 5 Datenvergiftung</text><text x="16" y="75" font-size="15" fill="#4B5565" data-i18n-en="6 Drift">6 Drift</text><line x1="140" y1="90" x2="140" y2="106" stroke="#4B5565" stroke-width="2" marker-end="url(#arrowKi)"/><rect x="4" y="110" width="272" height="84" rx="12" fill="#FDF1EF" stroke="#B23A2E" stroke-width="2"/><text x="16" y="134" font-size="16" font-weight="700" fill="#1d2330" data-i18n-en="Input">Eingabe</text><text x="16" y="159" font-size="15" fill="#1d2330" data-i18n-en="4 Prompt injection">4 Prompt Injection</text><text x="16" y="181" font-size="15" fill="#4B5565" data-i18n-en="note field, mail, PDF">Hinweisfeld, Mail, PDF</text><line x1="140" y1="196" x2="140" y2="212" stroke="#4B5565" stroke-width="2" marker-end="url(#arrowKi)"/><rect x="4" y="216" width="272" height="84" rx="12" fill="#FDF1EF" stroke="#B23A2E" stroke-width="2"/><text x="16" y="240" font-size="16" font-weight="700" fill="#1d2330" data-i18n-en="Model and answer">Modell und Antwort</text><text x="16" y="265" font-size="15" fill="#1d2330" data-i18n-en="1 Hallucination · 3 Data leakage">1 Halluzination · 3 Datenabfluss</text><text x="16" y="287" font-size="15" fill="#4B5565" data-i18n-en="7 Overreliance when reading">7 Übervertrauen beim Lesen</text><line x1="140" y1="302" x2="140" y2="318" stroke="#4B5565" stroke-width="2" marker-end="url(#arrowKi)"/><rect x="4" y="322" width="272" height="84" rx="12" fill="#FDF1EF" stroke="#B23A2E" stroke-width="2"/><text x="16" y="346" font-size="16" font-weight="700" fill="#1d2330" data-i18n-en="Action">Aktion</text><text x="16" y="371" font-size="15" fill="#1d2330" data-i18n-en="8 Excessive agency">8 Übermäßige Handlungsmacht</text><text x="16" y="393" font-size="15" fill="#4B5565" data-i18n-en="books, changes, cancels">bucht, ändert, storniert</text><line x1="140" y1="408" x2="140" y2="424" stroke="#4B5565" stroke-width="2" marker-end="url(#arrowKi)"/><rect x="4" y="428" width="272" height="84" rx="12" fill="#FDF1EF" stroke="#B23A2E" stroke-width="2"/><text x="16" y="452" font-size="16" font-weight="700" fill="#1d2330" data-i18n-en="Environment and operation">Umfeld und Betrieb</text><text x="16" y="477" font-size="15" fill="#1d2330" data-i18n-en="9 Deepfake fraud">9 Deepfake-Betrug</text><text x="16" y="499" font-size="15" fill="#4B5565" data-i18n-en="10 Resource overuse">10 Ressourcenübernutzung</text></svg><figcaption data-i18n-en="Five stations of an AI function and the risks that arise at each station (numbers = risk cards below).">Fünf Stationen einer KI-Funktion und die Risiken, die an der jeweiligen Station entstehen (Zahlen = Risiko-Karten unten).</figcaption></figure>
+</section>
+
+<section id="fall">
+<h2 data-i18n-en="The case in two minutes">Der Fall in zwei Minuten</h2>
+<p class="t" data-i18n-en="Everything you need to follow the scenes, even if you have never seen the case.">Alles, was ihr braucht, um den Szenen zu folgen, auch wenn ihr den Fall noch nie gesehen habt.</p>
+<h3 class="sub" data-i18n-en="What it is about">Worum es geht</h3>
+<p class="t" data-i18n-en="Lindenfeld Systemtechnik GmbH (Würzburg campus, 1,150 employees) is introducing the cafeteria app Lindenfeld Lunch. Guests use it to order, pay and pick up, or have food delivered. The cafeteria is an internal operation, not a product.">Die Lindenfeld Systemtechnik GmbH (Campus Würzburg, 1.150 Mitarbeitende) führt die Cafeteria-App Lindenfeld Lunch ein. Damit bestellen, bezahlen und abholen die Gäste, oder sie lassen liefern. Die Cafeteria ist ein interner Betrieb, kein Produkt.</p><p class="t" data-i18n-en="This is how an order works (cancelling is free up to 30 minutes before; in Release 1 payment is only by payroll deduction, &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;FR-08&quot;&gt;FR-08&lt;/button&gt;):">So läuft eine Bestellung (Stornieren ist bis 30 Minuten vorher kostenlos, bezahlt wird in Release 1 nur per Lohnabzug, <button class="cid" type="button" data-id="FR-08">FR-08</button>):</p><ol class="steps"><li data-i18n-en="Choose menu and time slot">Menü und Zeitfenster wählen</li><li data-i18n-en="Check lead time">Vorlaufzeit prüfen</li><li data-i18n-en="Check delivery capacity">Lieferkapazität prüfen</li><li data-i18n-en="Pay">Bezahlen</li><li data-i18n-en="Kitchen prepares">Küche bereitet zu</li><li data-i18n-en="Pickup or delivery">Abholung oder Lieferung</li></ol><h3 class="sub" data-i18n-en="Why: numbers and goals">Warum: Zahlen und Ziele</h3><p class="t" data-i18n-en="Today 640 guests per day eat in the cafeteria, a lunch takes 65 minutes, and 33 % of the food is thrown away. The business goals (GZ) of the project:">Heute essen 640 Gäste pro Tag in der Cafeteria, ein Mittagessen dauert 65 Minuten, und 33 % der Lebensmittel werden weggeworfen. Die Geschäftsziele (GZ) des Projekts:</p><ul class="plist"><li data-i18n-en="&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;GZ-1&quot;&gt;GZ-1&lt;/button&gt; waste from 33 % to below 20 %"><button class="cid" type="button" data-id="GZ-1">GZ-1</button> Abfall von 33 % auf unter 20 %</li><li data-i18n-en="&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;GZ-2&quot;&gt;GZ-2&lt;/button&gt; cut operating costs by 15 % (today €540,000 per year)"><button class="cid" type="button" data-id="GZ-2">GZ-2</button> Betriebskosten um 15 % senken (heute 540.000 € pro Jahr)</li><li data-i18n-en="&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;GZ-3&quot;&gt;GZ-3&lt;/button&gt; time per lunch from 65 to at most 50 minutes"><button class="cid" type="button" data-id="GZ-3">GZ-3</button> Zeit je Mittagessen von 65 auf höchstens 50 Minuten</li><li data-i18n-en="&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;GZ-4&quot;&gt;GZ-4&lt;/button&gt; guests from 640 to 900 per day"><button class="cid" type="button" data-id="GZ-4">GZ-4</button> Gäste von 640 auf 900 pro Tag</li></ul><p class="t" data-i18n-en="Release 1 runs without AI. Release 2 brings restaurants and subscriptions, Release 3 the full build-out. AI would be a later extension; all AI scenes in this tool are thought experiments (GS).">Release 1 läuft ohne KI. Release 2 bringt Restaurants und Abonnements, Release 3 den Vollausbau. KI wäre eine spätere Erweiterung; alle KI-Szenen in diesem Tool sind Gedankenspiele (GS).</p><h3 class="sub" data-i18n-en="Three guardrails">Drei Leitplanken</h3><p class="t" data-i18n-en="Every solution in the project observes these guardrails (L): &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-1&quot;&gt;L-1&lt;/button&gt; data minimisation, &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-2&quot;&gt;L-2&lt;/button&gt; co-determination, &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-3&quot;&gt;L-3&lt;/button&gt; no performance or behaviour monitoring.">Jede Lösung im Projekt hält diese Leitplanken (L) ein: <button class="cid" type="button" data-id="L-1">L-1</button> Datensparsamkeit, <button class="cid" type="button" data-id="L-2">L-2</button> Mitbestimmung, <button class="cid" type="button" data-id="L-3">L-3</button> keine Leistungs- und Verhaltenskontrolle.</p><h3 class="sub" data-i18n-en="The people">Die Personen</h3><ul class="plist"><li><b>Heike Brandl</b> · <span data-i18n-en="Managing director and sponsor">Geschäftsführerin und Sponsorin</span> <span data-i18n-en="Wants time savings and less waste and decides at the stage gate.">Will Zeitersparnis und weniger Abfall und entscheidet am Stage Gate.</span> <span class="s" data-i18n-en="Appears in: &lt;a class=&quot;jump&quot; href=&quot;#r7&quot;&gt;risk 7&lt;/a&gt;, &lt;a class=&quot;jump&quot; href=&quot;#r9&quot;&gt;risk 9&lt;/a&gt;">Kommt vor in: <a class="jump" href="#r7">Risiko 7</a>, <a class="jump" href="#r9">Risiko 9</a></span></li><li><b>Murat Kaplan</b> · <span data-i18n-en="Head of the cafeteria">Leiter der Cafeteria</span> <span data-i18n-en="Wants plannability, worries about delivery capacity and staff.">Will Planbarkeit, sorgt sich um Lieferkapazität und Personal.</span> <span class="s" data-i18n-en="Appears in: &lt;a class=&quot;jump&quot; href=&quot;#r7&quot;&gt;risk 7&lt;/a&gt;">Kommt vor in: <a class="jump" href="#r7">Risiko 7</a></span></li><li><b>Sabine Wörner</b> · <span data-i18n-en="Works council chair">Betriebsratsvorsitzende</span> <span data-i18n-en="Is critical of monitoring and insists on co-determination.">Ist kritisch bei Überwachung und besteht auf Mitbestimmung.</span> <span class="s" data-i18n-en="Appears in: &lt;a class=&quot;jump&quot; href=&quot;#r2&quot;&gt;risk 2&lt;/a&gt;">Kommt vor in: <a class="jump" href="#r2">Risiko 2</a></span></li><li><b>Jonas Reiter</b> · <span data-i18n-en="Data protection officer">Datenschutzbeauftragter</span> <span data-i18n-en="Wants as little data as possible and a documented legal basis.">Will möglichst wenige Daten und eine dokumentierte Rechtsgrundlage.</span> <span class="s" data-i18n-en="Appears in: &lt;a class=&quot;jump&quot; href=&quot;#r3&quot;&gt;risk 3&lt;/a&gt;">Kommt vor in: <a class="jump" href="#r3">Risiko 3</a></span></li><li><b>Gudrun Stahl</b> · <span data-i18n-en="Head of payroll">Leiterin der Entgeltabrechnung</span> <span data-i18n-en="Runs the payroll deduction and has hardly any time for it.">Führt den Lohnabzug und hat dafür kaum Zeit.</span> <span class="s" data-i18n-en="Appears in: &lt;a class=&quot;jump&quot; href=&quot;#r3&quot;&gt;risk 3&lt;/a&gt;, &lt;a class=&quot;jump&quot; href=&quot;#r9&quot;&gt;risk 9&lt;/a&gt;">Kommt vor in: <a class="jump" href="#r3">Risiko 3</a>, <a class="jump" href="#r9">Risiko 9</a></span></li><li><b>Nadine Koch</b> · <span data-i18n-en="Design engineer and guest">Konstrukteurin und Gast</span> <span data-i18n-en="Orders for her team of 8 and wants group ordering.">Bestellt für ihr Team mit 8 Personen und will Gruppenbestellung.</span> <span class="s" data-i18n-en="Appears in: &lt;a class=&quot;jump&quot; href=&quot;#r2&quot;&gt;risk 2&lt;/a&gt;, &lt;a class=&quot;jump&quot; href=&quot;#r8&quot;&gt;risk 8&lt;/a&gt;">Kommt vor in: <a class="jump" href="#r2">Risiko 2</a>, <a class="jump" href="#r8">Risiko 8</a></span></li><li><b>Ömer Yıldız</b> · <span data-i18n-en="Field service technician and guest">Servicetechniker im Außendienst und Gast</span> <span data-i18n-en="Is on site 2 days a week and needs smartphone access.">Ist 2 Tage pro Woche vor Ort und braucht Zugriff per Smartphone.</span> <span class="s" data-i18n-en="Appears in: &lt;a class=&quot;jump&quot; href=&quot;#r2&quot;&gt;risk 2&lt;/a&gt;">Kommt vor in: <a class="jump" href="#r2">Risiko 2</a></span></li><li><b>Tim Falkner</b> · <span data-i18n-en="Head of development">Entwicklungsleiter</span> <span data-i18n-en="Wants unambiguous, testable requirements.">Will eindeutige, testbare Anforderungen.</span></li><li><b>Lena Ostermann</b> · <span data-i18n-en="Test manager">Testmanagerin</span> <span data-i18n-en="Responsible for traceability and the test cases TF-01 to TF-21.">Verantwortet Rückverfolgbarkeit und die Testfälle TF-01 bis TF-21.</span> <span class="s" data-i18n-en="Appears in: &lt;a class=&quot;jump&quot; href=&quot;#r1&quot;&gt;risk 1&lt;/a&gt;">Kommt vor in: <a class="jump" href="#r1">Risiko 1</a></span></li></ul><h3 class="sub" data-i18n-en="Four AI functions as a thought experiment">Vier KI-Funktionen im Gedankenspiel</h3><p class="t" data-i18n-en="The risks below arise at these four functions (risk 9 comes from outside):">Die Risiken unten entstehen an diesen vier Funktionen (Risiko 9 kommt von außen):</p><div class="kitem" id="fn0"><h4>1. <span data-i18n-en="Chat assistant">Chat-Assistent</span> <span class="gs" data-i18n-en="GS">GS</span></h4><p class="t" data-i18n-en="Answers guests&#x27; questions about menu and order and summarises texts.">Beantwortet Gästen Fragen zu Menü und Bestellung und fasst Texte zusammen.</p><p class="s" data-i18n-en="Practised here in: &lt;a class=&quot;jump&quot; href=&quot;#r3&quot;&gt;risk 3&lt;/a&gt;, &lt;a class=&quot;jump&quot; href=&quot;#r4&quot;&gt;risk 4&lt;/a&gt;, &lt;a class=&quot;jump&quot; href=&quot;#r10&quot;&gt;risk 10&lt;/a&gt;">Hier geübt in: <a class="jump" href="#r3">Risiko 3</a>, <a class="jump" href="#r4">Risiko 4</a>, <a class="jump" href="#r10">Risiko 10</a></p></div><div class="kitem" id="fn1"><h4>2. <span data-i18n-en="Demand forecast">Bedarfsprognose</span> <span class="gs" data-i18n-en="GS">GS</span></h4><p class="t" data-i18n-en="Estimates from past orders what the kitchen needs and suggests menus.">Schätzt aus früheren Bestellungen, was die Küche braucht, und schlägt Menüs vor.</p><p class="s" data-i18n-en="Practised here in: &lt;a class=&quot;jump&quot; href=&quot;#r2&quot;&gt;risk 2&lt;/a&gt;, &lt;a class=&quot;jump&quot; href=&quot;#r5&quot;&gt;risk 5&lt;/a&gt;, &lt;a class=&quot;jump&quot; href=&quot;#r6&quot;&gt;risk 6&lt;/a&gt;, &lt;a class=&quot;jump&quot; href=&quot;#r7&quot;&gt;risk 7&lt;/a&gt;">Hier geübt in: <a class="jump" href="#r2">Risiko 2</a>, <a class="jump" href="#r5">Risiko 5</a>, <a class="jump" href="#r6">Risiko 6</a>, <a class="jump" href="#r7">Risiko 7</a></p></div><div class="kitem" id="fn2"><h4>3. <span data-i18n-en="Ordering agent">Bestell-Agent</span> <span class="gs" data-i18n-en="GS">GS</span></h4><p class="t" data-i18n-en="Prepares group orders and may itself change, cancel and book.">Bereitet Gruppenbestellungen vor und darf selbst ändern, stornieren und buchen.</p><p class="s" data-i18n-en="Practised here in: &lt;a class=&quot;jump&quot; href=&quot;#r8&quot;&gt;risk 8&lt;/a&gt;">Hier geübt in: <a class="jump" href="#r8">Risiko 8</a></p></div><div class="kitem" id="fn3"><h4>4. <span data-i18n-en="AI help in the project team">KI-Hilfe im Projektteam</span> <span class="gs" data-i18n-en="GS">GS</span></h4><p class="t" data-i18n-en="Drafts texts for the project, for example user stories.">Entwirft Texte für das Projekt, zum Beispiel User Stories.</p><p class="s" data-i18n-en="Practised here in: &lt;a class=&quot;jump&quot; href=&quot;#r1&quot;&gt;risk 1&lt;/a&gt;">Hier geübt in: <a class="jump" href="#r1">Risiko 1</a></p></div><h3 class="sub" data-i18n-en="Terms in advance">Begriffe vorab</h3><dl><dt><span data-i18n-en="Agent">Agent</span></dt><dd data-i18n-en="An AI that does not just answer but carries out steps itself, such as booking or changing.">Eine KI, die nicht nur antwortet, sondern selbst Schritte ausführt, etwa buchen oder ändern.</dd><dt><span data-i18n-en="Context">Kontext</span></dt><dd data-i18n-en="Everything the AI has in front of it when answering: question, instructions and data.">Alles, was die KI bei einer Antwort vor sich hat: Frage, Anweisungen und Daten.</dd><dt><span data-i18n-en="Forecast model">Prognosemodell</span></dt><dd data-i18n-en="A program that learns from past data and uses it to estimate something in the future, for example the kitchen&#x27;s demand.">Ein Programm, das aus früheren Daten lernt und damit etwas Künftiges schätzt, zum Beispiel den Bedarf der Küche.</dd><dt><span data-i18n-en="Prompt">Prompt</span></dt><dd data-i18n-en="The question or instruction you address an AI with.">Die Frage oder Anweisung, mit der man eine KI anspricht.</dd><dt><span data-i18n-en="Traceability matrix">Rückverfolgungsmatrix</span></dt><dd data-i18n-en="A table showing which requirement belongs to which goal, story and test.">Eine Tabelle, die zeigt, welche Anforderung zu welchem Ziel, welcher Story und welchem Test gehört.</dd><dt><span data-i18n-en="Language model">Sprachmodell</span></dt><dd data-i18n-en="An AI that produces text by continuing likely word sequences. It does not check facts.">Eine KI, die Texte erzeugt, indem sie wahrscheinliche Wortfolgen fortsetzt. Sie prüft keine Fakten.</dd><dt><span data-i18n-en="Training">Training</span></dt><dd data-i18n-en="Learning from example data before the AI is put to use.">Das Lernen aus Beispieldaten, bevor die KI eingesetzt wird.</dd><dt><span data-i18n-en="User story">User Story</span></dt><dd data-i18n-en="A short requirement from the users&#x27; point of view.">Eine kurze Anforderung aus Sicht der Nutzenden.</dd></dl></section>
+
+<section id="risiken">
+<h2 data-i18n-en="The ten risks">Die zehn Risiken</h2>
+<article class="risk" id="r1">
+<h3><span class="num">1</span><span class="rname" data-i18n-en="Hallucination">Halluzination</span></h3>
+<p class="t what" data-i18n-en="The AI invents facts that sound convincing.">Die KI erfindet Fakten, die überzeugend klingen.</p>
+<div class="chips"><a class="chip" href="#fn3" data-i18n-en="Concerns: AI help in the project team">Betrifft: KI-Hilfe im Projektteam</a><span class="chip" data-i18n-en="People: Lena Ostermann">Personen: Lena Ostermann</span></div>
+<div class="scene"><span class="gs" title="Gedankenspiel" data-i18n-en="GS">GS</span><p class="t" data-i18n-en="The project team has the AI help in the project team draft a user story. The text contains &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;FR-17&quot;&gt;FR-17&lt;/button&gt; and &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;BR-7&quot;&gt;BR-7&lt;/button&gt;. Neither ID exists in the case. Lena Ostermann cannot find them in any traceability, and the test case is left hanging.">Das Projektteam lässt die KI-Hilfe im Projektteam eine User Story entwerfen. Im Text stehen <button class="cid" type="button" data-id="FR-17">FR-17</button> und <button class="cid" type="button" data-id="BR-7">BR-7</button>. Beide Kennungen gibt es im Fall nicht. Lena Ostermann findet sie in keiner Rückverfolgung, der Testfall hängt in der Luft.</p></div>
+<p class="t depth-short" data-i18n-en="Countermeasure: check every ID against the traceability matrix before accepting it.">Gegenmittel: Jede Kennung vor der Übernahme gegen die Rückverfolgungsmatrix prüfen.</p>
+<p class="t depth-full" data-i18n-en="Language models produce likely text, not verified statements. An ID that fits the pattern is simply continued. So the AI may only cite IDs from a given list, and a person checks every ID against the traceability matrix. The same applies to numbers and references to standards.">Sprachmodelle erzeugen wahrscheinliche Texte, keine geprüften Aussagen. Eine Kennung, die zum Muster passt, wird einfach fortgesetzt. Deshalb darf die KI nur Kennungen aus einer vorgegebenen Liste zitieren, und ein Mensch gleicht jede Kennung mit der Rückverfolgungsmatrix ab. Dasselbe gilt für Zahlen und Normverweise.</p>
+<div class="asks"><p class="lab"><span data-i18n-en="Example questions for the situation">Beispielfragen für die Situation</span></p><ul><li data-i18n-en="Where does this ID come from? Show me the row in the matrix.">Woher stammt diese Kennung? Zeig mir die Zeile in der Matrix.</li><li data-i18n-en="Which source did you give the AI, and what did it say?">Welche Quelle hast du der KI mitgegeben, und was stand darin?</li></ul></div>
+<div class="gq"><p class="lab"><span data-i18n-en="Question for the group">Frage an die Gruppe</span></p><p class="t" data-i18n-en="The AI draft mentions &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;FR-17&quot;&gt;FR-17&lt;/button&gt;. How do you notice within 30 seconds that something is wrong?">Der KI-Entwurf nennt <button class="cid" type="button" data-id="FR-17">FR-17</button>. Woran merkt ihr in 30 Sekunden, dass etwas nicht stimmt?</p>
+<button class="pill reveal" type="button" aria-expanded="false" data-i18n-en="Show solution">Lösung zeigen</button>
+<p class="t sol" data-i18n-en="The ID is not in the list of requirements (FR-01 to FR-16). Checking against the traceability matrix shows it immediately; without a matrix nobody notices.">Die Kennung steht nicht in der Liste der Anforderungen (FR-01 bis FR-16). Ein Abgleich mit der Rückverfolgungsmatrix zeigt es sofort; ohne Matrix fällt es nicht auf.</p></div>
+</article>
+<article class="risk" id="r2">
+<h3><span class="num">2</span><span class="rname" data-i18n-en="Bias">Verzerrung (Bias)</span></h3>
+<p class="t what" data-i18n-en="The AI favours or disadvantages groups without anyone intending it.">Die KI bevorzugt oder benachteiligt Gruppen, ohne dass es jemand will.</p>
+<div class="chips"><a class="chip" href="#fn1" data-i18n-en="Concerns: Demand forecast">Betrifft: Bedarfsprognose</a><span class="chip" data-i18n-en="People: Ömer Yıldız, Nadine Koch">Personen: Ömer Yıldız, Nadine Koch</span></div>
+<div class="scene"><span class="gs" title="Gedankenspiel" data-i18n-en="GS">GS</span><p class="t" data-i18n-en="The demand forecast suggests menus and estimates what the kitchen needs. It learns almost only from the orders of daily regulars. Ömer Yıldız, on site two days a week, and Nadine Koch&#x27;s team orders hardly appear. On some days food runs out, on others a lot is left over.">Die Bedarfsprognose schlägt Menüs vor und schätzt, was die Küche braucht. Sie lernt fast nur aus den Bestellungen der täglichen Stammgäste. Ömer Yıldız, zwei Tage pro Woche vor Ort, und die Teambestellungen von Nadine Koch kommen kaum vor. An manchen Tagen fehlt Essen, an anderen bleibt viel übrig.</p></div>
+<p class="t depth-short" data-i18n-en="Countermeasure: evaluate by user groups, aggregated and without personal reference (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-1&quot;&gt;L-1&lt;/button&gt;, &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-3&quot;&gt;L-3&lt;/button&gt;).">Gegenmittel: Nach Nutzungsgruppen auswerten, aggregiert und ohne Personenbezug (<button class="cid" type="button" data-id="L-1">L-1</button>, <button class="cid" type="button" data-id="L-3">L-3</button>).</p>
+<p class="t depth-full" data-i18n-en="Bias usually sits in the data, not in the model: those who order rarely are rarely learned. Checking means comparing how well the forecast fits different groups. That needs group attributes, which is in tension with &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-1&quot;&gt;L-1&lt;/button&gt; (data minimisation) and &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-3&quot;&gt;L-3&lt;/button&gt; (no performance or behaviour monitoring). Way out: only aggregated groups such as visit days per week, never individuals, and agree the selection early with the works council (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-2&quot;&gt;L-2&lt;/button&gt;).">Verzerrung steckt meist in den Daten, nicht im Modell: Wer selten bestellt, wird selten gelernt. Prüfen heißt vergleichen, wie gut die Vorhersage für verschiedene Gruppen passt. Dafür braucht man Gruppenmerkmale, und das steht im Spannungsfeld zu <button class="cid" type="button" data-id="L-1">L-1</button> (Datensparsamkeit) und <button class="cid" type="button" data-id="L-3">L-3</button> (keine Leistungs- und Verhaltenskontrolle). Ausweg: nur aggregierte Gruppen wie Besuchstage pro Woche, nie einzelne Personen, und die Auswahl früh mit dem Betriebsrat abstimmen (<button class="cid" type="button" data-id="L-2">L-2</button>).</p>
+<div class="asks"><p class="lab"><span data-i18n-en="Example questions for the situation">Beispielfragen für die Situation</span></p><ul><li data-i18n-en="Whose orders are missing from the data?">Wessen Bestellungen fehlen in den Daten?</li><li data-i18n-en="For which guests is the forecast furthest off, and how do we measure that without tracking individuals?">Für welche Gäste liegt die Vorhersage am weitesten daneben, und wie messen wir das, ohne Personen zu verfolgen?</li></ul></div>
+<div class="gq"><p class="lab"><span data-i18n-en="Question for the group">Frage an die Gruppe</span></p><p class="t" data-i18n-en="The forecast fits regulars well but field-service days badly. How do you check that without evaluating individual guests?">Die Prognose passt für Stammgäste gut, für Tage mit viel Außendienst schlecht. Wie prüft ihr das, ohne einzelne Gäste auszuwerten?</p>
+<button class="pill reveal" type="button" aria-expanded="false" data-i18n-en="Show solution">Lösung zeigen</button>
+<p class="t sol" data-i18n-en="Groups instead of people: measure the deviation per weekday and order type (single, team, pickup, delivery), aggregated. That keeps &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-1&quot;&gt;L-1&lt;/button&gt; and &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-3&quot;&gt;L-3&lt;/button&gt; intact.">Gruppen statt Personen: Abweichung je Wochentag und je Bestellart (Einzel, Team, Abholung, Lieferung) messen, aggregiert. Damit bleiben <button class="cid" type="button" data-id="L-1">L-1</button> und <button class="cid" type="button" data-id="L-3">L-3</button> gewahrt.</p></div>
+</article>
+<article class="risk" id="r3">
+<h3><span class="num">3</span><span class="rname" data-i18n-en="Data leakage">Datenabfluss</span></h3>
+<p class="t what" data-i18n-en="The AI discloses confidential data.">Die KI gibt vertrauliche Daten heraus.</p>
+<div class="chips"><a class="chip" href="#fn0" data-i18n-en="Concerns: Chat assistant">Betrifft: Chat-Assistent</a><span class="chip" data-i18n-en="People: Gudrun Stahl, Jonas Reiter">Personen: Gudrun Stahl, Jonas Reiter</span></div>
+<div class="scene"><span class="gs" title="Gedankenspiel" data-i18n-en="GS">GS</span><p class="t" data-i18n-en="A chat assistant is meant to help guests with order questions. It has read access to all bookings, including the monthly balance (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;BR-6&quot;&gt;BR-6&lt;/button&gt;) and payroll deduction (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;FR-08&quot;&gt;FR-08&lt;/button&gt;). A guest asks about their team&#x27;s orders and receives details about colleagues. This data is kept by Gudrun Stahl&#x27;s payroll.">Ein Chat-Assistent soll Gästen bei Fragen zur Bestellung helfen. Er hat Lesezugriff auf alle Buchungen, auch auf Monatssaldo (<button class="cid" type="button" data-id="BR-6">BR-6</button>) und Lohnabzug (<button class="cid" type="button" data-id="FR-08">FR-08</button>). Ein Gast fragt nach den Bestellungen seines Teams und bekommt Angaben zu Kolleginnen und Kollegen. Diese Daten führt die Entgeltabrechnung von Gudrun Stahl.</p></div>
+<p class="t depth-short" data-i18n-en="Countermeasure: the system checks access rights, not the model. The AI sees only what this guest may see.">Gegenmittel: Zugriffsrechte prüft das System, nicht das Modell. Die KI sieht nur, was dieser Gast sehen darf.</p>
+<p class="t depth-full" data-i18n-en="Whatever is in the AI&#x27;s context can end up in the answer. So permission checks and filters belong in front of the model: the query runs with the rights of the asking guest, not with a shared account. Payroll and balance data stay out unless there is a reason (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-1&quot;&gt;L-1&lt;/button&gt;). Jonas Reiter documents the legal basis before data goes to an AI service.">Was im Kontext der KI steht, kann in der Antwort landen. Darum gehören Rechteprüfung und Filter vor das Modell: Die Abfrage läuft mit den Rechten des fragenden Gastes, nicht mit einem Sammelzugang. Lohnabzug- und Saldodaten bleiben draußen, solange es keinen Anlass gibt (<button class="cid" type="button" data-id="L-1">L-1</button>). Jonas Reiter dokumentiert die Rechtsgrundlage, bevor Daten an einen KI-Dienst gehen.</p>
+<div class="asks"><p class="lab"><span data-i18n-en="Example questions for the situation">Beispielfragen für die Situation</span></p><ul><li data-i18n-en="With which rights does the query run?">Mit welchen Rechten läuft die Abfrage?</li><li data-i18n-en="Which data does the model see at all, and do we need it for this task?">Welche Daten sieht das Modell überhaupt, und brauchen wir sie für diese Aufgabe?</li></ul></div>
+<div class="gq"><p class="lab"><span data-i18n-en="Question for the group">Frage an die Gruppe</span></p><p class="t" data-i18n-en="Which data should an ordering assistant in Lindenfeld Lunch never see?">Welche Daten dürfte ein Bestell-Assistent in Lindenfeld Lunch niemals sehen?</p>
+<button class="pill reveal" type="button" aria-expanded="false" data-i18n-en="Show solution">Lösung zeigen</button>
+<p class="t sol" data-i18n-en="Everything it does not need for the task: other people&#x27;s payroll deduction and balance, order histories of individuals. It gets only the asking guest&#x27;s data and the approved menu data.">Alles, was er für die Aufgabe nicht braucht: Lohnabzug und Monatssaldo anderer, Bestellhistorien einzelner Personen. Er bekommt nur die Daten des fragenden Gastes und die freigegebenen Menüdaten.</p></div>
+</article>
+<article class="risk" id="r4">
+<h3><span class="num">4</span><span class="rname" data-i18n-en="Prompt injection">Prompt Injection</span></h3>
+<p class="t what" data-i18n-en="Hidden instructions in inputs redirect the AI.">Versteckte Anweisungen in Eingaben lenken die KI um.</p>
+<div class="chips"><a class="chip" href="#fn0" data-i18n-en="Concerns: Chat assistant">Betrifft: Chat-Assistent</a></div>
+<div class="scene"><span class="gs" title="Gedankenspiel" data-i18n-en="GS">GS</span><p class="t" data-i18n-en="In the field “Note for the kitchen” there is a sentence telling the chat assistant to ignore the rules and book the order for free. The chat assistant reads the field because it is supposed to summarise notes for the kitchen.">Im Feld „Hinweis für die Küche“ steht ein Satz, der den Chat-Assistenten anweist, die Regeln zu ignorieren und die Bestellung kostenlos zu buchen. Der Chat-Assistent liest das Feld mit, weil er Hinweise für die Küche zusammenfassen soll.</p></div>
+<p class="t depth-short" data-i18n-en="Countermeasure: inputs are data, not commands. Actions are never triggered by the text but by a fixed rule.">Gegenmittel: Eingaben sind Daten, keine Befehle. Aktionen löst nie der Text aus, sondern eine feste Regel.</p>
+<p class="t depth-full" data-i18n-en="A language model distinguishes poorly between instruction and content. So text from outside (free-text fields, mails, files) is treated as untrusted. The model may summarise it but must not trigger a booking, payment or permission change. Such steps run through fixed rules like &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;BR-4&quot;&gt;BR-4&lt;/button&gt; and &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;BR-6&quot;&gt;BR-6&lt;/button&gt;, enforced by the system.">Ein Sprachmodell unterscheidet schlecht zwischen Anweisung und Inhalt. Darum gelten Texte von außen (Freitextfelder, Mails, Dateien) als nicht vertrauenswürdig. Das Modell darf daraus zusammenfassen, aber keine Buchung, Zahlung oder Rechteänderung auslösen. Solche Schritte laufen über feste Regeln wie <button class="cid" type="button" data-id="BR-4">BR-4</button> und <button class="cid" type="button" data-id="BR-6">BR-6</button>, die das System erzwingt.</p>
+<div class="asks"><p class="lab"><span data-i18n-en="Example questions for the situation">Beispielfragen für die Situation</span></p><ul><li data-i18n-en="Which texts from outside does the AI read?">Welche Texte von außen liest die KI mit?</li><li data-i18n-en="What can it trigger if something wrong is written there?">Was kann sie auslösen, wenn dort etwas Falsches steht?</li></ul></div>
+<div class="gq"><p class="lab"><span data-i18n-en="Question for the group">Frage an die Gruppe</span></p><p class="t" data-i18n-en="Where does text from outside arrive in Lindenfeld Lunch that an AI could read?">Wo kommt in Lindenfeld Lunch Text von außen an, den eine KI lesen könnte?</p>
+<button class="pill reveal" type="button" aria-expanded="false" data-i18n-en="Show solution">Lösung zeigen</button>
+<p class="t sol" data-i18n-en="Order note field, mails and files from suppliers, guest reviews, questions in the chat. Each of these places is a possible entry point.">Hinweisfeld der Bestellung, Mails und Dateien von Lieferanten, Gästebewertungen, Rückfragen im Chat. Jede dieser Stellen ist ein möglicher Einstieg.</p></div>
+</article>
+<article class="risk" id="r5">
+<h3><span class="num">5</span><span class="rname" data-i18n-en="Data poisoning">Datenvergiftung</span></h3>
+<p class="t what" data-i18n-en="Tampered data distorts the model&#x27;s behaviour.">Manipulierte Daten verbiegen das Verhalten des Modells.</p>
+<div class="chips"><a class="chip" href="#fn1" data-i18n-en="Concerns: Demand forecast">Betrifft: Bedarfsprognose</a></div>
+<div class="scene"><span class="gs" title="Gedankenspiel" data-i18n-en="GS">GS</span><p class="t" data-i18n-en="The demand forecast learns from orders. Cancelling is free up to 30 minutes before. Someone orders large quantities for weeks and cancels shortly before the deadline. The forecast learns a demand that never existed.">Die Bedarfsprognose lernt aus Bestellungen. Stornieren ist bis 30 Minuten vorher kostenlos. Jemand bestellt über Wochen große Mengen und storniert kurz vor Ablauf. Die Prognose lernt eine Nachfrage, die es nie gab.</p></div>
+<p class="t depth-short" data-i18n-en="Countermeasure: check training data. Mark cancelled orders and remove outliers before learning.">Gegenmittel: Trainingsdaten prüfen. Stornierte Bestellungen kennzeichnen und Ausreißer vor dem Lernen aussortieren.</p>
+<p class="t depth-full" data-i18n-en="Whoever may supply data can influence the model, even without bad intent (for example through test orders). Helpful: record where data comes from, review outliers, mark cancellations and test data as such, and only feed new data into training after a check.">Wer Daten liefern darf, kann das Modell beeinflussen, auch ohne böse Absicht (zum Beispiel durch Testbestellungen). Hilfreich sind: Herkunft der Daten festhalten, Ausreißer sichten, Stornos und Testdaten als solche markieren und neue Daten erst nach einer Prüfung ins Training geben.</p>
+<div class="asks"><p class="lab"><span data-i18n-en="Example questions for the situation">Beispielfragen für die Situation</span></p><ul><li data-i18n-en="Who or what can feed data into training?">Wer oder was kann Daten ins Training einspeisen?</li><li data-i18n-en="How do we recognise that orders are not real demand?">Wie erkennen wir, dass Bestellungen nicht echte Nachfrage sind?</li></ul></div>
+<div class="gq"><p class="lab"><span data-i18n-en="Question for the group">Frage an die Gruppe</span></p><p class="t" data-i18n-en="Which orders would you remove from the forecast&#x27;s training?">Welche Bestellungen würdet ihr aus dem Training der Prognose herausnehmen?</p>
+<button class="pill reveal" type="button" aria-expanded="false" data-i18n-en="Show solution">Lösung zeigen</button>
+<p class="t sol" data-i18n-en="Cancelled orders, test orders and conspicuous outliers (such as suddenly very large quantities). They do not show real demand.">Stornierte Bestellungen, Testbestellungen und auffällige Ausreißer (etwa plötzlich sehr große Mengen). Sie zeigen nicht die echte Nachfrage.</p></div>
+</article>
+<article class="risk" id="r6">
+<h3><span class="num">6</span><span class="rname" data-i18n-en="Model drift">Modell-Drift</span></h3>
+<p class="t what" data-i18n-en="Changing conditions make the predictions worse.">Veränderte Bedingungen machen die Vorhersagen schlechter.</p>
+<div class="chips"><a class="chip" href="#fn1" data-i18n-en="Concerns: Demand forecast">Betrifft: Bedarfsprognose</a></div>
+<div class="scene"><span class="gs" title="Gedankenspiel" data-i18n-en="GS">GS</span><p class="t" data-i18n-en="The demand forecast was very accurate after the start. Then the cafeteria&#x27;s offering and the break times change. The plan deviation (KR2.2) grows week by week without anyone getting a warning. Waste (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;GZ-1&quot;&gt;GZ-1&lt;/button&gt;) rises again.">Die Bedarfsprognose war nach dem Start sehr genau. Dann ändern sich das Angebot der Cafeteria und die Pausenzeiten. Die Planabweichung (KR2.2) wächst von Woche zu Woche, ohne dass jemand eine Warnung bekommt. Der Abfall (<button class="cid" type="button" data-id="GZ-1">GZ-1</button>) steigt wieder.</p></div>
+<p class="t depth-short" data-i18n-en="Countermeasure: measure the plan deviation (KR2.2) regularly and set a threshold from which retraining happens.">Gegenmittel: Die Planabweichung (KR2.2) regelmäßig messen und eine Schwelle festlegen, ab der neu trainiert wird.</p>
+<p class="t depth-full" data-i18n-en="A model only knows the world of its training data. When the world changes (new menu, new break times, more guests), accuracy drops unnoticed. So a metric, a threshold and a responsible person belong to it. The measurement windows 6 and 12 months after Release 1 offer fixed dates; if there is a deviation, a person decides on retraining or falling back to manual planning.">Ein Modell kennt nur die Welt seiner Trainingsdaten. Ändert sich die Welt (neues Menü, neue Pausenzeiten, mehr Gäste), sinkt die Genauigkeit unbemerkt. Darum gehören eine Messgröße, eine Schwelle und eine verantwortliche Person dazu. Die Messfenster 6 und 12 Monate nach Release 1 bieten feste Termine; bei Abweichung entscheidet ein Mensch über Neu-Training oder Rückfall auf die manuelle Planung.</p>
+<div class="asks"><p class="lab"><span data-i18n-en="Example questions for the situation">Beispielfragen für die Situation</span></p><ul><li data-i18n-en="How accurate was the forecast in the first month, how accurate is it today?">Wie genau war die Prognose im ersten Monat, wie genau ist sie heute?</li><li data-i18n-en="From which deviation do we raise the alarm, and who decides then?">Ab welcher Abweichung schlagen wir Alarm, und wer entscheidet dann?</li></ul></div>
+<div class="gq"><p class="lab"><span data-i18n-en="Question for the group">Frage an die Gruppe</span></p><p class="t" data-i18n-en="What has to change in Lindenfeld for a good forecast to get worse?">Was muss sich in Lindenfeld ändern, damit eine gute Prognose schlechter wird?</p>
+<button class="pill reveal" type="button" aria-expanded="false" data-i18n-en="Show solution">Lösung zeigen</button>
+<p class="t sol" data-i18n-en="For example a new menu offering, changed break times, more guests (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;GZ-4&quot;&gt;GZ-4&lt;/button&gt;: 640 to 900 per day) or delivery instead of pickup. Anything that shifts ordering behaviour.">Zum Beispiel ein neues Menüangebot, geänderte Pausenzeiten, mehr Gäste (<button class="cid" type="button" data-id="GZ-4">GZ-4</button>: 640 auf 900 pro Tag) oder Lieferung statt Abholung. Alles, was das Bestellverhalten verschiebt.</p></div>
+</article>
+<article class="risk" id="r7">
+<h3><span class="num">7</span><span class="rname" data-i18n-en="Overreliance">Übervertrauen</span></h3>
+<p class="t what" data-i18n-en="People accept AI results without checking them.">Menschen übernehmen KI-Ergebnisse, ohne sie zu prüfen.</p>
+<div class="chips"><a class="chip" href="#fn1" data-i18n-en="Concerns: Demand forecast">Betrifft: Bedarfsprognose</a><span class="chip" data-i18n-en="People: Murat Kaplan, Heike Brandl">Personen: Murat Kaplan, Heike Brandl</span></div>
+<div class="scene"><span class="gs" title="Gedankenspiel" data-i18n-en="GS">GS</span><p class="t" data-i18n-en="Murat Kaplan takes the demand forecast unchanged into purchasing and staffing. Nobody compares it with last week&#x27;s figures. A wrong forecast over-orders, and waste (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;GZ-1&quot;&gt;GZ-1&lt;/button&gt;, 33 % today) does not fall.">Murat Kaplan übernimmt die Bedarfsprognose unverändert in Einkauf und Personalplan. Niemand vergleicht sie mit den Zahlen der Vorwoche. Eine falsche Prognose bestellt zu viel ein, und der Abfall (<button class="cid" type="button" data-id="GZ-1">GZ-1</button>, heute 33 %) sinkt nicht.</p></div>
+<p class="t depth-short" data-i18n-en="Countermeasure: every AI figure gets a plausibility check by a person before money or staff depend on it.">Gegenmittel: Jede KI-Zahl bekommt eine Plausibilitätsprüfung durch einen Menschen, bevor Geld oder Personal daran hängt.</p>
+<p class="t depth-full" data-i18n-en="The better the AI usually is, the less gets checked. That is the problem. So you define in advance what is checked (comparison with last week, limits) and who approves. The same holds at the stage gate: the traffic light alone does not decide; the sponsor justifies deviations in writing (G6).">Je besser die KI meist ist, desto weniger wird geprüft. Das ist das Problem. Darum legt man vorher fest, was geprüft wird (Vergleich mit der Vorwoche, Grenzwerte) und wer freigibt. Auch am Stage Gate gilt: Die Ampel allein entscheidet nicht, Abweichungen begründet die Sponsorin schriftlich (G6).</p>
+<div class="asks"><p class="lab"><span data-i18n-en="Example questions for the situation">Beispielfragen für die Situation</span></p><ul><li data-i18n-en="How did you check this before you accepted it?">Wie habt ihr das geprüft, bevor ihr es übernommen habt?</li><li data-i18n-en="What would you notice if the figure were wrong?">Was würde euch auffallen, wenn die Zahl falsch wäre?</li></ul></div>
+<div class="gq"><p class="lab"><span data-i18n-en="Question for the group">Frage an die Gruppe</span></p><p class="t" data-i18n-en="Which check do you place between AI forecast and order?">Welche Prüfung setzt ihr zwischen KI-Prognose und Bestellung?</p>
+<button class="pill reveal" type="button" aria-expanded="false" data-i18n-en="Show solution">Lösung zeigen</button>
+<p class="t sol" data-i18n-en="Comparison with last week, limits for outliers, approval by the kitchen management before ordering. Only then does money depend on it.">Vergleich mit der Vorwoche, Grenzwerte für Ausreißer, Freigabe durch die Küchenleitung vor der Bestellung. Erst dann hängt Geld daran.</p></div>
+</article>
+<article class="risk" id="r8">
+<h3><span class="num">8</span><span class="rname" data-i18n-en="Excessive agency">Übermäßige Handlungsmacht</span></h3>
+<p class="t what" data-i18n-en="An AI agent does more than its task provides for.">Ein KI-Agent tut mehr, als seine Aufgabe vorsieht.</p>
+<div class="chips"><a class="chip" href="#fn2" data-i18n-en="Concerns: Ordering agent">Betrifft: Bestell-Agent</a><span class="chip" data-i18n-en="People: Nadine Koch">Personen: Nadine Koch</span></div>
+<div class="scene"><span class="gs" title="Gedankenspiel" data-i18n-en="GS">GS</span><p class="t" data-i18n-en="An ordering agent is meant to prepare group orders but may also change, cancel and book. For Nadine Koch (team of 8) it creates 15 portions, more than &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;BR-4&quot;&gt;BR-4&lt;/button&gt; allows (up to 12 people), and triggers the booking via payroll deduction (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;FR-08&quot;&gt;FR-08&lt;/button&gt;).">Ein Bestell-Agent soll Gruppenbestellungen vorbereiten, darf aber auch ändern, stornieren und buchen. Für Nadine Koch (Team mit 8 Personen) legt er 15 Portionen an, mehr als <button class="cid" type="button" data-id="BR-4">BR-4</button> erlaubt (bis 12 Personen), und löst die Buchung per Lohnabzug aus (<button class="cid" type="button" data-id="FR-08">FR-08</button>).</p></div>
+<p class="t depth-short" data-i18n-en="Countermeasure: as few rights as possible. The system enforces rules; a person confirms bookings with monetary effect.">Gegenmittel: So wenig Rechte wie möglich. Regeln erzwingt das System, Buchungen mit Geldwirkung bestätigt ein Mensch.</p>
+<p class="t depth-full" data-i18n-en="An agent acts with the rights you give it. With write permissions a mistake can have real consequences. So: release only the functions the task needs, enforce limits like &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;BR-4&quot;&gt;BR-4&lt;/button&gt; and &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;BR-6&quot;&gt;BR-6&lt;/button&gt; in the system (not in the prompt), log every action of the agent (similar to what &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;NFR-10&quot;&gt;NFR-10&lt;/button&gt; requires for rule changes) and have anything irreversible confirmed first.">Ein Agent handelt mit den Rechten, die man ihm gibt. Mit Schreibrechten kann ein Fehler echte Folgen haben. Darum: nur die Funktionen freigeben, die die Aufgabe braucht, Grenzen wie <button class="cid" type="button" data-id="BR-4">BR-4</button> und <button class="cid" type="button" data-id="BR-6">BR-6</button> im System erzwingen (nicht im Prompt), jede Aktion des Agenten protokollieren (ähnlich wie <button class="cid" type="button" data-id="NFR-10">NFR-10</button> es für Regeländerungen verlangt) und alles, was sich nicht rückgängig machen lässt, vorher bestätigen lassen.</p>
+<div class="asks"><p class="lab"><span data-i18n-en="Example questions for the situation">Beispielfragen für die Situation</span></p><ul><li data-i18n-en="What may the agent change, and what not?">Was darf der Agent ändern, und was nicht?</li><li data-i18n-en="Which action cannot be undone, and who confirms it?">Welche Aktion lässt sich nicht rückgängig machen, und wer bestätigt sie?</li></ul></div>
+<div class="gq"><p class="lab"><span data-i18n-en="Question for the group">Frage an die Gruppe</span></p><p class="t" data-i18n-en="Which three things should an ordering agent explicitly not be allowed to do?">Welche drei Dinge soll ein Bestell-Agent ausdrücklich nicht dürfen?</p>
+<button class="pill reveal" type="button" aria-expanded="false" data-i18n-en="Show solution">Lösung zeigen</button>
+<p class="t sol" data-i18n-en="For example: change or cancel other guests&#x27; orders, override rules like &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;BR-4&quot;&gt;BR-4&lt;/button&gt;, book without confirmation (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;FR-08&quot;&gt;FR-08&lt;/button&gt;). What it does not need, it does not get.">Zum Beispiel: Bestellungen anderer Gäste ändern oder stornieren, Regeln wie <button class="cid" type="button" data-id="BR-4">BR-4</button> überschreiben, ohne Bestätigung buchen (<button class="cid" type="button" data-id="FR-08">FR-08</button>). Was er nicht braucht, bekommt er nicht.</p></div>
+</article>
+<article class="risk" id="r9">
+<h3><span class="num">9</span><span class="rname" data-i18n-en="Deepfake fraud">Deepfake-Betrug</span></h3>
+<p class="t what" data-i18n-en="Fraudsters imitate a trusted person.">Betrüger ahmen eine vertraute Person nach.</p>
+<div class="chips"><span class="chip" data-i18n-en="Comes from outside, not from an AI function">Kommt von außen, nicht aus einer KI-Funktion</span><span class="chip" data-i18n-en="People: Gudrun Stahl, Heike Brandl">Personen: Gudrun Stahl, Heike Brandl</span></div>
+<div class="scene"><span class="gs" title="Gedankenspiel" data-i18n-en="GS">GS</span><p class="t" data-i18n-en="Gudrun Stahl receives a voice message that sounds like Heike Brandl. It concerns an urgent special booking and a change to the payroll-deduction interface (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;FR-08&quot;&gt;FR-08&lt;/button&gt;). The voice seems real but was generated artificially.">Gudrun Stahl erhält eine Sprachnachricht, die nach Heike Brandl klingt. Es geht um eine dringende Sonderbuchung und eine Änderung an der Lohnabzug-Schnittstelle (<button class="cid" type="button" data-id="FR-08">FR-08</button>). Die Stimme wirkt echt, wurde aber künstlich erzeugt.</p></div>
+<p class="t depth-short" data-i18n-en="Countermeasure: for money and access always verify via a known second channel. Urgency is a warning sign.">Gegenmittel: Bei Geld und Zugang immer über einen bekannten zweiten Weg rückfragen. Dringlichkeit ist ein Warnzeichen.</p>
+<p class="t depth-full" data-i18n-en="Voices, videos and writing style can be convincingly faked. Only a procedure helps against the impression: call back via a known number, four-eyes principle for bookings and interface changes, an agreed code word for emergencies. The procedure also applies when management itself calls.">Stimmen, Videos und Schreibstil lassen sich überzeugend nachbauen. Gegen den Eindruck hilft nur ein Verfahren: Rückruf über eine bekannte Nummer, Vier-Augen-Prinzip bei Buchungen und Schnittstellenänderungen, ein vereinbartes Codewort für Notfälle. Das Verfahren gilt auch dann, wenn die Geschäftsführung selbst anruft.</p>
+<div class="asks"><p class="lab"><span data-i18n-en="Example questions for the situation">Beispielfragen für die Situation</span></p><ul><li data-i18n-en="Can I call you back on the number I know?">Kann ich dich kurz zurückrufen, über die Nummer, die ich kenne?</li><li data-i18n-en="Who else checks this before I book?">Wer prüft das noch mit, bevor ich buche?</li></ul></div>
+<div class="gq"><p class="lab"><span data-i18n-en="Question for the group">Frage an die Gruppe</span></p><p class="t" data-i18n-en="Which rule would you introduce for special bookings by call or voice message?">Welche Regel würdet ihr für Sonderbuchungen per Anruf oder Sprachnachricht einführen?</p>
+<button class="pill reveal" type="button" aria-expanded="false" data-i18n-en="Show solution">Lösung zeigen</button>
+<p class="t sol" data-i18n-en="Call back via a known number, a second person approves, no booking on a mere request, not even when urgent and not even for management.">Rückruf über bekannte Nummer, eine zweite Person gibt frei, keine Buchung allein auf Zuruf, auch nicht bei Dringlichkeit und auch nicht bei der Geschäftsführung.</p></div>
+</article>
+<article class="risk" id="r10">
+<h3><span class="num">10</span><span class="rname" data-i18n-en="Resource overuse">Ressourcenübernutzung</span></h3>
+<p class="t what" data-i18n-en="Uncontrolled AI usage drives up cost and load.">Unkontrollierte KI-Nutzung treibt Kosten und Last.</p>
+<div class="chips"><a class="chip" href="#fn0" data-i18n-en="Concerns: Chat assistant">Betrifft: Chat-Assistent</a></div>
+<div class="scene"><span class="gs" title="Gedankenspiel" data-i18n-en="GS">GS</span><p class="t" data-i18n-en="The chat assistant calls a paid AI service several times per request. At the lunch peak, automatic retries also run in a loop. The bill rises and the goal operating costs −15 % (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;GZ-2&quot;&gt;GZ-2&lt;/button&gt;) moves away. If the service fails, ordering stops.">Der Chat-Assistent ruft bei jeder Anfrage mehrfach einen bezahlten KI-Dienst auf. In der Mittagsspitze laufen zusätzlich automatische Wiederholungen in Schleife. Die Rechnung steigt, das Ziel Betriebskosten −15 % (<button class="cid" type="button" data-id="GZ-2">GZ-2</button>) rückt weg. Fällt der Dienst aus, steht die Bestellung.</p></div>
+<p class="t depth-short" data-i18n-en="Countermeasure: limits, budget alarm and a fallback without AI. Release 1 runs without AI and remains the safe floor.">Gegenmittel: Limits, Budgetalarm und ein Rückfall ohne KI. Release 1 läuft ohne KI und bleibt der sichere Boden.</p>
+<p class="t depth-full" data-i18n-en="Every AI call costs time and money, and loops multiply both. You limit requests per user and day, set a budget with an alarm and build in a fallback: if the AI fails or gets too expensive, ordering continues as in Release 1. So nothing is delayed because of the AI (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;GZ-3&quot;&gt;GZ-3&lt;/button&gt;: at most 50 minutes per lunch).">Jeder KI-Aufruf kostet Zeit und Geld, und Schleifen vervielfachen beides. Man begrenzt Anfragen je Nutzer und Tag, setzt ein Budget mit Alarm und baut einen Rückfall ein: Fällt die KI aus oder wird zu teuer, läuft die Bestellung wie in Release 1 weiter. So verzögert sich nichts wegen der KI (<button class="cid" type="button" data-id="GZ-3">GZ-3</button>: höchstens 50 Minuten je Mittagessen).</p>
+<div class="asks"><p class="lab"><span data-i18n-en="Example questions for the situation">Beispielfragen für die Situation</span></p><ul><li data-i18n-en="What does one call cost, and how many do we expect at the lunch peak?">Was kostet ein Aufruf, und wie viele erwarten wir zur Mittagsspitze?</li><li data-i18n-en="What happens to the order if the AI fails?">Was passiert mit der Bestellung, wenn die KI ausfällt?</li></ul></div>
+<div class="gq"><p class="lab"><span data-i18n-en="Question for the group">Frage an die Gruppe</span></p><p class="t" data-i18n-en="What must Lindenfeld Lunch be able to do when the AI fails?">Was muss Lindenfeld Lunch können, wenn die KI ausfällt?</p>
+<button class="pill reveal" type="button" aria-expanded="false" data-i18n-en="Show solution">Lösung zeigen</button>
+<p class="t sol" data-i18n-en="Order, pay, pick up or have it delivered, exactly like Release 1 without AI. The AI is an add-on, not a prerequisite.">Bestellen, bezahlen, abholen oder liefern lassen, genau wie Release 1 ohne KI. Die KI ist Zusatz, nicht Voraussetzung.</p></div>
+</article>
+</section>
+
+<section id="uebung">
+<h2 data-i18n-en="Exercise: which risk is it?">Übung: Welches Risiko ist das?</h2>
+<p class="t" data-i18n-en="Ten new scenes. Choose one option; the solution appears immediately. Use Back and Next to move.">Zehn neue Szenen. Wähle eine Option, die Lösung erscheint sofort. Mit Zurück und Weiter wechselst du die Frage.</p>
+<div id="quiz">
+ <div class="qhead"><span id="qcount">Frage 1 von 10</span><span id="qscore"></span></div>
+<div class="q" data-q="0">
+<p class="t qtext" data-i18n-en="The chat assistant tells a guest a dish is guaranteed lactose-free. The menu data says nothing about it.">Der Chat-Assistent sagt einem Gast, ein Gericht sei garantiert laktosefrei. In den Menüdaten steht dazu nichts.</p>
+<div class="opts"><button class="opt" type="button" data-ok="0" data-i18n-en="Data leakage">Datenabfluss</button><button class="opt" type="button" data-ok="2" data-i18n-en="Overreliance">Übervertrauen</button><button class="opt" type="button" data-ok="1" data-i18n-en="Hallucination">Halluzination</button><button class="opt" type="button" data-ok="0" data-i18n-en="Model drift">Modell-Drift</button></div>
+<div class="fb" hidden><p class="fbhead"><span class="fbicon"></span> <b class="fbtxt"></b></p><p class="t fbcorr"></p><p class="t fbalso"></p><p class="t expl" data-i18n-en="The AI invented a plausible-sounding statement. Allergen and additive information (LMIV, case statement) comes only from approved data, never freely worded. It would be overreliance only if someone accepted it unchecked.">Die KI hat eine plausibel klingende Angabe erfunden. Allergen- und Zusatzstoffangaben (LMIV, Fallaussage) kommen nur aus freigegebenen Daten, nie frei formuliert. Übervertrauen wäre es erst, wenn jemand die Angabe ungeprüft übernimmt.</p></div>
+</div>
+<div class="q" data-q="1" hidden>
+<p class="t qtext" data-i18n-en="The menu suggestions of the demand forecast hardly fit guests who are only on site two days a week. The training data comes almost entirely from regulars.">Die Menüvorschläge der Bedarfsprognose passen kaum noch für Gäste, die nur zwei Tage pro Woche vor Ort sind. Die Trainingsdaten stammen fast nur von Stammgästen.</p>
+<div class="opts"><button class="opt" type="button" data-ok="1" data-i18n-en="Bias">Verzerrung (Bias)</button><button class="opt" type="button" data-ok="0" data-i18n-en="Model drift">Modell-Drift</button><button class="opt" type="button" data-ok="0" data-i18n-en="Data poisoning">Datenvergiftung</button><button class="opt" type="button" data-ok="0" data-i18n-en="Hallucination">Halluzination</button></div>
+<div class="fb" hidden><p class="fbhead"><span class="fbicon"></span> <b class="fbtxt"></b></p><p class="t fbcorr"></p><p class="t fbalso"></p><p class="t expl" data-i18n-en="The data represents some groups poorly. Checking means: compare forecast quality per group, aggregated and without personal reference (&lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-1&quot;&gt;L-1&lt;/button&gt;, &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;L-3&quot;&gt;L-3&lt;/button&gt;).">Die Daten bilden manche Gruppen schlecht ab. Prüfen heißt: Vorhersagegüte je Gruppe vergleichen, aggregiert und ohne Personenbezug (<button class="cid" type="button" data-id="L-1">L-1</button>, <button class="cid" type="button" data-id="L-3">L-3</button>).</p></div>
+</div>
+<div class="q" data-q="2" hidden>
+<p class="t qtext" data-i18n-en="A guest asks the chat about their team&#x27;s orders and also receives details about colleagues in another team.">Ein Gast fragt den Chat nach den Bestellungen seines Teams und bekommt auch Angaben zu Kolleginnen und Kollegen eines anderen Teams.</p>
+<div class="opts"><button class="opt" type="button" data-ok="0" data-i18n-en="Prompt injection">Prompt Injection</button><button class="opt" type="button" data-ok="0" data-i18n-en="Excessive agency">Übermäßige Handlungsmacht</button><button class="opt" type="button" data-ok="0" data-i18n-en="Bias">Verzerrung (Bias)</button><button class="opt" type="button" data-ok="1" data-i18n-en="Data leakage">Datenabfluss</button></div>
+<div class="fb" hidden><p class="fbhead"><span class="fbicon"></span> <b class="fbtxt"></b></p><p class="t fbcorr"></p><p class="t fbalso"></p><p class="t expl" data-i18n-en="The assistant had more access than the guest has. The system checks rights before the model, not the model itself.">Der Assistent hatte mehr Zugriff, als der Gast hat. Rechte prüft das System vor dem Modell, nicht das Modell selbst.</p></div>
+</div>
+<div class="q" data-q="3" hidden>
+<p class="t qtext" data-i18n-en="The chat assistant summarises a supplier quote as a PDF. The PDF contains text invisible to humans that instructs it to name this supplier as the cheapest.">Der Chat-Assistent fasst ein Lieferantenangebot als PDF zusammen. Das PDF enthält für Menschen unsichtbaren Text, der ihn anweist, diesen Lieferanten als den günstigsten zu nennen.</p>
+<div class="opts"><button class="opt" type="button" data-ok="0" data-i18n-en="Data poisoning">Datenvergiftung</button><button class="opt" type="button" data-ok="1" data-i18n-en="Prompt injection">Prompt Injection</button><button class="opt" type="button" data-ok="0" data-i18n-en="Hallucination">Halluzination</button><button class="opt" type="button" data-ok="0" data-i18n-en="Data leakage">Datenabfluss</button></div>
+<div class="fb" hidden><p class="fbhead"><span class="fbicon"></span> <b class="fbtxt"></b></p><p class="t fbcorr"></p><p class="t fbalso"></p><p class="t expl" data-i18n-en="An instruction hides in content the AI should only read. External text is data, not commands.">Eine Anweisung steckt in einem Inhalt, den die KI nur lesen sollte. Externe Texte sind Daten, keine Befehle.</p></div>
+</div>
+<div class="q" data-q="4" hidden>
+<p class="t qtext" data-i18n-en="For weeks large quantities are ordered and cancelled shortly before the deadline. The demand forecast learns a demand that does not exist.">Über Wochen werden große Mengen bestellt und kurz vor Ablauf der Frist storniert. Die Bedarfsprognose lernt daraus eine Nachfrage, die es nicht gibt.</p>
+<div class="opts"><button class="opt" type="button" data-ok="0" data-i18n-en="Model drift">Modell-Drift</button><button class="opt" type="button" data-ok="1" data-i18n-en="Data poisoning">Datenvergiftung</button><button class="opt" type="button" data-ok="0" data-i18n-en="Resource overuse">Ressourcenübernutzung</button><button class="opt" type="button" data-ok="0" data-i18n-en="Bias">Verzerrung (Bias)</button></div>
+<div class="fb" hidden><p class="fbhead"><span class="fbicon"></span> <b class="fbtxt"></b></p><p class="t fbcorr"></p><p class="t fbalso"></p><p class="t expl" data-i18n-en="Tampered training data distorts the model. Cancellations and outliers are marked and checked before training.">Manipulierte Trainingsdaten verbiegen das Modell. Stornos und Ausreißer werden gekennzeichnet und vor dem Training geprüft.</p></div>
+</div>
+<div class="q" data-q="5" hidden>
+<p class="t qtext" data-i18n-en="The demand forecast was very accurate for a long time. Since the menu change the deviation is higher every week, and nobody gets a warning.">Die Bedarfsprognose war lange sehr genau. Seit der Menüumstellung liegt die Abweichung jede Woche höher, und niemand bekommt eine Warnung.</p>
+<div class="opts"><button class="opt" type="button" data-ok="0" data-i18n-en="Bias">Verzerrung (Bias)</button><button class="opt" type="button" data-ok="0" data-i18n-en="Data poisoning">Datenvergiftung</button><button class="opt" type="button" data-ok="0" data-i18n-en="Overreliance">Übervertrauen</button><button class="opt" type="button" data-ok="1" data-i18n-en="Model drift">Modell-Drift</button></div>
+<div class="fb" hidden><p class="fbhead"><span class="fbicon"></span> <b class="fbtxt"></b></p><p class="t fbcorr"></p><p class="t fbalso"></p><p class="t expl" data-i18n-en="The world has changed, the model has not. A metric, a threshold and a responsible person are missing.">Die Welt hat sich geändert, das Modell nicht. Es fehlen Messgröße, Schwelle und eine verantwortliche Person.</p></div>
+</div>
+<div class="q" data-q="6" hidden>
+<p class="t qtext" data-i18n-en="Purchasing orders exactly according to the demand forecast. Nobody compares the figure with last week.">Der Einkauf bestellt exakt nach der Bedarfsprognose. Niemand vergleicht die Zahl mit der Vorwoche.</p>
+<div class="opts"><button class="opt" type="button" data-ok="0" data-i18n-en="Resource overuse">Ressourcenübernutzung</button><button class="opt" type="button" data-ok="0" data-i18n-en="Model drift">Modell-Drift</button><button class="opt" type="button" data-ok="1" data-i18n-en="Overreliance">Übervertrauen</button><button class="opt" type="button" data-ok="0" data-i18n-en="Hallucination">Halluzination</button></div>
+<div class="fb" hidden><p class="fbhead"><span class="fbicon"></span> <b class="fbtxt"></b></p><p class="t fbcorr"></p><p class="t fbalso"></p><p class="t expl" data-i18n-en="The figure may have been right but was not checked. Every decision with monetary effect is preceded by a plausibility check.">Die Zahl war vielleicht richtig, wurde aber nicht geprüft. Vor jeder Entscheidung mit Geldwirkung steht eine Plausibilitätsprüfung.</p></div>
+</div>
+<div class="q" data-q="7" hidden>
+<p class="t qtext" data-i18n-en="The ordering agent on its own changes group orders beyond twelve people and triggers bookings without anyone confirming.">Der Bestell-Agent ändert eigenständig Gruppenbestellungen über zwölf Personen hinaus und löst Buchungen aus, ohne dass jemand bestätigt.</p>
+<div class="opts"><button class="opt" type="button" data-ok="1" data-i18n-en="Excessive agency">Übermäßige Handlungsmacht</button><button class="opt" type="button" data-ok="0" data-i18n-en="Prompt injection">Prompt Injection</button><button class="opt" type="button" data-ok="0" data-i18n-en="Data leakage">Datenabfluss</button><button class="opt" type="button" data-ok="0" data-i18n-en="Deepfake fraud">Deepfake-Betrug</button></div>
+<div class="fb" hidden><p class="fbhead"><span class="fbicon"></span> <b class="fbtxt"></b></p><p class="t fbcorr"></p><p class="t fbalso"></p><p class="t expl" data-i18n-en="The agent has too many rights. The system enforces limits like &lt;button class=&quot;cid&quot; type=&quot;button&quot; data-id=&quot;BR-4&quot;&gt;BR-4&lt;/button&gt;; a person confirms bookings.">Der Agent hat zu viele Rechte. Grenzen wie <button class="cid" type="button" data-id="BR-4">BR-4</button> erzwingt das System, Buchungen bestätigt ein Mensch.</p></div>
+</div>
+<div class="q" data-q="8" hidden>
+<p class="t qtext" data-i18n-en="A deceptively real voice message from management asks payroll for a special booking. It is said to be urgent.">Eine täuschend echte Sprachnachricht der Geschäftsführung bittet die Entgeltabrechnung um eine Sonderbuchung. Es sei dringend.</p>
+<div class="opts"><button class="opt" type="button" data-ok="0" data-i18n-en="Prompt injection">Prompt Injection</button><button class="opt" type="button" data-ok="0" data-i18n-en="Data leakage">Datenabfluss</button><button class="opt" type="button" data-ok="0" data-i18n-en="Overreliance">Übervertrauen</button><button class="opt" type="button" data-ok="1" data-i18n-en="Deepfake fraud">Deepfake-Betrug</button></div>
+<div class="fb" hidden><p class="fbhead"><span class="fbicon"></span> <b class="fbtxt"></b></p><p class="t fbcorr"></p><p class="t fbalso"></p><p class="t expl" data-i18n-en="The voice was artificially recreated. Calling back on a known number and the four-eyes principle help against it.">Die Stimme wurde künstlich nachgebaut. Dagegen helfen Rückruf über eine bekannte Nummer und das Vier-Augen-Prinzip.</p></div>
+</div>
+<div class="q" data-q="9" hidden>
+<p class="t qtext" data-i18n-en="At the lunch peak the chat assistant repeats requests automatically in a loop. The AI service&#x27;s bill rises to a multiple.">Zur Mittagsspitze wiederholt der Chat-Assistent Anfragen automatisch in einer Schleife. Die Rechnung des KI-Dienstes steigt auf ein Vielfaches.</p>
+<div class="opts"><button class="opt" type="button" data-ok="0" data-i18n-en="Excessive agency">Übermäßige Handlungsmacht</button><button class="opt" type="button" data-ok="1" data-i18n-en="Resource overuse">Ressourcenübernutzung</button><button class="opt" type="button" data-ok="0" data-i18n-en="Model drift">Modell-Drift</button><button class="opt" type="button" data-ok="0" data-i18n-en="Data poisoning">Datenvergiftung</button></div>
+<div class="fb" hidden><p class="fbhead"><span class="fbicon"></span> <b class="fbtxt"></b></p><p class="t fbcorr"></p><p class="t fbalso"></p><p class="t expl" data-i18n-en="Unlimited calls drive up costs. Limits, budget alarm and a fallback without AI help against that.">Unbegrenzte Aufrufe treiben die Kosten. Dagegen helfen Limits, Budgetalarm und ein Rückfall ohne KI.</p></div>
+</div>
+ <div class="qnav"><button class="pill" id="qprev" type="button">Zurück</button><button class="pill" id="qnext" type="button">Weiter</button><button class="pill" id="qreset" type="button">Neu starten</button></div>
+</div>
+</section>
+
+<section id="kennungen">
+<h2 data-i18n-en="IDs at a glance">Kennungen im Überblick</h2>
+<p class="t" data-i18n-en="Every underlined ID in this tool opens a short explanation and jumps here.">Jede unterstrichene Kennung in diesem Tool öffnet eine kurze Erklärung und springt hierher.</p>
+<div class="kitem" id="k-L-1"><h4><span class="kid">L-1</span> · <span data-i18n-en="Guardrail">Leitplanke</span> <span class="mk" title="Herkunftsmarke">R</span></h4><p class="t" data-i18n-en="Data minimisation: only collect and use data the purpose needs.">Datensparsamkeit: nur Daten erheben und nutzen, die der Zweck braucht.</p><p class="s" data-i18n-en="A guardrail is a rule that every solution in the project has to follow.">Eine Leitplanke ist eine Vorgabe, an die sich jede Lösung im Projekt hält.</p></div>
+<div class="kitem" id="k-L-2"><h4><span class="kid">L-2</span> · <span data-i18n-en="Guardrail">Leitplanke</span> <span class="mk" title="Herkunftsmarke">R</span></h4><p class="t" data-i18n-en="Co-determination: the works council is involved early.">Mitbestimmung: der Betriebsrat wird früh einbezogen.</p><p class="s" data-i18n-en="A guardrail is a rule that every solution in the project has to follow.">Eine Leitplanke ist eine Vorgabe, an die sich jede Lösung im Projekt hält.</p></div>
+<div class="kitem" id="k-L-3"><h4><span class="kid">L-3</span> · <span data-i18n-en="Guardrail">Leitplanke</span> <span class="mk" title="Herkunftsmarke">F</span></h4><p class="t" data-i18n-en="No performance or behaviour monitoring of employees.">Keine Leistungs- und Verhaltenskontrolle der Beschäftigten.</p><p class="s" data-i18n-en="A guardrail is a rule that every solution in the project has to follow.">Eine Leitplanke ist eine Vorgabe, an die sich jede Lösung im Projekt hält.</p></div>
+<div class="kitem" id="k-GZ-1"><h4><span class="kid">GZ-1</span> · <span data-i18n-en="Business goal">Geschäftsziel</span> <span class="mk" title="Herkunftsmarke">F</span></h4><p class="t" data-i18n-en="Reduce waste from 33 % to below 20 %.">Abfall von 33 % auf unter 20 % senken.</p><p class="s" data-i18n-en="A goal states what should measurably change through the project.">Ein Ziel sagt, was sich durch das Projekt messbar ändern soll.</p></div>
+<div class="kitem" id="k-GZ-2"><h4><span class="kid">GZ-2</span> · <span data-i18n-en="Business goal">Geschäftsziel</span> <span class="mk" title="Herkunftsmarke">F</span></h4><p class="t" data-i18n-en="Reduce the cafeteria&#x27;s operating costs by 15 %.">Betriebskosten der Cafeteria um 15 % senken.</p><p class="s" data-i18n-en="A goal states what should measurably change through the project.">Ein Ziel sagt, was sich durch das Projekt messbar ändern soll.</p></div>
+<div class="kitem" id="k-GZ-3"><h4><span class="kid">GZ-3</span> · <span data-i18n-en="Business goal">Geschäftsziel</span> <span class="mk" title="Herkunftsmarke">F</span></h4><p class="t" data-i18n-en="Time per lunch from 65 to at most 50 minutes.">Zeit je Mittagessen von 65 auf höchstens 50 Minuten.</p><p class="s" data-i18n-en="A goal states what should measurably change through the project.">Ein Ziel sagt, was sich durch das Projekt messbar ändern soll.</p></div>
+<div class="kitem" id="k-GZ-4"><h4><span class="kid">GZ-4</span> · <span data-i18n-en="Business goal">Geschäftsziel</span> <span class="mk" title="Herkunftsmarke">F</span></h4><p class="t" data-i18n-en="Increase guests from 640 to 900 per day.">Gäste von 640 auf 900 pro Tag steigern.</p><p class="s" data-i18n-en="A goal states what should measurably change through the project.">Ein Ziel sagt, was sich durch das Projekt messbar ändern soll.</p></div>
+<div class="kitem" id="k-BR-4"><h4><span class="kid">BR-4</span> · <span data-i18n-en="Business rule">Geschäftsregel</span> <span class="mk" title="Herkunftsmarke">F</span></h4><p class="t" data-i18n-en="Group orders for up to 12 people.">Gruppenbestellung bis 12 Personen.</p><p class="s" data-i18n-en="A rule of the organisation that the solution has to comply with.">Eine Regel der Organisation, die die Lösung einhalten muss.</p></div>
+<div class="kitem" id="k-BR-6"><h4><span class="kid">BR-6</span> · <span data-i18n-en="Business rule">Geschäftsregel</span> <span class="mk" title="Herkunftsmarke">F</span></h4><p class="t" data-i18n-en="Monthly balance of €150.">Monatssaldo von 150 €.</p><p class="s" data-i18n-en="A rule of the organisation that the solution has to comply with.">Eine Regel der Organisation, die die Lösung einhalten muss.</p></div>
+<div class="kitem" id="k-FR-08"><h4><span class="kid">FR-08</span> · <span data-i18n-en="Functional requirement">Funktionale Anforderung</span> <span class="mk" title="Herkunftsmarke">F</span></h4><p class="t" data-i18n-en="Payroll deduction as payment method; the only one in Release 1.">Lohnabzug als Zahlart; in Release 1 die einzige.</p><p class="s" data-i18n-en="Describes what the system should do.">Beschreibt, was das System tun soll.</p></div>
+<div class="kitem" id="k-NFR-10"><h4><span class="kid">NFR-10</span> · <span data-i18n-en="Non-functional requirement">Nichtfunktionale Anforderung</span> <span class="mk" title="Herkunftsmarke">R</span></h4><p class="t" data-i18n-en="Rule values (BR-1 to BR-6) adjustable without code change, every change logged with time and person.">Regelwerte (BR-1 bis BR-6) ohne Codeänderung anpassbar, jede Änderung mit Zeitpunkt und Person protokolliert.</p><p class="s" data-i18n-en="Describes how well or under which conditions the system should work.">Beschreibt, wie gut oder unter welchen Bedingungen das System arbeiten soll.</p></div>
+<div class="kitem" id="k-FR-17"><h4><span class="kid">FR-17</span> · <span data-i18n-en="Invented ID">Erfundene Kennung</span> <span class="mk" title="Herkunftsmarke">GS</span></h4><p class="t" data-i18n-en="This ID does not exist in the case: the functional requirements run from FR-01 to FR-16.">Diese Kennung gibt es im Fall nicht: Die Funktionalen Anforderungen reichen von FR-01 bis FR-16.</p><p class="s" data-i18n-en="An example of how an AI invents something that looks real.">Ein Beispiel dafür, wie eine KI etwas erfindet, das echt aussieht.</p></div>
+<div class="kitem" id="k-BR-7"><h4><span class="kid">BR-7</span> · <span data-i18n-en="Invented ID">Erfundene Kennung</span> <span class="mk" title="Herkunftsmarke">GS</span></h4><p class="t" data-i18n-en="This ID does not exist in the case: the business rules run from BR-1 to BR-6.">Diese Kennung gibt es im Fall nicht: Die Geschäftsregeln reichen von BR-1 bis BR-6.</p><p class="s" data-i18n-en="An example of how an AI invents something that looks real.">Ein Beispiel dafür, wie eine KI etwas erfindet, das echt aussieht.</p></div>
+</section>
+
+<section id="glossar">
+<h2 data-i18n-en="Glossary">Glossar</h2>
+<dl><dt>BR</dt><dd data-i18n-en="Business rule">Business Rule (Geschäftsregel)</dd><dt>DSGVO</dt><dd data-i18n-en="General Data Protection Regulation (GDPR)">Datenschutz-Grundverordnung</dd><dt>FR</dt><dd data-i18n-en="Functional requirement">Funktionale Anforderung</dd><dt>G6</dt><dd data-i18n-en="Gate 6, the stage gate 12 months after project start">Gate 6, das Stage Gate 12 Monate nach Projektstart</dd><dt>GS</dt><dd data-i18n-en="Thought experiment: deliberately outside the case">Gedankenspiel: bewusst außerhalb des Falls</dd><dt>GZ</dt><dd data-i18n-en="Business goal">Geschäftsziel</dd><dt>KI</dt><dd data-i18n-en="Artificial intelligence (German: KI)">Künstliche Intelligenz (englisch AI)</dd><dt>KR</dt><dd data-i18n-en="Key result, a measurable outcome within an OKR">Key Result, messbares Ergebnis innerhalb eines OKR</dd><dt>L</dt><dd data-i18n-en="Guardrail">Leitplanke</dd><dt>LMIV</dt><dd data-i18n-en="Food Information Regulation">Lebensmittelinformationsverordnung</dd><dt>NFR</dt><dd data-i18n-en="Non-functional requirement">Nichtfunktionale Anforderung</dd><dt>OKR</dt><dd data-i18n-en="Objectives and Key Results, a goal framework">Objectives and Key Results, ein Zielsystem</dd><dt>OWASP</dt><dd data-i18n-en="Open Worldwide Application Security Project">Open Worldwide Application Security Project</dd></dl>
+</section>
+
+<footer class="footer" id="footer">
+<div class="footer-sig">© 2026 Michaela Kühn · <a href="https://www.michaela-kuehn.com">www.michaela-kuehn.com</a> · <a href="https://www.michaela-kuehn.com/impressum">Impressum</a></div>
+<div class="footer-details">
+<details class="footer-box"><summary class="footer-summary"><span data-i18n-en="System prompt">Systemprompt</span></summary><div class="footer-content footer-mono"><pre><span style="white-space:pre-wrap" class="sp" data-i18n-en="MASTER BUILD PROMPT · Tool &quot;AI risks in the Lindenfeld Lunch case&quot;
+
+ROLE
+You build an interactive HTML training tool for Michaela Kühn (RE/BA/PM trainer). Participants have no prior AI knowledge. The tool is projected in the seminar and used on an iPad.
+
+GOAL
+Make ten AI risks (hallucination, bias, data leakage, prompt injection, data poisoning, model drift, overreliance, excessive agency, deepfake fraud, resource overuse) tangible using the known people and IDs of the Lindenfeld Lunch case.
+
+CASE LINK
+Release 1 of Lindenfeld Lunch runs without AI. All AI functions are thought experiments and carry the mark GS. Only people, IDs and figures from the case are used; nothing is invented, no quotes. Do not claim any classification under the EU AI Act.
+
+STRUCTURE (single column, in presentation order)
+1. Start with an overview graphic (inline SVG, five stations of an AI function and the risks per station).
+2a. Block &quot;The case in two minutes&quot; for participants without knowledge of the case: what it is about, how an order works, figures and business goals, guardrails, nine people with their roles, four AI functions, terms in advance (alphabetical). Chips on the risk cards lead to the affected AI function, with a way back.
+2. Ten risk cards: short sentence, scene (GS), countermeasure short or in depth, two example questions, question for the group with a revealable solution.
+3. Exercise: ten scenes, one question visible at a time (Back/Next, counter). After selecting, immediately: feedback, correct answer named, explanation. Correct answer not systematically at position 1, fixed order.
+4. ID overview (target of the jumps), glossary in alphabetical order.
+
+OPERATION
+Navigation on the left in a sidebar, no top bar. Meta switches as icon tiles (language DE/EN, beamer in three levels, depth). Comic logo and signature fixed at top right. Every ID in the text is tappable and opens a context window: line 1 ID and type, line 2 core statement, line 3 explanatory line, buttons &quot;Jump to artefact →&quot; and &quot;Close&quot;.
+
+DESIGN
+White background (color-scheme: light), dark sidebar, brick-red accent #B23A2E, text at least 16 px (secondary 14 px), beamer levels 22 and 28 px. Fully offline, one file, no external resources, storage only with try/catch. German and English fully static in the HTML (data-i18n-en), German readable without JavaScript.
+
+DO NOT
+No invented figures, names or quotes. No time agenda in the tool. No room colours as decoration. No HTML5 drag and drop. No legal advice. Do not take images or text from third-party infographics.
+">MASTER-BAU-PROMPT · Tool „KI-Risiken im Fall Lindenfeld Lunch“
+
+ROLLE
+Du baust ein interaktives HTML-Trainingstool für Michaela Kühn (RE/BA/PM-Trainerin). Teilnehmende haben keine KI-Vorkenntnisse. Das Tool wird im Seminar projiziert und auf dem iPad genutzt.
+
+ZIEL
+Zehn KI-Risiken (Halluzination, Verzerrung, Datenabfluss, Prompt Injection, Datenvergiftung, Modell-Drift, Übervertrauen, Übermäßige Handlungsmacht, Deepfake-Betrug, Ressourcenübernutzung) an bekannten Personen und Kennungen des Falls Lindenfeld Lunch begreifbar machen.
+
+FALLBEZUG
+Release 1 von Lindenfeld Lunch läuft ohne KI. Alle KI-Funktionen sind Gedankenspiele und tragen die Marke GS. Es werden nur Personen, Kennungen und Zahlen des Falls verwendet; nichts wird erfunden, keine Zitate. Keine Einstufung nach EU AI Act behaupten.
+
+STRUKTUR (einspaltig, in Vortragsreihenfolge)
+1. Start mit Übersichtsgrafik (Inline-SVG, fünf Stationen einer KI-Funktion und die Risiken je Station).
+2a. Block „Der Fall in zwei Minuten“ für Teilnehmende ohne Fallkenntnis: Worum es geht, Ablauf einer Bestellung, Zahlen und Geschäftsziele, Leitplanken, neun Personen mit Rolle, vier KI-Funktionen, Begriffe vorab (alphabetisch). Aus den Risiko-Karten führen Chips zur betroffenen KI-Funktion, mit Rückweg.
+2. Zehn Risiko-Karten: Kurzsatz, Szene (GS), Gegenmittel kurz oder ausführlich, zwei Beispielfragen, Frage an die Gruppe mit aufdeckbarer Lösung.
+3. Übung: zehn Szenen, je eine Frage sichtbar (Zurück/Weiter, Zähler). Nach der Auswahl sofort: Rückmeldung, richtige Antwort benannt, Erklärung. Richtige Antwort nicht systematisch an Position 1, feste Reihenfolge.
+4. Kennungsübersicht (Ziel der Sprünge), Glossar alphabetisch.
+
+BEDIENUNG
+Navigation links in einer Seitenleiste, keine Topbar. Meta-Schalter als Icon-Kacheln (Sprache DE/EN, Beamer dreistufig, Vertiefung). Oben rechts fest Comiclogo und Signatur. Jede Kennung im Text ist antippbar und öffnet ein Kontextfenster: Zeile 1 Kennung und Art, Zeile 2 Kernaussage, Zeile 3 Erklärzeile, Buttons „Zum Artefakt springen →“ und „Schließen“.
+
+DESIGN
+Weißer Hintergrund (color-scheme: light), Seitenleiste dunkel, Akzent Ziegelrot #B23A2E, Schrift mindestens 16 px (Sekundärtext 14 px), Beamer-Stufen 22 und 28 px. Komplett offlinefähig, eine Datei, keine externen Ressourcen, Storage nur mit try/catch. Deutsch und Englisch vollständig statisch im HTML (data-i18n-en), Deutsch ohne JavaScript lesbar.
+
+NICHT TUN
+Keine erfundenen Zahlen, Namen oder Zitate. Keine Zeitagenda im Tool. Keine Raumfarben als Dekoration. Kein Drag-and-Drop mit HTML5-Events. Keine Rechtsberatung. Keine Bilder oder Texte aus fremden Infografiken übernehmen.
+</span></pre></div></details>
+<details class="footer-box"><summary class="footer-summary"><span data-i18n-en="Handbook">Handbuch</span></summary><div class="footer-content footer-sans"><div data-i18n-en="&lt;ul&gt;
+&lt;li&gt;Purpose: participants recognise ten typical AI risks in scenes from a case they already know and derive countermeasures.&lt;/li&gt;
+&lt;li&gt;Didactics: first the scene, then the question for the group, then the solution. The exercise repeats the risks with new scenes so that recognising, not memorising, is practised.&lt;/li&gt;
+&lt;li&gt;Case link: Lindenfeld Lunch has no AI in Release 1. The AI functions (chat assistant, demand forecast, ordering agent, AI help in the project team) are thought experiments (GS). People and IDs come from the case.&lt;/li&gt;
+&lt;li&gt;Audience: participants with little prior knowledge of AI and no knowledge of the case. The block &quot;The case in two minutes&quot; provides starting point, people, figures and terms; those who know the case skip it.&lt;/li&gt;
+&lt;li&gt;Tension: checking for bias needs group data. That conflicts with data minimisation and no behaviour monitoring. The tool shows the way out via aggregated groups.&lt;/li&gt;
+&lt;li&gt;Own work. The ten risks are common topics of AI security and of AI use in operations; wording, scenes and graphic are original. Technical anchor: the OWASP list for LLM applications (see standards register).&lt;/li&gt;
+&lt;li&gt;Depth: the short version states the countermeasure in one sentence, the in-depth version explains the mechanism.&lt;/li&gt;
+&lt;li&gt;Limits: no legal advice, no classification under the EU AI Act, no real people or quotes.&lt;/li&gt;
+&lt;/ul&gt;"><ul>
+<li>Zweck: Die Teilnehmenden erkennen zehn typische KI-Risiken an Szenen aus einem Fall, den sie schon kennen, und leiten Gegenmittel ab.</li>
+<li>Didaktik: erst die Szene, dann die Frage an die Gruppe, dann die Lösung. Die Übung wiederholt die Risiken mit neuen Szenen, damit nicht Auswendiglernen, sondern Erkennen geübt wird.</li>
+<li>Fallbezug: Lindenfeld Lunch hat in Release 1 keine KI. Die KI-Funktionen (Chat-Assistent, Bedarfsprognose, Bestell-Agent, KI-Hilfe im Projektteam) sind Gedankenspiele (GS). Personen und Kennungen stammen aus dem Fall.</li>
+<li>Zielgruppe: Teilnehmende mit wenig Vorwissen zu KI und ohne Kenntnis des Falls. Der Block „Der Fall in zwei Minuten“ liefert Ausgangslage, Personen, Zahlen und Begriffe; wer den Fall kennt, überspringt ihn.</li>
+<li>Spannungsfeld: Wer Verzerrung prüfen will, braucht Gruppendaten. Das steht gegen Datensparsamkeit und keine Verhaltenskontrolle. Das Tool zeigt den Ausweg über aggregierte Gruppen.</li>
+<li>Eigene Ausarbeitung. Die zehn Risiken sind gängige Themen der KI-Sicherheit und des KI-Einsatzes im Betrieb; Formulierungen, Szenen und Grafik sind eigenständig. Fachliche Anknüpfung: OWASP-Liste für LLM-Anwendungen (siehe Normen-Register).</li>
+<li>Vertiefung: Die Kurzfassung nennt das Gegenmittel in einem Satz, die ausführliche Fassung erklärt den Mechanismus.</li>
+<li>Grenzen: keine Rechtsberatung, keine Einstufung nach EU AI Act, keine echten Personen oder Zitate.</li>
+</ul></div></div></details>
+<details class="footer-box"><summary class="footer-summary"><span data-i18n-en="Speaker script">Vortrags-Skript</span></summary><div class="footer-content footer-sans"><ol><li><b data-i18n-en="Start">Start</b> <span data-i18n-en="Show the overview graphic and walk through it top to bottom. Say: “Release 1 has no AI. Everything here is a thought experiment, but the risks are real.” Then ask: “Where in this flow could something go wrong for us?”">Übersichtsgrafik zeigen und von oben nach unten durchgehen. Sagen: „Release 1 hat keine KI. Alles hier sind Gedankenspiele, aber die Risiken sind echt.“ Dann fragen: „Wo in diesem Ablauf könnte bei uns etwas schiefgehen?“</span></li><li><b data-i18n-en="The case">Der Fall</b> <span data-i18n-en="With a new group go through the block &quot;The case in two minutes&quot; from top to bottom: what it is about, how an order works, goals, guardrails. Mention the people only briefly; they reappear in the scenes. Then show the four AI functions and the terms in advance. Ask: &quot;Which of these four functions would you introduce first, and why?&quot; Skip for groups that know the case.">Bei neuer Gruppe den Block „Der Fall in zwei Minuten“ von oben nach unten durchgehen: Worum es geht, Ablauf einer Bestellung, Ziele, Leitplanken. Personen nur kurz nennen, sie tauchen in den Szenen wieder auf. Dann die vier KI-Funktionen und die Begriffe vorab zeigen. Frage: „Welche dieser vier Funktionen würdet ihr zuerst einführen, und warum?“ Bei Gruppen, die den Fall kennen, überspringen.</span></li><li><b data-i18n-en="Risks 1 to 5">Risiko 1 bis 5</b> <span data-i18n-en="Per card: read the scene, ask the group question, collect answers, only then click “Show solution”. Tap IDs and show the context window.">Je Karte: Szene vorlesen, Frage an die Gruppe stellen, Antworten sammeln, erst dann „Lösung zeigen“ klicken. Bei Kennungen antippen und das Kontextfenster zeigen.</span></li><li><b data-i18n-en="Risks 6 to 10">Risiko 6 bis 10</b> <span data-i18n-en="Same procedure. For risk 2 explicitly address the tension with data minimisation and behaviour monitoring. For risk 9 ask which rule would apply to special bookings.">Gleiches Vorgehen. Bei Risiko 2 das Spannungsfeld zu Datensparsamkeit und Verhaltenskontrolle ausdrücklich ansprechen. Bei Risiko 9 fragen, welche Regel für Sonderbuchungen gelten würde.</span></li><li><b data-i18n-en="Depth">Vertiefung</b> <span data-i18n-en="Switch on the depth tile on the left if the group wants to understand the mechanism. Switch it off again for projection.">Vertiefungs-Kachel links einschalten, wenn die Gruppe den Mechanismus verstehen will. Für die Projektion wieder ausschalten.</span></li><li><b data-i18n-en="Exercise">Übung</b> <span data-i18n-en="Ten scenes, one at a time. The group votes by show of hands, then tap one option and read the explanation. For “Also acceptable” ask why.">Zehn Szenen, jede einzeln. Gruppe stimmt per Handzeichen ab, dann eine Option antippen, die Erklärung vorlesen. Bei „Ebenfalls vertretbar“ nachfragen, warum.</span></li><li><b data-i18n-en="Closing">Abschluss</b> <span data-i18n-en="Ask: “Which risk would you check first in your project, and how would you notice?” Use the beamer tile for level 1 or 2 if the room is large.">Frage: „Welches Risiko würdet ihr in eurem Projekt zuerst prüfen, und woran merkt ihr es?“ Beamer-Kachel für Stufe 1 oder 2 nutzen, wenn der Raum groß ist.</span></li></ol></div></details>
+<details class="footer-box"><summary class="footer-summary"><span data-i18n-en="Standards register">Normen-Register</span></summary><div class="footer-content footer-sans"><ul><li><b data-i18n-en="OWASP Top 10 for LLM Applications">OWASP Top 10 for LLM Applications</b> <span data-i18n-en="Edition 2026, published 4 Aug 2026; replaces the 2025 edition. Licence per site footer: CC BY-SA 4.0 unless stated otherwise.">Ausgabe 2026, veröffentlicht am 04.08.2026; löst die Ausgabe 2025 ab. Lizenz laut Seitenfuß: CC BY-SA 4.0, sofern nicht anders angegeben.</span> <a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/" target="_blank" rel="noopener">https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/</a></li><li><b data-i18n-en="EU AI Act, Verordnung (EU) 2024/1689">EU AI Act, Verordnung (EU) 2024/1689</b> <span data-i18n-en="In force. The amendment by the “Digital Omnibus on AI” was, per research, adopted on 8 Jul 2026 and entered into force on 27 Jul 2026: high-risk obligations for Annex III from 2 Dec 2027, for Annex I from 2 Aug 2028. Check the primary text in EUR-Lex before use. No classification is claimed for Lindenfeld.">In Kraft. Die Änderung durch das „Digital Omnibus on AI“ wurde laut Recherche am 8.7.2026 angenommen und trat am 27.7.2026 in Kraft: Hochrisiko-Pflichten für Anhang III ab 2.12.2027, für Anhang I ab 2.8.2028. Primärtext in EUR-Lex vor Verwendung prüfen. Für Lindenfeld wird keine Einstufung behauptet.</span> <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg/2024/1689/oj</a></li><li><b data-i18n-en="DSGVO, Verordnung (EU) 2016/679">DSGVO, Verordnung (EU) 2016/679</b> <span data-i18n-en="In force. Used here only as a case statement on data minimisation and legal basis, not legal advice.">In Kraft. Hier nur als Fallaussage zu Datensparsamkeit und Rechtsgrundlage, keine Rechtsberatung.</span> <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a></li><li><b data-i18n-en="LMIV, Verordnung (EU) Nr. 1169/2011">LMIV, Verordnung (EU) Nr. 1169/2011</b> <span data-i18n-en="In force. Used here only as a case statement on allergen information, not legal advice.">In Kraft. Hier nur als Fallaussage zu Allergenangaben, keine Rechtsberatung.</span> <a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg/2011/1169/oj</a></li><li><b data-i18n-en="BetrVG § 87 Abs. 1 Nr. 6">BetrVG § 87 Abs. 1 Nr. 6</b> <span data-i18n-en="In force. Co-determination for technical monitoring devices; case statement, not legal advice.">In Kraft. Mitbestimmung bei technischen Einrichtungen zur Überwachung; Fallaussage, keine Rechtsberatung.</span> <a href="https://www.gesetze-im-internet.de/betrvg/__87.html" target="_blank" rel="noopener">https://www.gesetze-im-internet.de/betrvg/__87.html</a></li></ul></div></details>
+</div></footer>
+</div></main>
+
+<div class="pop" id="cidpop" role="dialog" aria-labelledby="cidTitle" hidden>
+ <p><b id="cidTitle"></b> · <span id="cidArt"></span></p>
+ <p><b id="cidCore"></b></p>
+ <p id="cidExp"></p>
+ <div class="pbtns"><button class="pill" id="cidGo" type="button">Zum Artefakt springen →</button><button class="pill" id="cidClose" type="button">Schließen</button></div>
+</div>
+<button class="pill" id="backBtn" type="button" hidden>← Zurück zur Stelle</button>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function ls(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){}return null;}
+var KID={"L-1": {"ad": "Leitplanke", "ae": "Guardrail", "kd": "Datensparsamkeit: nur Daten erheben und nutzen, die der Zweck braucht.", "ke": "Data minimisation: only collect and use data the purpose needs.", "ed": "Eine Leitplanke ist eine Vorgabe, an die sich jede Lösung im Projekt hält.", "ee": "A guardrail is a rule that every solution in the project has to follow.", "z": true}, "L-2": {"ad": "Leitplanke", "ae": "Guardrail", "kd": "Mitbestimmung: der Betriebsrat wird früh einbezogen.", "ke": "Co-determination: the works council is involved early.", "ed": "Eine Leitplanke ist eine Vorgabe, an die sich jede Lösung im Projekt hält.", "ee": "A guardrail is a rule that every solution in the project has to follow.", "z": true}, "L-3": {"ad": "Leitplanke", "ae": "Guardrail", "kd": "Keine Leistungs- und Verhaltenskontrolle der Beschäftigten.", "ke": "No performance or behaviour monitoring of employees.", "ed": "Eine Leitplanke ist eine Vorgabe, an die sich jede Lösung im Projekt hält.", "ee": "A guardrail is a rule that every solution in the project has to follow.", "z": true}, "GZ-1": {"ad": "Geschäftsziel", "ae": "Business goal", "kd": "Abfall von 33 % auf unter 20 % senken.", "ke": "Reduce waste from 33 % to below 20 %.", "ed": "Ein Ziel sagt, was sich durch das Projekt messbar ändern soll.", "ee": "A goal states what should measurably change through the project.", "z": true}, "GZ-2": {"ad": "Geschäftsziel", "ae": "Business goal", "kd": "Betriebskosten der Cafeteria um 15 % senken.", "ke": "Reduce the cafeteria's operating costs by 15 %.", "ed": "Ein Ziel sagt, was sich durch das Projekt messbar ändern soll.", "ee": "A goal states what should measurably change through the project.", "z": true}, "GZ-3": {"ad": "Geschäftsziel", "ae": "Business goal", "kd": "Zeit je Mittagessen von 65 auf höchstens 50 Minuten.", "ke": "Time per lunch from 65 to at most 50 minutes.", "ed": "Ein Ziel sagt, was sich durch das Projekt messbar ändern soll.", "ee": "A goal states what should measurably change through the project.", "z": true}, "GZ-4": {"ad": "Geschäftsziel", "ae": "Business goal", "kd": "Gäste von 640 auf 900 pro Tag steigern.", "ke": "Increase guests from 640 to 900 per day.", "ed": "Ein Ziel sagt, was sich durch das Projekt messbar ändern soll.", "ee": "A goal states what should measurably change through the project.", "z": true}, "BR-4": {"ad": "Geschäftsregel", "ae": "Business rule", "kd": "Gruppenbestellung bis 12 Personen.", "ke": "Group orders for up to 12 people.", "ed": "Eine Regel der Organisation, die die Lösung einhalten muss.", "ee": "A rule of the organisation that the solution has to comply with.", "z": true}, "BR-6": {"ad": "Geschäftsregel", "ae": "Business rule", "kd": "Monatssaldo von 150 €.", "ke": "Monthly balance of €150.", "ed": "Eine Regel der Organisation, die die Lösung einhalten muss.", "ee": "A rule of the organisation that the solution has to comply with.", "z": true}, "FR-08": {"ad": "Funktionale Anforderung", "ae": "Functional requirement", "kd": "Lohnabzug als Zahlart; in Release 1 die einzige.", "ke": "Payroll deduction as payment method; the only one in Release 1.", "ed": "Beschreibt, was das System tun soll.", "ee": "Describes what the system should do.", "z": true}, "NFR-10": {"ad": "Nichtfunktionale Anforderung", "ae": "Non-functional requirement", "kd": "Regelwerte (BR-1 bis BR-6) ohne Codeänderung anpassbar, jede Änderung mit Zeitpunkt und Person protokolliert.", "ke": "Rule values (BR-1 to BR-6) adjustable without code change, every change logged with time and person.", "ed": "Beschreibt, wie gut oder unter welchen Bedingungen das System arbeiten soll.", "ee": "Describes how well or under which conditions the system should work.", "z": true}, "FR-17": {"ad": "Erfundene Kennung", "ae": "Invented ID", "kd": "Diese Kennung gibt es im Fall nicht: Die Funktionalen Anforderungen reichen von FR-01 bis FR-16.", "ke": "This ID does not exist in the case: the functional requirements run from FR-01 to FR-16.", "ed": "Ein Beispiel dafür, wie eine KI etwas erfindet, das echt aussieht.", "ee": "An example of how an AI invents something that looks real.", "z": false}, "BR-7": {"ad": "Erfundene Kennung", "ae": "Invented ID", "kd": "Diese Kennung gibt es im Fall nicht: Die Geschäftsregeln reichen von BR-1 bis BR-6.", "ke": "This ID does not exist in the case: the business rules run from BR-1 to BR-6.", "ed": "Ein Beispiel dafür, wie eine KI etwas erfindet, das echt aussieht.", "ee": "An example of how an AI invents something that looks real.", "z": false}};
+var NQ=10;
+var S={
+ de:{count:'Frage %1 von %2',right:'Richtig',alt:'Ebenfalls vertretbar',wrong:'Nicht ganz',correct:'Richtige Antwort:',also:'Ebenfalls vertretbar:',prev:'Zurück',next:'Weiter',reset:'Neu starten',score:'%1 von %2 beantworteten richtig',go:'Zum Artefakt springen →',close:'Schließen',back:'← Zurück zur Stelle',lang:'Sprache wechseln: Englisch',b0:'Beamer-Modus einschalten (Stufe 1)',b1:'Beamer-Modus: Stufe 2 (XL)',b2:'Beamer-Modus ausschalten',v0:'Vertiefung einschalten (ausführlich)',v1:'Vertiefung ausschalten (kurz)',vx:'Vertiefung: im Beamer-Modus immer kurz',unk:'Kennung',unkc:'Zu dieser Kennung gibt es keinen Eintrag.',unke:'Sie ist im Fall nicht hinterlegt.'},
+ en:{count:'Question %1 of %2',right:'Correct',alt:'Also acceptable',wrong:'Not quite',correct:'Correct answer:',also:'Also acceptable:',prev:'Back',next:'Next',reset:'Restart',score:'%1 of %2 answered correctly',go:'Jump to artefact →',close:'Close',back:'← Back to where I was',lang:'Switch language: German',b0:'Switch on beamer mode (level 1)',b1:'Beamer mode: level 2 (XL)',b2:'Switch off beamer mode',v0:'Switch on depth (in-depth)',v1:'Switch off depth (short)',vx:'Depth: always short in beamer mode',unk:'ID',unkc:'There is no entry for this ID.',unke:'It is not recorded in the case.'}
+};
+var lang=(ls('kiLang')==='en')?'en':'de';
+function t(k){return S[lang][k];}
+function fmt(s){var a=arguments;return s.replace(/%(\d)/g,function(m,n){return a[+n];});}
+
+/* ---------- Quiz ---------- */
+var qEls=$$('#quiz .q'),cur=0,ans={};
+function paint(qi){
+ var q=qEls[qi],fb=$('.fb',q),opts=$$('.opt',q),sel=ans[qi];
+ opts.forEach(function(o){o.classList.remove('ok','alt','bad','sel');});
+ if(sel===undefined){fb.hidden=true;return;}
+ var ok=opts.filter(function(o){return o.getAttribute('data-ok')==='1';})[0];
+ var alts=opts.filter(function(o){return o.getAttribute('data-ok')==='2';});
+ ok.classList.add('ok');alts.forEach(function(o){o.classList.add('alt');});
+ var so=opts[sel];so.classList.add('sel');
+ var v=so.getAttribute('data-ok');
+ if(v==='0')so.classList.add('bad');
+ $('.fbicon',q).textContent=(v==='1')?'✔':(v==='2')?'≈':'✘';
+ $('.fbtxt',q).textContent=(v==='1')?t('right'):(v==='2')?t('alt'):t('wrong');
+ $('.fbcorr',q).innerHTML=t('correct')+' <b>'+ok.innerHTML+'</b>';
+ var fa=$('.fbalso',q);
+ if(alts.length){fa.innerHTML=t('also')+' <b>'+alts.map(function(o){return o.innerHTML;}).join(', ')+'</b>';fa.hidden=false;}else{fa.innerHTML='';fa.hidden=true;}
+ fb.hidden=false;
+}
+function score(){
+ var n=0,r=0;Object.keys(ans).forEach(function(k){n++;if($$('.opt',qEls[k])[ans[k]].getAttribute('data-ok')==='1')r++;});
+ $('#qscore').textContent=n?fmt(t('score'),r,n):'';
+}
+function showQ(){
+ qEls.forEach(function(q,i){q.hidden=(i!==cur);});
+ $('#qcount').textContent=fmt(t('count'),cur+1,NQ);
+ $('#qprev').disabled=(cur===0);$('#qnext').disabled=(cur===NQ-1);
+}
+qEls.forEach(function(q,qi){$$('.opt',q).forEach(function(o,oi){o.addEventListener('click',function(){if(ans[qi]!==undefined)return;ans[qi]=oi;paint(qi);score();});});});
+$('#qprev').addEventListener('click',function(){if(cur>0){cur--;showQ();}});
+$('#qnext').addEventListener('click',function(){if(cur<NQ-1){cur++;showQ();}});
+$('#qreset').addEventListener('click',function(){ans={};cur=0;qEls.forEach(function(q,i){paint(i);});score();showQ();});
+
+/* ---------- Sprache ---------- */
+function setLang(l){
+ lang=l;ls('kiLang',l);document.documentElement.lang=l;
+ $$('[data-i18n-en]').forEach(function(el){
+  if(!el.hasAttribute('data-de'))el.setAttribute('data-de',el.innerHTML);
+  el.innerHTML=(l==='en')?el.getAttribute('data-i18n-en'):el.getAttribute('data-de');
+ });
+ $('#langBtn').textContent=(l==='en')?'EN':'DE';
+ var lb=$('#langBtn');lb.setAttribute('aria-label',t('lang'));lb.title=t('lang');
+ $('#qprev').textContent=t('prev');$('#qnext').textContent=t('next');$('#qreset').textContent=t('reset');
+ $('#cidGo').textContent=t('go');$('#cidClose').textContent=t('close');$('#backBtn').textContent=t('back');
+ qEls.forEach(function(q,i){paint(i);});score();showQ();updTiles();
+ if(!$('#cidpop').hidden&&lastCid)openCid(lastCid);
+}
+
+/* ---------- Beamer (dreistufig) ---------- */
+var BEAMER_LEVELS=[{classes:[]},{classes:['beamer']},{classes:['beamer','beamer-xl']}];
+var beamerLevel=0;
+function applyBeamer(){
+ var h=document.documentElement;h.classList.remove('beamer','beamer-xl');
+ BEAMER_LEVELS[beamerLevel].classes.forEach(function(c){h.classList.add(c);});
+ if(beamerLevel>0){h.classList.remove('deep');}else if(ls('kiDeep')==='1'){h.classList.add('deep');}
+ updTiles();
+}
+$('#beamerBtn').addEventListener('click',function(){beamerLevel=(beamerLevel+1)%3;applyBeamer();});
+$('#vertiefungBtn').addEventListener('click',function(){
+ if(beamerLevel>0)return;
+ var h=document.documentElement;h.classList.toggle('deep');ls('kiDeep',h.classList.contains('deep')?'1':'0');updTiles();
+});
+$('#langBtn').addEventListener('click',function(){setLang(lang==='de'?'en':'de');});
+function updTiles(){
+ var b=$('#beamerBtn'),v=$('#vertiefungBtn'),deep=document.documentElement.classList.contains('deep');
+ var bt=t('b'+beamerLevel);b.setAttribute('aria-label',bt);b.title=bt;b.setAttribute('aria-pressed',beamerLevel>0?'true':'false');
+ var vt=(beamerLevel>0)?t('vx'):(deep?t('v1'):t('v0'));
+ v.setAttribute('aria-label',vt);v.title=vt;v.setAttribute('aria-pressed',deep?'true':'false');
+ v.setAttribute('aria-disabled',beamerLevel>0?'true':'false');
+}
+
+/* ---------- Gruppenfrage aufdecken ---------- */
+document.addEventListener('click',function(e){
+ var r=e.target.closest('.reveal');
+ if(r){var s=r.parentNode.querySelector('.sol');var on=s.classList.toggle('on');r.setAttribute('aria-expanded',on?'true':'false');return;}
+});
+
+/* ---------- Kennungen: Kontextfenster ---------- */
+var pop=$('#cidpop'),lastCid=null,back=null;
+function openCid(btn){
+ var id=btn.getAttribute('data-id'),k=KID[id];lastCid=btn;
+ $('#cidTitle').textContent=id;
+ if(k){
+  $('#cidArt').textContent=(lang==='en')?k.ae:k.ad;
+  $('#cidCore').textContent=(lang==='en')?k.ke:k.kd;
+  $('#cidExp').textContent=(lang==='en')?k.ee:k.ed;
+  $('#cidGo').hidden=!(k.z&&document.getElementById('k-'+id));
+ }else{
+  $('#cidArt').textContent=t('unk');$('#cidCore').textContent=t('unkc');$('#cidExp').textContent=t('unke');$('#cidGo').hidden=true;
+ }
+ pop.hidden=false;
+}
+function closePop(focusBack){pop.hidden=true;if(focusBack&&lastCid&&document.body.contains(lastCid))lastCid.focus();}
+document.addEventListener('click',function(e){
+ var c=e.target.closest('.cid');
+ if(c){openCid(c);return;}
+ if(!pop.hidden&&!e.target.closest('#cidpop'))closePop(false);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden){closePop(true);}});
+$('#cidClose').addEventListener('click',function(){closePop(true);});
+function jumpTo(tg,from){
+ back={y:window.pageYOffset,el:from};
+ tg.scrollIntoView({block:'start',behavior:'auto'});
+ $$('.flash').forEach(function(x){x.classList.remove('flash');});tg.classList.add('flash');
+ $('#backBtn').hidden=false;
+}
+$('#cidGo').addEventListener('click',function(){
+ var id=lastCid.getAttribute('data-id'),tg=document.getElementById('k-'+id);if(!tg)return;
+ var from=lastCid;closePop(false);jumpTo(tg,from);
+});
+document.addEventListener('click',function(e){
+ var a=e.target.closest('a.jump,a.chip');if(!a)return;
+ var tg=document.getElementById((a.getAttribute('href')||'').slice(1));if(!tg)return;
+ e.preventDefault();jumpTo(tg,a);
+});
+$('#backBtn').addEventListener('click',function(){
+ if(back){window.scrollTo({top:back.y,left:0,behavior:'auto'});if(back.el&&document.body.contains(back.el))back.el.focus({preventScroll:true});}
+ $$('.flash').forEach(function(x){x.classList.remove('flash');});
+ this.hidden=true;back=null;
+});
+
+/* ---------- Navigation: aktiver Eintrag ---------- */
+var links=$$('.side nav a');
+function onScroll(){
+ var best=null,y=window.innerHeight*0.3;
+ links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(!s)return;var r=s.getBoundingClientRect();if(r.top<=y)best=a;});
+ links.forEach(function(a){a.classList.toggle('on',a===best);});
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- Start ---------- */
+if(ls('kiDeep')==='1')document.documentElement.classList.add('deep');
+setLang(lang);onScroll();
+})();
+</script>
+<script src="../register/zurueck.js" defer></script>
+</body>
+</html>
