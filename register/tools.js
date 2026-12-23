@@ -5271,7 +5271,10 @@ window.DENKRAUM_REGISTER = {
         "re"
       ],
       "dauer": null,
-      "haufeSeminare": [],
+      "haufeSeminare": [
+        "41851",
+        "9368"
+      ],
       "einsatzkontext": [
         "Seminar",
         "Workshop"
